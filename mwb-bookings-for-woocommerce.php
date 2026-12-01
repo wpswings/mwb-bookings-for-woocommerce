@@ -23,9 +23,9 @@
  *
  * Requires Plugins: woocommerce
  * Requires at least:    6.2
- * Tested up to:         7.0
+ * Tested up to:         7.1
  * WC requires at least: 6.5
- * WC tested up to:      11.1.2
+ * WC tested up to:      11.2.2
  * Requires PHP:         7.4
  * Stable tag:           3.13.1
  *
@@ -248,6 +248,28 @@ if ( in_array( 'woocommerce/woocommerce.php', get_option( 'active_plugins', arra
 			// Traditional CPT-based orders are in use.
 			update_post_meta( $id, $key, $value );
 		}
+	}
+
+	/**
+	 * Return the booking cart values with the dates in a fixed (Y-m-d) format.
+	 *
+	 * The cart stores the booking dates for display in the site's date format of the
+	 * current language, which strtotime() cannot always read (e.g. "2 de December de 2026"
+	 * with WPML). The cart also stores each date in Y-m-d under a "_ymd" key; this swaps
+	 * those in so the price code always parses a readable date. Older cart items have no
+	 * "_ymd" keys and are returned unchanged.
+	 *
+	 * @param array $booking_values Cart item 'mwb_mbfw_booking_values'.
+	 * @return array
+	 */
+	function wps_mbfw_get_booking_values_for_price( $booking_values ) {
+		$date_keys = array( 'date_time_from', 'date_time_to', 'single_cal_booking_dates', 'single_cal_date_time_from', 'single_cal_date_time_to' );
+		foreach ( $date_keys as $date_key ) {
+			if ( ! empty( $booking_values[ $date_key . '_ymd' ] ) ) {
+				$booking_values[ $date_key ] = $booking_values[ $date_key . '_ymd' ];
+			}
+		}
+		return $booking_values;
 	}
 
 

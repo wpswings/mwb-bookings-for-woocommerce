@@ -18,7 +18,9 @@
     </taxonomies>
 
     <!-- ========================================================= -->
-    <!-- 3. Product Meta Keys (Booking Products) -->
+    <!-- 3. Post Meta Keys (booking products and wps_global_booking) -->
+    <!-- WPML reads only ONE <custom-fields> block: keep every      -->
+    <!-- <custom-field> entry in this block.                        -->
     <!-- ========================================================= -->
     <custom-fields>
 
@@ -38,7 +40,7 @@
         <custom-field action="copy">mwb_mbfw_booking_unit_cost</custom-field>
         <custom-field action="copy">mwb_mbfw_booking_base_cost</custom-field>
         <custom-field action="copy">mwb_mbfw_booking_base_cost_hide</custom-field>
-        <custom-field action="copy">mwb_mbfw_general_cost_hide</custom-field>
+        <custom-field action="copy">mwb_mbfw_booking_general_cost_hide</custom-field>
         <custom-field action="copy">mwb_mbfw_show_additional_cost_details</custom-field>
         <custom-field action="copy">mwb_cost_date_range_notice</custom-field>
 
@@ -83,15 +85,11 @@
         <custom-field action="copy">_sku</custom-field>
         <custom-field action="copy">_manage_stock</custom-field>
 
-        <!-- Additional -->
-        <custom-field action="copy">_available_days</custom-field>
+        <!-- Dynamic Pricing -->
+        <custom-field action="copy">_dynamic_pricing_enabled</custom-field>
+        <custom-field action="copy">_dynamic_pricing_rules</custom-field>
 
-    </custom-fields>
-
-    <!-- ========================================================= -->
-    <!-- 4. Custom Post Type: wps_global_booking -->
-    <!-- ========================================================= -->
-    <custom-fields>
+        <!-- Global Calendar (wps_global_booking) -->
         <custom-field action="copy">_available_days</custom-field>
         <custom-field action="copy">_non_available_days</custom-field>
         <custom-field action="copy">_booking_default_price</custom-field>
@@ -101,7 +99,30 @@
         <custom-field action="copy">_ical_data_available_days</custom-field>
         <custom-field action="copy">_ical_data_unavailable_days</custom-field>
         <custom-field action="copy">_is_calendar_booking_product</custom-field>
+
     </custom-fields>
+
+    <!-- ========================================================= -->
+    <!-- 4. Term Meta Keys (mwb_booking_cost, mwb_booking_service) -->
+    <!-- ========================================================= -->
+    <custom-term-fields>
+
+        <!-- Costs -->
+        <custom-term-field action="copy">mwb_mbfw_booking_cost</custom-term-field>
+        <custom-term-field action="copy">mwb_mbfw_is_booking_cost_multiply_people</custom-term-field>
+        <custom-term-field action="copy">mwb_mbfw_is_booking_cost_multiply_duration</custom-term-field>
+
+        <!-- Services -->
+        <custom-term-field action="copy">mwb_mbfw_service_cost</custom-term-field>
+        <custom-term-field action="copy">mwb_mbfw_is_service_optional</custom-term-field>
+        <custom-term-field action="copy">mwb_mbfw_is_service_hidden</custom-term-field>
+        <custom-term-field action="copy">mwb_mbfw_is_service_has_quantity</custom-term-field>
+        <custom-term-field action="copy">mwb_mbfw_service_minimum_quantity</custom-term-field>
+        <custom-term-field action="copy">mwb_mbfw_service_maximum_quantity</custom-term-field>
+        <custom-term-field action="copy">mwb_mbfw_is_service_cost_multiply_people</custom-term-field>
+        <custom-term-field action="copy">mwb_mbfw_is_service_cost_multiply_duration</custom-term-field>
+
+    </custom-term-fields>
 
     <!-- ========================================================= -->
     <!-- 5. Option Keys (wp_options) -->

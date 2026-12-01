@@ -1,8 +1,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Bookings For WooCommerce 3.13.0\n"
-"POT-Creation-Date: 2026-10-01 15:30+0530\n"
-"PO-Revision-Date: 2026-10-01 15:31+0530\n"
+"POT-Creation-Date: 2026-11-04 18:28+0530\n"
+"PO-Revision-Date: 2026-11-04 18:28+0530\n"
 "Last-Translator: \n"
 "Language-Team: WP Swings\n"
 "Language: en_US\n"
@@ -18,1285 +18,1297 @@ msgstr ""
 "translate_nooped_plural\n"
 "X-Poedit-SearchPath-0: .\n"
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:139
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:140
 #: admin/partials/mwb-bookings-for-woocommerce-analytics.php:29
 msgid "Today"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:140
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:141
 msgid "Month"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:141
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:142
 msgid "Week"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:142
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:143
 msgid "Day"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:143
-#: common/class-mwb-bookings-for-woocommerce-common.php:158
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:144
+#: common/class-mwb-bookings-for-woocommerce-common.php:174
 msgid "List"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:159
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:160
 msgid "Booking cost should not be less than 0  !"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:160
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:161
 msgid "End time should be greater than start time"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:161
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:162
 msgid "Start time should be less than end time"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:162
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:163
 msgid "Service quantity should not be less than 0."
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:163
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:164
 msgid "Minimum quantity cannot be greater than maximum quantity."
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:225
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:226
 msgid "Please fill all field name before saving."
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:226
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:227
 msgid "Please fill all options before saving."
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:227
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:2638
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:228
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:2648
 msgid "Text"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:228
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:2639
-#: includes/class-mwb-bookings-for-woocommerce-onboarding-steps.php:365
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:229
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:2649
+#: includes/class-mwb-bookings-for-woocommerce-onboarding-steps.php:369
 msgid "Email"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:229
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:2640
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:230
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:2650
 msgid "Textarea"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:230
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:2641
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:231
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:2651
 msgid "Number"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:231
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:543
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:2642
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:232
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:553
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:2652
 msgid "Select"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:232
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:2643
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:233
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:2653
 msgid "Checkbox"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:233
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:234
 msgid "Radio"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:234
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:2645
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:235
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:2655
 msgid "Date"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:235
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:2646
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:236
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:2656
 msgid "Multiselect"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:236
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:2610
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:237
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:2620
 msgid "Field Label"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:237
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:238
 msgid "Required"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:308
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:309
 msgid "Wps Bookings For WooCommerce"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:442
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:443
 msgid "Enable Plugin"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:444
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:445
 msgid "Enable plugin."
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:451
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:452
 msgid "Enable Bookings"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:453
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:454
 msgid ""
 "Enable to start the bookings for customers else customers can not do the "
 "bookings."
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:460
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:461
 msgid "Disable book now button on empty form"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:462
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:463
 msgid "Disable book now button if dates are not choosen on calendar ."
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:480
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:564
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:618
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:470
+msgid "Enable auto status change to completion after the payment is processed"
+msgstr ""
+
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:472
+msgid ""
+"When enabled, a booking-only order is moved from Processing to Completed "
+"automatically once its payment is processed. When disabled (default), the "
+"order stays in Processing. Orders that need admin confirmation are never "
+"completed automatically."
+msgstr ""
+
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:490
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:574
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:628
 msgid "Save Settings"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:496
-#: includes/class-mwb-bookings-for-woocommerce.php:489
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:506
+#: includes/class-mwb-bookings-for-woocommerce.php:495
 msgid "Booking Form Settings"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:498
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:508
 msgid "Booking Form Settings Heading"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:503
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:513
 msgid "Display Included Services"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:507
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:517
 #, php-format
 msgid "Enable this to show %s on the booking form."
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:508
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:518
 msgid "booking services"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:516
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:526
 msgid "Display Totals"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:518
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:528
 msgid ""
 "Enable this to display the booking total for different services and "
 "quantities while booking."
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:525
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:535
 msgid "Please Select the language for calendar"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:528
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:538
 msgid "Specify the language for the days and months of the calendar."
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:535
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:545
 msgid "Please Select start day of the week"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:538
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:548
 msgid "Specify the first day of the week."
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:544
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:3142
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:554
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:3152
 msgid "Sunday"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:545
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:3136
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:555
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:3146
 msgid "Monday"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:546
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:3137
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:556
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:3147
 msgid "Tuesday"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:547
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:3138
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:557
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:3148
 msgid "Wednesday"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:548
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:558
 msgid "Thrusday"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:549
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:3140
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:559
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:3150
 msgid "Friday"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:550
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:3141
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:560
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:3151
 msgid "Saturday"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:581
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:591
 msgid "Enable availability setting"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:586
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:596
 msgid ""
 "Enable this to apply availability setting for your product, Your Product "
 "will appear only in available time set up by you."
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:590
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:600
 msgid "Daily Start Time"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:596
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:606
 msgid ""
 "Please choose daily start time, users will be able to book from this time."
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:599
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:609
 msgid "Daily End Time"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:605
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:615
 msgid ""
 "Please choose daily end time, bookings will be closed for users after this "
 "time."
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:736
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:746
 msgid "Id of some field is missing"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:739
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:749
 msgid "Settings saved Successfully"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:753
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:763
 msgid "Booking product"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:774
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:784
 #: admin/partials/mwb-bookings-for-woocommerce-admin-dashboard.php:111
-#: includes/class-mwb-bookings-for-woocommerce.php:443
+#: includes/class-mwb-bookings-for-woocommerce.php:449
 msgid "General Settings"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:780
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:790
 msgid "Costs"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:786
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:1603
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:1837
-#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:676
-#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:685
-#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:755
-#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:764
-#: common/class-mwb-bookings-for-woocommerce-common.php:1288
-#: public/class-mwb-bookings-for-woocommerce-public.php:1056
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:796
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:1613
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:1847
+#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:662
+#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:671
+#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:741
+#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:750
+#: common/class-mwb-bookings-for-woocommerce-common.php:1529
+#: public/class-mwb-bookings-for-woocommerce-public.php:1048
 #: public/templates/mwb-bookings-for-woocommerce-public-show-people-option.php:21
 msgid "People"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:792
-#: mwb-bookings-for-woocommerce.php:269
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:802
+#: mwb-bookings-for-woocommerce.php:267
 msgid "Services"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:798
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:808
 msgid "Availability"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:821
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:831
 msgid "Booking type"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:823
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:833
 msgid "Dual Calendar"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:824
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:834
 msgid "Single Calendar"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:826
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:836
 msgid ""
 "Notice : Please go to availability setting and set available days and time "
 "slot !"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:829
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:1841
-#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:689
-#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:768
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:839
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:1851
+#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:675
+#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:754
 msgid "Quantity"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:831
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:841
 msgid "Customers can choose"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:832
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:842
 msgid "Fixed unit"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:835
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:845
 msgid ""
 "Select the booking criteria. If it is Set Daily time slots predetermined, "
 "enter the fixed number; otherwise, customer will opt for any number for "
 "booking."
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:842
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:852
 msgid "Booking Confirmation"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:843
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:853
 msgid "Booking confirmation required by admin."
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:851
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:861
 msgid "Cancellation Allowed"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:852
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:862
 msgid ""
 "When you enable this option, your users will be able to effortlessly cancel "
 "any booking requests they previously placed."
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:865
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:875
 msgid "Order statuses"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:869
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:879
 msgid ""
 "Please select the desired order statuses at which the orders can be "
 "cancelled by users."
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:879
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:889
 msgid "Booking Unit"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:884
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:894
 msgid "Please select booking unit to consider while booking."
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:886
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:896
 msgid "Day(s)"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:887
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:897
 msgid "Hour(s)"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:897
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:907
 msgid "Enable to show check-in and check-out time with date on calender"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:898
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:908
 msgid ""
 "This option would enable to show check-in and check-out time with dates on "
 "calendar on the site ( a calendar will be shown while booking )."
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:904
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:914
 msgid "Daily booking start time on calendar"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:908
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:918
 msgid "Set daily booking start time on frontend"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:916
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:926
 msgid "Daily booking end time on calendar"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:920
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:930
 msgid "Set daily booking end time on frontend"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:941
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:951
 msgid "Hide General Cost from Product Page"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:942
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:952
 msgid "Enable to hide General cost from Product Page."
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:950
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:960
 msgid "Booking Unit Cost"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:951
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:961
 msgid ""
 "Enter unit cost i.e. the booking unit cost for the particular service that "
 "you’re opting to book for."
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:966
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:976
 msgid "Booking Unit Cost Per People"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:967
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:977
 msgid ""
 "Enabling this would determine your booking unit cost multiplied by number of "
 "people."
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:975
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:985
 msgid "Hide Base Cost from Product Page"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:976
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:986
 msgid "Enable to hide Base cost from Product Page."
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:984
-#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:402
-#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:605
-#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:680
-#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:759
-#: common/class-mwb-bookings-for-woocommerce-common.php:742
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:994
+#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:400
+#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:591
+#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:666
+#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:745
+#: common/class-mwb-bookings-for-woocommerce-common.php:861
 msgid "Base Cost"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:985
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:995
 msgid ""
 "Enter base cost i.e. the base rental cost for the service that you’re opting "
 "to book for. "
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:1000
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:1010
 msgid "Base Cost Per People"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:1001
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:1011
 msgid ""
 "Enabling this would determine your booking base cost multiplied by number of "
 "people."
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:1012
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:1022
 msgid "Show notice of cost range on product page"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:1013
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:1023
 msgid "Enabling this Show notice of cost range on product page."
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:1024
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:1034
 #, php-format
 msgid ""
 "To Add Additional cost Please add Booking costs in the Booking costs "
 "taxonomy %s , and select Booking costs tags."
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:1034
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:1044
 msgid "Show Additional Cost on Product Page"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:1035
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:1045
 msgid "Enable to show all the Additional cost on Product Page."
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:1051
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:1061
 msgid "Enable People Option"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:1054
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:1064
 msgid "People Option will be Visible While Booking."
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:1064
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:1074
 msgid "Minimum No. of People"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:1065
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:1075
 msgid "Minimum Number of People Per Booking"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:1081
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:1091
 msgid "Maximum No. of People"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:1082
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:1092
 msgid "Maximum Number of People Per Booking"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:1100
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:1110
 msgid "Add Extra Services"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:1103
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:1113
 msgid "Add Extra Services, will be chosen by Customer while Booking."
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:1112
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:1122
 #, php-format
 msgid ""
 "To Add Additional Services Please add Booking Services in the Booking "
 "Services taxonomy %s and select Services taxonomy from tag."
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:1126
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:1136
 msgid "Choose Upcoming Holiday to disable booking on that day"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:1129
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:1139
 msgid "Bookings will be unavailable on that day."
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:1149
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:1159
 #, php-format
 msgid "To Choose daily start time and end time please %s."
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:1150
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:1160
 msgid "visit here"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:1157
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:1167
 msgid "Set days availability"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:1160
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:1170
 msgid "Bookings will be available on these days."
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:1169
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:1179
 msgid "Set days availability upto"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:1172
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:1182
 msgid "Bookings will be available till the day selected these days."
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:1184
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:1194
 msgid "Enable to use Days availabilty and days availability upto Together"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:1185
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:1195
 msgid ""
 "Enable if you want days availabilty and days availability upto worked "
 "together."
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:1192
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:1202
 msgid "Booking Slot format"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:1197
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:1207
 msgid "Please select date format to display in fornt end while booking."
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:1199
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:1209
 msgid "24 hour"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:1200
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:1210
 msgid "AM/PM"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:1208
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:1218
 msgid "Hide/Disable Unavailable Slots "
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:1213
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:1223
 msgid ""
 "Please select the option to hide or disable slots when slot is unavailable."
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:1215
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:1225
 msgid "Hide"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:1216
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:1226
 msgid "Disable"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:1226
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:1236
 msgid "Enable if create slots for night hours"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:1227
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:1237
 msgid "Bookings can be done from 23:00 - 01:00."
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:1423
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:1536
-#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:267
-#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:504
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:1433
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:1546
+#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:265
+#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:490
 msgid "Booking Cost"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:1424
-#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:507
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:1434
+#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:493
 msgid "Please Add Booking cost here."
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:1430
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:1548
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:1732
-#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:278
-#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:512
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:1440
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:1558
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:1742
+#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:276
+#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:498
 msgid "Multiply by No. of People"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:1434
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:1551
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:1656
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:1735
-#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:283
-#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:318
-#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:515
-#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:541
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:1444
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:1561
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:1666
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:1745
+#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:281
+#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:316
+#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:501
+#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:527
 msgid "Either to multiply by number of people."
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:1437
-#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:520
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:1447
+#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:506
 msgid "Multiply by Duration"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:1441
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:1559
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:1743
-#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:294
-#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:523
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:1451
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:1569
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:1753
+#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:292
+#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:509
 msgid "Either to multiply by Duration of Booking."
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:1472
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:1509
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:1482
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:1519
 msgid "="
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:1539
-#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:272
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:1549
+#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:270
 msgid "Please Add booking cost here."
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:1556
-#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:289
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:1566
+#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:287
 msgid "Multiply by Duration of Booking"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:1602
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:1836
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:2550
-#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:675
-#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:684
-#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:754
-#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:763
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:1612
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:1846
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:2560
+#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:661
+#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:670
+#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:740
+#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:749
 msgid "Cost"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:1604
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:1838
-#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:677
-#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:686
-#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:756
-#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:765
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:1614
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:1848
+#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:663
+#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:672
+#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:742
+#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:751
 msgid "Duration"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:1645
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:1721
-#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:302
-#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:530
-#: common/class-mwb-bookings-for-woocommerce-common.php:730
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:1655
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:1731
+#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:300
+#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:516
+#: common/class-mwb-bookings-for-woocommerce-common.php:849
 msgid "Service Cost"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:1646
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:1724
-#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:307
-#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:533
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:1656
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:1734
+#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:305
+#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:519
 msgid "Please Add service cost here."
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:1652
-#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:313
-#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:538
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:1662
+#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:311
+#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:524
 msgid "Multiply by Number of People"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:1659
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:1740
-#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:324
-#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:546
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:1669
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:1750
+#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:322
+#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:532
 msgid "Multiply by Booking Duration"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:1663
-#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:329
-#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:549
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:1673
+#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:327
+#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:535
 msgid "Either to multiply by Booking Duration."
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:1666
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:1748
-#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:335
-#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:554
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:1676
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:1758
+#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:333
+#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:540
 msgid "If Optional"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:1670
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:1751
-#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:340
-#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:557
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:1680
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:1761
+#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:338
+#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:543
 msgid "Either the Service is Optional."
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:1673
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:1756
-#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:346
-#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:562
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:1683
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:1766
+#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:344
+#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:548
 msgid "If Hidden"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:1677
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:1759
-#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:351
-#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:565
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:1687
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:1769
+#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:349
+#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:551
 msgid "Either the Service is Hidden."
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:1680
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:1764
-#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:357
-#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:570
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:1690
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:1774
+#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:355
+#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:556
 msgid "If has Quantity"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:1684
-#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:362
-#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:573
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:1694
+#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:360
+#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:559
 msgid "Either the service has quantity."
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:1690
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:1772
-#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:367
-#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:412
-#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:578
-#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:613
-#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:681
-#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:760
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:1700
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:1782
+#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:365
+#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:410
+#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:564
+#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:599
+#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:667
+#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:746
 msgid "Minimum Quantity"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:1691
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:1775
-#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:373
-#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:581
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:1701
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:1785
+#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:371
+#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:567
 msgid "Please Add Minimum Quantity of the Service Bookable."
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:1699
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:1782
-#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:378
-#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:422
-#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:586
-#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:621
-#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:682
-#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:761
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:1709
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:1792
+#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:376
+#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:420
+#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:572
+#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:607
+#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:668
+#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:747
 msgid "Maximum Quantity"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:1700
-#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:384
-#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:589
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:1710
+#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:382
+#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:575
 msgid "Please Add Maximum Quantity of the Service Bookable."
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:1767
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:1777
 msgid "Either the Service has Quantity."
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:1785
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:1795
 msgid "Please Add Maximum Quantity."
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:1839
-#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:687
-#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:766
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:1849
+#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:673
+#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:752
 msgid "Optional"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:1840
-#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:688
-#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:767
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:1850
+#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:674
+#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:753
 msgid "Hidden"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:1887
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:1897
 msgid "yes"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:1889
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:1899
 msgid "no"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:1906
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:1928
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:1916
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:1938
 msgid "This order contains Booking Service/Product."
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:1907
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:1929
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:1917
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:1939
 msgid "Booking Order"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:1951
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:1961
 msgid "choose filter.."
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:1954
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:1964
 msgid "Filter by Booking"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:2020
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:2030
 #: admin/partials/mwb-bookings-for-woocommerce-analytics.php:39
 #: admin/partials/mwb-bookings-for-woocommerce-time-slot.php:35
-#: common/class-mwb-bookings-for-woocommerce-common.php:1335
-#: common/class-mwb-bookings-for-woocommerce-common.php:1367
-#: public/class-mwb-bookings-for-woocommerce-public.php:846
-#: public/class-mwb-bookings-for-woocommerce-public.php:861
-#: public/class-mwb-bookings-for-woocommerce-public.php:901
-#: public/class-mwb-bookings-for-woocommerce-public.php:1089
+#: common/class-mwb-bookings-for-woocommerce-common.php:1576
+#: common/class-mwb-bookings-for-woocommerce-common.php:1608
+#: public/class-mwb-bookings-for-woocommerce-public.php:833
+#: public/class-mwb-bookings-for-woocommerce-public.php:848
+#: public/class-mwb-bookings-for-woocommerce-public.php:888
+#: public/class-mwb-bookings-for-woocommerce-public.php:1081
 msgid "From"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:2022
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:2032
 #: admin/partials/mwb-bookings-for-woocommerce-time-slot.php:36
-#: common/class-mwb-bookings-for-woocommerce-common.php:1338
-#: common/class-mwb-bookings-for-woocommerce-common.php:1370
-#: public/class-mwb-bookings-for-woocommerce-public.php:847
-#: public/class-mwb-bookings-for-woocommerce-public.php:862
-#: public/class-mwb-bookings-for-woocommerce-public.php:905
-#: public/class-mwb-bookings-for-woocommerce-public.php:1093
+#: common/class-mwb-bookings-for-woocommerce-common.php:1579
+#: common/class-mwb-bookings-for-woocommerce-common.php:1611
+#: public/class-mwb-bookings-for-woocommerce-public.php:834
+#: public/class-mwb-bookings-for-woocommerce-public.php:849
+#: public/class-mwb-bookings-for-woocommerce-public.php:892
+#: public/class-mwb-bookings-for-woocommerce-public.php:1085
 msgid "To"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:2024
-#: common/class-mwb-bookings-for-woocommerce-common.php:1399
-#: public/class-mwb-bookings-for-woocommerce-public.php:1099
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:2034
+#: common/class-mwb-bookings-for-woocommerce-common.php:1640
+#: public/class-mwb-bookings-for-woocommerce-public.php:1091
 msgid "Booking Dates"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:2315
-#: common/class-mwb-bookings-for-woocommerce-common.php:1310
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:2325
+#: common/class-mwb-bookings-for-woocommerce-common.php:1551
 msgid "Service(s)"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:2363
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:2373
 msgid "Azerbaijani"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:2365
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:2375
 msgid "Default (English)"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:2366
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:2376
 msgid "Austria"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:2367
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:2377
 msgid "Belarusian"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:2368
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:2378
 msgid "Bulgarian"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:2369
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:2379
 msgid "Bengali"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:2370
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:2380
 msgid "Bosnian"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:2371
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:2381
 msgid "Catalan"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:2372
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:2382
 msgid "Czech"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:2373
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:2383
 msgid "Welsh"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:2374
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:2384
 msgid "Danish"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:2375
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:2385
 msgid "German"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:2376
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:2386
 msgid "Esperanto"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:2377
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:2387
 msgid "Spanish"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:2378
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:2388
 msgid "Estonian"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:2379
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:2389
 msgid "Persian"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:2380
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:2390
 msgid "Finnish"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:2381
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:2391
 msgid "French"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:2382
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:2392
 msgid "Greek"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:2383
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:2393
 msgid "Hebrew"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:2384
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:2394
 msgid "Hindi"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:2385
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:2395
 msgid "Croatian"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:2386
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:2396
 msgid "Hungarian"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:2387
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:2397
 msgid "Indonesian"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:2388
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:2398
 msgid "Icelandic"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:2389
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:2399
 msgid "Italian"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:2390
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:2400
 msgid "Japanese"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:2391
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:2401
 msgid "Georgian"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:2392
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:2402
 msgid "Khmer"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:2393
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:2403
 msgid "Korean"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:2394
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:2404
 msgid "Lithuanian"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:2395
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:2405
 msgid "Latvian"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:2396
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:2406
 msgid "Macedonian"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:2397
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:2407
 msgid "Mongolian"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:2398
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:2408
 msgid "Burmese"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:2399
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:2409
 msgid "Dutch"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:2400
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:2410
 msgid "Norwegian"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:2401
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:2411
 msgid "Punjabi"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:2402
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:2412
 msgid "Polish"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:2403
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:2413
 msgid "Portuguese"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:2404
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:2414
 msgid "Romanian"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:2405
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:2415
 msgid "Russian"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:2406
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:2416
 msgid "Sinhala"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:2407
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:2417
 msgid "Slovak"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:2408
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:2418
 msgid "Slovenian"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:2409
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:2419
 msgid "Albanian"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:2410
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:2420
 msgid "Serbian"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:2411
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:2421
 msgid "Swedish"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:2412
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:2422
 msgid "Thai"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:2413
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:2423
 msgid "Turkish"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:2414
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:2424
 msgid "Ukrainian"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:2415
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:2425
 msgid "Uzbek"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:2416
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:2426
 msgid "Vietnamese"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:2417
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:2427
 msgid "Chinese (Simplified)"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:2440
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:2450
 msgid "Global Bookings"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:2441
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:2451
 msgid "Global Booking"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:2442
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:2452
 msgid "Add New Booking"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:2443
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:2453
 msgid "Edit Booking"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:2459
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:2461
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:2469
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:2471
 msgid "Calendar Forms"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:2460
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:2462
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:2470
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:2472
 msgid "Calendar Form"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:2463
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:2473
 msgid "Add New"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:2464
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:2474
 msgid "Add New Form"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:2465
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:2475
 msgid "New Form"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:2466
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:2476
 msgid "Edit Form"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:2467
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:2477
 msgid "View Form"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:2468
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:2478
 msgid "Search Forms"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:2469
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:2479
 msgid "No forms found."
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:2491
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:2501
 msgid "Booking Settings"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:2494
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:2504
 msgid "Airbnb iCal Export Link"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:2502
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:2512
 msgid "Form Fields"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:2510
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:2520
 msgid "Form View"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:2518
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:2528
 msgid "Select Form"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:2526
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:2536
 #: admin/partials/mwb-bookings-for-woocommerce-admin-dashboard.php:135
 #: admin/partials/mwb-bookings-for-woocommerce-overview.php:58
-#: includes/class-mwb-bookings-for-woocommerce.php:474
+#: includes/class-mwb-bookings-for-woocommerce.php:480
 msgid "Availability Settings"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:2553
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:2563
 msgid "Available Days"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:2556
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:2566
 msgid "Non-Available Days"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:2559
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:2569
 msgid "Availibilty Color"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:2562
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:2572
 msgid "AirBNB ical link"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:2611
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:2621
 msgid "Type"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:2612
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:2622
 msgid "Options"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:2614
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:2624
 #: admin/partials/mwb-bookings-for-woocommerce-time-slot.php:37
 #: public/partials/wps-mybookings-details-tab.php:25
 msgid "Actions"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:2626
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:2636
 msgid "Label"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:2644
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:2654
 msgid " Radio"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:2660
-#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:452
-#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:658
-#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:717
-#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:777
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:2670
+#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:438
+#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:644
+#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:703
+#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:763
 msgid "Delete"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:2670
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:2680
 msgid "Add Field"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:2698
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:2708
 msgid "Choose a form:"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:2909
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:2919
 msgid "Shortcode"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:2929
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:2939
 msgid "Copy"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:2957
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:2967
 msgid "Once every 5 minutes"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:3077
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:3087
 msgid "Form"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:3139
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:3149
 msgid "Thursday"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:3146
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:3156
 msgid "Maximum Bookings Per Date"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:3155
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:3165
 msgid "This limit will apply to every date."
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:3166
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:3176
 msgid "Enable Booking Limit Per Order"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:3171
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:3181
 msgid "Maximum Bookings Per Order"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:3180
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:3190
 msgid ""
 "This limit will apply to every order, which means that maximum four dates "
 "can be added at a time."
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:3184
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:3194
 msgid "Weekly Off"
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-admin.php:3185
+#: admin/class-mwb-bookings-for-woocommerce-admin.php:3195
 msgid "Select the days of the week that are unavailable for booking."
 msgstr ""
 
@@ -1317,7 +1329,7 @@ msgstr ""
 msgid "No data to export."
 msgstr ""
 
-#: admin/class-mwb-bookings-for-woocommerce-analytics.php:369
+#: admin/class-mwb-bookings-for-woocommerce-analytics.php:357
 msgid "N/A"
 msgstr ""
 
@@ -1330,7 +1342,7 @@ msgid "PLUGIN GUIDE"
 msgstr ""
 
 #: admin/partials/mwb-bookings-for-woocommerce-admin-dashboard.php:105
-#: includes/class-mwb-bookings-for-woocommerce.php:437
+#: includes/class-mwb-bookings-for-woocommerce.php:443
 msgid "Overview"
 msgstr ""
 
@@ -1355,7 +1367,7 @@ msgid "BOOKING SETUP"
 msgstr ""
 
 #: admin/partials/mwb-bookings-for-woocommerce-admin-dashboard.php:117
-#: includes/class-mwb-bookings-for-woocommerce.php:449
+#: includes/class-mwb-bookings-for-woocommerce.php:455
 msgid "Configuration Settings"
 msgstr ""
 
@@ -1370,7 +1382,7 @@ msgid "INSIGHTS"
 msgstr ""
 
 #: admin/partials/mwb-bookings-for-woocommerce-admin-dashboard.php:123
-#: includes/class-mwb-bookings-for-woocommerce.php:455
+#: includes/class-mwb-bookings-for-woocommerce.php:461
 msgid "Analytics"
 msgstr ""
 
@@ -1385,7 +1397,7 @@ msgid "CALENDAR VIEW"
 msgstr ""
 
 #: admin/partials/mwb-bookings-for-woocommerce-admin-dashboard.php:129
-#: includes/class-mwb-bookings-for-woocommerce.php:469
+#: includes/class-mwb-bookings-for-woocommerce.php:475
 msgid "Bookings Calendar"
 msgstr ""
 
@@ -1420,13 +1432,13 @@ msgid "Watch Video"
 msgstr ""
 
 #: admin/partials/mwb-bookings-for-woocommerce-admin-dashboard.php:205
-#: mwb-bookings-for-woocommerce.php:267
+#: mwb-bookings-for-woocommerce.php:265
 msgid "Documentation"
 msgstr ""
 
 #: admin/partials/mwb-bookings-for-woocommerce-admin-dashboard.php:208
 #: admin/partials/mwb-bookings-for-woocommerce-overview.php:116
-#: mwb-bookings-for-woocommerce.php:268
+#: mwb-bookings-for-woocommerce.php:266
 msgid "Support"
 msgstr ""
 
@@ -1547,8 +1559,8 @@ msgid "to"
 msgstr ""
 
 #: admin/partials/mwb-bookings-for-woocommerce-analytics.php:46
-#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:660
-#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:779
+#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:646
+#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:765
 msgid "Apply"
 msgstr ""
 
@@ -1601,7 +1613,7 @@ msgid "Product"
 msgstr ""
 
 #: admin/partials/mwb-bookings-for-woocommerce-analytics.php:142
-#: public/class-mwb-bookings-for-woocommerce-public.php:1311
+#: public/class-mwb-bookings-for-woocommerce-public.php:1302
 msgid "Bookings"
 msgstr ""
 
@@ -1786,7 +1798,7 @@ msgid "Contact us!"
 msgstr ""
 
 #: admin/partials/mwb-bookings-for-woocommerce-overview.php:115
-#: mwb-bookings-for-woocommerce.php:265
+#: mwb-bookings-for-woocommerce.php:263
 msgid "Demo"
 msgstr ""
 
@@ -1803,171 +1815,171 @@ msgstr ""
 msgid "Term name is required."
 msgstr ""
 
-#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:119
+#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:116
 msgid "New item added successfully."
 msgstr ""
 
-#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:120
+#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:117
 msgid "Item updated successfully."
 msgstr ""
 
-#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:121
+#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:118
 msgid "Item deleted successfully."
 msgstr ""
 
-#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:158
-#: common/class-mwb-bookings-for-woocommerce-common.php:189
+#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:152
+#: common/class-mwb-bookings-for-woocommerce-common.php:205
 msgid "Add New Booking Cost"
 msgstr ""
 
-#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:159
-#: common/class-mwb-bookings-for-woocommerce-common.php:184
+#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:153
+#: common/class-mwb-bookings-for-woocommerce-common.php:200
 msgid "Search Booking Cost"
 msgstr ""
 
-#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:160
+#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:154
 msgid ""
 "This setting tab allows you to create different types of additional booking "
 "costs for your booking products i.e. the part of your booking product's "
 "additional resources or addons."
 msgstr ""
 
-#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:162
+#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:156
 msgid "Add New People Type"
 msgstr ""
 
-#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:163
+#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:157
 msgid "Search People Type"
 msgstr ""
 
-#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:164
+#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:158
 msgid ""
 "You can create different types of people for your booking requests by using "
 "this setting tab. This is entirely optional; still, if your business "
 "requires type flexibility when bookings, then employ it."
 msgstr ""
 
-#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:166
-#: common/class-mwb-bookings-for-woocommerce-common.php:218
+#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:160
+#: common/class-mwb-bookings-for-woocommerce-common.php:234
 msgid "Add New Booking Service"
 msgstr ""
 
-#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:167
-#: common/class-mwb-bookings-for-woocommerce-common.php:213
+#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:161
+#: common/class-mwb-bookings-for-woocommerce-common.php:229
 msgid "Search Booking Service"
 msgstr ""
 
-#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:168
+#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:162
 msgid ""
 "This setting tab allows you to create different types of additional services "
 "for your booking products."
 msgstr ""
 
-#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:223
+#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:221
 #, php-format
 msgid "Edit %s"
 msgstr ""
 
-#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:227
+#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:225
 msgid "Back to list"
 msgstr ""
 
-#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:238
-#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:478
-#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:673
-#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:752
+#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:236
+#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:464
+#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:659
+#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:738
 msgid "Name"
 msgstr ""
 
-#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:241
-#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:481
+#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:239
+#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:467
 msgid "The name is how it appears on your site."
 msgstr ""
 
-#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:247
-#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:486
+#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:245
+#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:472
 msgid "Slug"
 msgstr ""
 
-#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:250
-#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:489
+#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:248
+#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:475
 msgid ""
 "The &ldquo;slug&rdquo; is the URL-friendly version of the name. It is "
 "usually all lowercase and contains only letters, numbers, and hyphens."
 msgstr ""
 
-#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:256
-#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:494
+#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:254
+#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:480
 msgid "Description"
 msgstr ""
 
-#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:259
-#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:497
+#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:257
+#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:483
 msgid ""
 "The description is not prominent by default; however, some themes may show "
 "it."
 msgstr ""
 
-#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:392
-#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:597
-#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:679
-#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:758
+#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:390
+#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:583
+#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:665
+#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:744
 msgid "Unit Cost"
 msgstr ""
 
-#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:397
-#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:600
+#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:395
+#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:586
 msgid ""
 "Enter unit cost i.e. the booking unit cost for the people type that you’re "
 "creating to book for."
 msgstr ""
 
-#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:407
-#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:608
+#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:405
+#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:594
 msgid ""
 "Enter base cost i.e. the base rental cost for the people type that you’re "
 "creating to book for."
 msgstr ""
 
-#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:417
-#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:616
+#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:415
+#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:602
 msgid ""
 "Minimum Quantity of peoples allowed for respective people type that you’re "
 "creating."
 msgstr ""
 
-#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:427
-#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:624
+#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:425
+#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:610
 msgid ""
 "Maximum Quantity of peoples allowed for respective people type that you’re "
 "creating."
 msgstr ""
 
-#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:436
+#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:434
 msgid "Update"
 msgstr ""
 
-#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:451
-#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:716
+#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:437
+#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:702
 msgid "Are you sure you want to delete this item?"
 msgstr ""
 
-#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:657
-#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:776
+#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:643
+#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:762
 msgid "Bulk actions"
 msgstr ""
 
-#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:664
-#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:783
+#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:650
+#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:769
 #, php-format
 msgid "%d item"
 msgstr ""
 
-#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:713
+#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:699
 msgid "Edit"
 msgstr ""
 
-#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:744
+#: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php:730
 msgid "No items found."
 msgstr ""
 
@@ -1999,296 +2011,311 @@ msgstr ""
 msgid "Save"
 msgstr ""
 
-#: common/class-mwb-bookings-for-woocommerce-common.php:95
+#: common/class-mwb-bookings-for-woocommerce-common.php:111
 msgid ""
 "Please choose the dates from calendar with correct format, wrong format can "
 "not be entered"
 msgstr ""
 
-#: common/class-mwb-bookings-for-woocommerce-common.php:98
+#: common/class-mwb-bookings-for-woocommerce-common.php:114
 msgid "Are you sure to cancel Booking order?"
 msgstr ""
 
-#: common/class-mwb-bookings-for-woocommerce-common.php:99
+#: common/class-mwb-bookings-for-woocommerce-common.php:115
 msgid ""
 "It looks like some dates are not available in between the dates choosen by "
 "you! , please select available dates!"
 msgstr ""
 
-#: common/class-mwb-bookings-for-woocommerce-common.php:146
+#: common/class-mwb-bookings-for-woocommerce-common.php:162
 msgid "Looks Like you have no bookings yet."
 msgstr ""
 
-#: common/class-mwb-bookings-for-woocommerce-common.php:147
+#: common/class-mwb-bookings-for-woocommerce-common.php:163
 msgid "Manage your bookings effortlessly."
 msgstr ""
 
-#: common/class-mwb-bookings-for-woocommerce-common.php:148
+#: common/class-mwb-bookings-for-woocommerce-common.php:164
 msgid "View, Cancel or Add your bookings to Google calendar with ease."
 msgstr ""
 
-#: common/class-mwb-bookings-for-woocommerce-common.php:149
+#: common/class-mwb-bookings-for-woocommerce-common.php:165
 msgid "No order found with the following status."
 msgstr ""
 
-#: common/class-mwb-bookings-for-woocommerce-common.php:150
+#: common/class-mwb-bookings-for-woocommerce-common.php:166
 msgid "Add to Google Calendar"
 msgstr ""
 
-#: common/class-mwb-bookings-for-woocommerce-common.php:151
+#: common/class-mwb-bookings-for-woocommerce-common.php:167
 msgid "View Order"
 msgstr ""
 
-#: common/class-mwb-bookings-for-woocommerce-common.php:152
+#: common/class-mwb-bookings-for-woocommerce-common.php:168
 msgid "Cancel Booking"
 msgstr ""
 
-#: common/class-mwb-bookings-for-woocommerce-common.php:153
+#: common/class-mwb-bookings-for-woocommerce-common.php:169
 #: public/partials/wps-mybookings-details-tab.php:21
 msgid "Order ID"
 msgstr ""
 
-#: common/class-mwb-bookings-for-woocommerce-common.php:154
+#: common/class-mwb-bookings-for-woocommerce-common.php:170
 msgid "Status"
 msgstr ""
 
-#: common/class-mwb-bookings-for-woocommerce-common.php:155
+#: common/class-mwb-bookings-for-woocommerce-common.php:171
 msgid "Payment Method"
 msgstr ""
 
-#: common/class-mwb-bookings-for-woocommerce-common.php:156
+#: common/class-mwb-bookings-for-woocommerce-common.php:172
 msgid "Book now"
 msgstr ""
 
-#: common/class-mwb-bookings-for-woocommerce-common.php:157
+#: common/class-mwb-bookings-for-woocommerce-common.php:173
 msgid "Load more"
 msgstr ""
 
-#: common/class-mwb-bookings-for-woocommerce-common.php:159
+#: common/class-mwb-bookings-for-woocommerce-common.php:175
 msgid "Grid"
 msgstr ""
 
-#: common/class-mwb-bookings-for-woocommerce-common.php:160
+#: common/class-mwb-bookings-for-woocommerce-common.php:176
 msgid "All orders"
 msgstr ""
 
-#: common/class-mwb-bookings-for-woocommerce-common.php:182
-#: common/class-mwb-bookings-for-woocommerce-common.php:756
+#: common/class-mwb-bookings-for-woocommerce-common.php:198
+#: common/class-mwb-bookings-for-woocommerce-common.php:875
 msgid "Additional Costs"
 msgstr ""
 
-#: common/class-mwb-bookings-for-woocommerce-common.php:183
-#: common/class-mwb-bookings-for-woocommerce-common.php:193
+#: common/class-mwb-bookings-for-woocommerce-common.php:199
+#: common/class-mwb-bookings-for-woocommerce-common.php:209
 msgid "Booking Costs"
 msgstr ""
 
-#: common/class-mwb-bookings-for-woocommerce-common.php:185
+#: common/class-mwb-bookings-for-woocommerce-common.php:201
 msgid "All Booking Costs"
 msgstr ""
 
-#: common/class-mwb-bookings-for-woocommerce-common.php:186
+#: common/class-mwb-bookings-for-woocommerce-common.php:202
 msgid "View Booking Cost"
 msgstr ""
 
-#: common/class-mwb-bookings-for-woocommerce-common.php:187
+#: common/class-mwb-bookings-for-woocommerce-common.php:203
 msgid "Edit Booking Cost"
 msgstr ""
 
-#: common/class-mwb-bookings-for-woocommerce-common.php:188
+#: common/class-mwb-bookings-for-woocommerce-common.php:204
 msgid "Update Booking Cost"
 msgstr ""
 
-#: common/class-mwb-bookings-for-woocommerce-common.php:190
+#: common/class-mwb-bookings-for-woocommerce-common.php:206
 msgid "New Booking Cost Name"
 msgstr ""
 
-#: common/class-mwb-bookings-for-woocommerce-common.php:191
+#: common/class-mwb-bookings-for-woocommerce-common.php:207
 msgid "No Booking Cost Found"
 msgstr ""
 
-#: common/class-mwb-bookings-for-woocommerce-common.php:192
+#: common/class-mwb-bookings-for-woocommerce-common.php:208
 msgid "Back to Booking Costs"
 msgstr ""
 
-#: common/class-mwb-bookings-for-woocommerce-common.php:198
-#: common/class-mwb-bookings-for-woocommerce-common.php:256
+#: common/class-mwb-bookings-for-woocommerce-common.php:214
+#: common/class-mwb-bookings-for-woocommerce-common.php:272
 msgid ""
 "This setting tab allows you to create different types of additional booking "
 "costs for your booking products i.e. the part of your booking product’s "
 "additional resources or addons."
 msgstr ""
 
-#: common/class-mwb-bookings-for-woocommerce-common.php:211
+#: common/class-mwb-bookings-for-woocommerce-common.php:227
 msgid "Additional Services"
 msgstr ""
 
-#: common/class-mwb-bookings-for-woocommerce-common.php:212
-#: common/class-mwb-bookings-for-woocommerce-common.php:222
+#: common/class-mwb-bookings-for-woocommerce-common.php:228
+#: common/class-mwb-bookings-for-woocommerce-common.php:238
 msgid "Booking Services"
 msgstr ""
 
-#: common/class-mwb-bookings-for-woocommerce-common.php:214
+#: common/class-mwb-bookings-for-woocommerce-common.php:230
 msgid "All Booking Services"
 msgstr ""
 
-#: common/class-mwb-bookings-for-woocommerce-common.php:215
+#: common/class-mwb-bookings-for-woocommerce-common.php:231
 msgid "View Booking Service"
 msgstr ""
 
-#: common/class-mwb-bookings-for-woocommerce-common.php:216
+#: common/class-mwb-bookings-for-woocommerce-common.php:232
 msgid "Edit Booking Service"
 msgstr ""
 
-#: common/class-mwb-bookings-for-woocommerce-common.php:217
+#: common/class-mwb-bookings-for-woocommerce-common.php:233
 msgid "Update Booking Service"
 msgstr ""
 
-#: common/class-mwb-bookings-for-woocommerce-common.php:219
+#: common/class-mwb-bookings-for-woocommerce-common.php:235
 msgid "New Booking Service Name"
 msgstr ""
 
-#: common/class-mwb-bookings-for-woocommerce-common.php:220
+#: common/class-mwb-bookings-for-woocommerce-common.php:236
 msgid "No Booking Service Found"
 msgstr ""
 
-#: common/class-mwb-bookings-for-woocommerce-common.php:221
+#: common/class-mwb-bookings-for-woocommerce-common.php:237
 msgid "Back to Booking Services"
 msgstr ""
 
-#: common/class-mwb-bookings-for-woocommerce-common.php:268
+#: common/class-mwb-bookings-for-woocommerce-common.php:284
 msgid ""
 "This setting tab allows you to create different types of additional booking "
 "services for your booking products i.e. the part of your booking product’s "
 "additional resources or addons."
 msgstr ""
 
-#: common/class-mwb-bookings-for-woocommerce-common.php:294
+#: common/class-mwb-bookings-for-woocommerce-common.php:310
 msgid "Booking"
 msgstr ""
 
-#: common/class-mwb-bookings-for-woocommerce-common.php:312
+#: common/class-mwb-bookings-for-woocommerce-common.php:328
 msgid "List All Bookings"
 msgstr ""
 
-#: common/class-mwb-bookings-for-woocommerce-common.php:746
+#: common/class-mwb-bookings-for-woocommerce-common.php:398
+msgid "Please book this service from its booking calendar."
+msgstr ""
+
+#: common/class-mwb-bookings-for-woocommerce-common.php:865
 msgid "General Cost"
 msgstr ""
 
-#: common/class-mwb-bookings-for-woocommerce-common.php:845
+#: common/class-mwb-bookings-for-woocommerce-common.php:991
 msgid "/day"
 msgstr ""
 
-#: common/class-mwb-bookings-for-woocommerce-common.php:849
+#: common/class-mwb-bookings-for-woocommerce-common.php:995
 msgid "/hour"
 msgstr ""
 
-#: common/class-mwb-bookings-for-woocommerce-common.php:901
+#: common/class-mwb-bookings-for-woocommerce-common.php:1041
 #: public/partials/wps-mybookings-details-tab.php:24
 msgid "Total"
 msgstr ""
 
-#: common/class-mwb-bookings-for-woocommerce-common.php:1087
+#: common/class-mwb-bookings-for-woocommerce-common.php:1277
 msgid "Service Cost Subtotal : "
 msgstr ""
 
-#: common/class-mwb-bookings-for-woocommerce-common.php:1136
-#: common/class-mwb-bookings-for-woocommerce-common.php:1620
+#: common/class-mwb-bookings-for-woocommerce-common.php:1333
+#: common/class-mwb-bookings-for-woocommerce-common.php:1855
 msgid "confirmation required from admin."
 msgstr ""
 
-#: common/class-mwb-bookings-for-woocommerce-common.php:1760
+#: common/class-mwb-bookings-for-woocommerce-common.php:1469
+#, php-format
+msgid ""
+"Booking cancelled by the customer. Refund of %s recorded; the payment method "
+"cannot refund automatically, so return the money manually."
+msgstr ""
+
+#: common/class-mwb-bookings-for-woocommerce-common.php:1997
 msgid "Additional Cost Subtotal : "
 msgstr ""
 
-#: common/class-mwb-bookings-for-woocommerce-common.php:1781
+#: common/class-mwb-bookings-for-woocommerce-common.php:2017
 msgid "Invalid request."
 msgstr ""
 
-#: common/class-mwb-bookings-for-woocommerce-common.php:1796
+#: common/class-mwb-bookings-for-woocommerce-common.php:2031
 #, php-format
 msgid "Minimum allowed quantity is %d."
 msgstr ""
 
-#: common/class-mwb-bookings-for-woocommerce-common.php:1809
+#: common/class-mwb-bookings-for-woocommerce-common.php:2039
 #, php-format
 msgid "Maximum allowed quantity is %d."
 msgstr ""
 
-#: includes/class-mwb-bookings-dynamic-pricing.php:79
+#: common/class-mwb-bookings-for-woocommerce-common.php:2109
+msgid "Booking order completed automatically after processing."
+msgstr ""
+
+#: includes/class-mwb-bookings-dynamic-pricing.php:78
 msgid "Enable Dynamic Pricing"
 msgstr ""
 
-#: includes/class-mwb-bookings-dynamic-pricing.php:80
+#: includes/class-mwb-bookings-dynamic-pricing.php:79
 msgid "Apply a percentage or fixed markup to General Cost on specific dates."
 msgstr ""
 
-#: includes/class-mwb-bookings-dynamic-pricing.php:92
+#: includes/class-mwb-bookings-dynamic-pricing.php:90
 msgid "+ Add Rule"
 msgstr ""
 
-#: includes/class-mwb-bookings-dynamic-pricing.php:124
+#: includes/class-mwb-bookings-dynamic-pricing.php:122
 msgid "Dates (YYYY-MM-DD)"
 msgstr ""
 
-#: includes/class-mwb-bookings-dynamic-pricing.php:127
+#: includes/class-mwb-bookings-dynamic-pricing.php:125
 msgid "Price Type"
 msgstr ""
 
-#: includes/class-mwb-bookings-dynamic-pricing.php:130
+#: includes/class-mwb-bookings-dynamic-pricing.php:128
 msgid "Value"
 msgstr ""
 
-#: includes/class-mwb-bookings-dynamic-pricing.php:142
+#: includes/class-mwb-bookings-dynamic-pricing.php:140
 msgid "2026-12-25, 2027-01-01"
 msgstr ""
 
-#: includes/class-mwb-bookings-dynamic-pricing.php:154
+#: includes/class-mwb-bookings-dynamic-pricing.php:152
 msgid "Percentage"
 msgstr ""
 
-#: includes/class-mwb-bookings-dynamic-pricing.php:157
+#: includes/class-mwb-bookings-dynamic-pricing.php:155
 msgid "Fixed"
 msgstr ""
 
-#: includes/class-mwb-bookings-dynamic-pricing.php:181
+#: includes/class-mwb-bookings-dynamic-pricing.php:176
 msgid "Remove"
 msgstr ""
 
-#: includes/class-mwb-bookings-for-woocommerce-onboarding-steps.php:305
+#: includes/class-mwb-bookings-for-woocommerce-onboarding-steps.php:309
 msgid "What is your monthly revenue?"
 msgstr ""
 
-#: includes/class-mwb-bookings-for-woocommerce-onboarding-steps.php:324
+#: includes/class-mwb-bookings-for-woocommerce-onboarding-steps.php:328
 msgid "What industry defines your business?"
 msgstr ""
 
-#: includes/class-mwb-bookings-for-woocommerce-onboarding-steps.php:330
+#: includes/class-mwb-bookings-for-woocommerce-onboarding-steps.php:334
 msgid "Industry Type"
 msgstr ""
 
-#: includes/class-mwb-bookings-for-woocommerce-onboarding-steps.php:361
+#: includes/class-mwb-bookings-for-woocommerce-onboarding-steps.php:365
 msgid "What is the best email address to contact you?"
 msgstr ""
 
-#: includes/class-mwb-bookings-for-woocommerce-onboarding-steps.php:373
+#: includes/class-mwb-bookings-for-woocommerce-onboarding-steps.php:377
 msgid "What is your contact number?"
 msgstr ""
 
-#: includes/class-mwb-bookings-for-woocommerce-onboarding-steps.php:378
+#: includes/class-mwb-bookings-for-woocommerce-onboarding-steps.php:382
 #: includes/class-mwb-bookings-for-woocommerce-talk-to-expert-form.php:178
 msgid "Contact Number"
 msgstr ""
 
-#: includes/class-mwb-bookings-for-woocommerce-onboarding-steps.php:491
+#: includes/class-mwb-bookings-for-woocommerce-onboarding-steps.php:495
 #, php-format
 msgid "Let us know why you are deactivating %s so we can improve the plugin"
 msgstr ""
 
-#: includes/class-mwb-bookings-for-woocommerce-onboarding-steps.php:497
+#: includes/class-mwb-bookings-for-woocommerce-onboarding-steps.php:501
 msgid "Reason"
 msgstr ""
 
-#: includes/class-mwb-bookings-for-woocommerce-onboarding-steps.php:739
+#: includes/class-mwb-bookings-for-woocommerce-onboarding-steps.php:743
 msgid "Unexpected Error Occured"
 msgstr ""
 
@@ -2404,18 +2431,18 @@ msgstr ""
 msgid "Something went wrong while submitting the form. Please try again."
 msgstr ""
 
-#: includes/class-mwb-bookings-for-woocommerce.php:517
+#: includes/class-mwb-bookings-for-woocommerce.php:523
 #, php-format
 msgid ""
 "Unable to locate file at location \"%s\". Some features may not work "
 "properly in this plugin. Please contact us!"
 msgstr ""
 
-#: includes/class-mwb-bookings-for-woocommerce.php:864
+#: includes/class-mwb-bookings-for-woocommerce.php:870
 msgid "COLOR"
 msgstr ""
 
-#: includes/class-mwb-bookings-for-woocommerce.php:943
+#: includes/class-mwb-bookings-for-woocommerce.php:949
 msgid "Availability by Days"
 msgstr ""
 
@@ -2424,7 +2451,7 @@ msgid "Book Now"
 msgstr ""
 
 #: includes/class-wc-product-mwb-booking.php:108
-#: public/class-mwb-bookings-for-woocommerce-public.php:1147
+#: public/class-mwb-bookings-for-woocommerce-public.php:1137
 msgid "View Details"
 msgstr ""
 
@@ -2438,153 +2465,159 @@ msgid "oops looks like nothing is here"
 msgstr ""
 
 #: mwb-bookings-for-woocommerce.php:84 mwb-bookings-for-woocommerce.php:90
-#: mwb-bookings-for-woocommerce.php:304
+#: mwb-bookings-for-woocommerce.php:302
 msgid "Bookings For WooCommerce"
 msgstr ""
 
-#: mwb-bookings-for-woocommerce.php:199
+#: mwb-bookings-for-woocommerce.php:197
 msgid "Settings"
 msgstr ""
 
-#: mwb-bookings-for-woocommerce.php:202
+#: mwb-bookings-for-woocommerce.php:200
 msgid "Go Pro"
 msgstr ""
 
-#: mwb-bookings-for-woocommerce.php:266
+#: mwb-bookings-for-woocommerce.php:264
 msgid "Video"
 msgstr ""
 
-#: mwb-bookings-for-woocommerce.php:305
+#: mwb-bookings-for-woocommerce.php:303
 msgid "WooCommerce"
 msgstr ""
 
-#: mwb-bookings-for-woocommerce.php:308
+#: mwb-bookings-for-woocommerce.php:306
 #, php-format
 msgid ""
 "%1$s requires %2$s to function correctly. Please activate %2$s before "
 "activating %1$s. For now, the plugin has been deactivated."
 msgstr ""
 
-#: onboarding/templates/mwb-bookings-for-woocommerce-deactivation-template.php:57
+#: onboarding/templates/mwb-bookings-for-woocommerce-deactivation-template.php:51
 msgid "May we have a little info about why you are deactivating?"
 msgstr ""
 
-#: onboarding/templates/mwb-bookings-for-woocommerce-deactivation-template.php:79
+#: onboarding/templates/mwb-bookings-for-woocommerce-deactivation-template.php:67
 msgid "Skip and Deactivate Now"
 msgstr ""
 
-#: onboarding/templates/mwb-bookings-for-woocommerce-onboarding-template.php:47
+#: onboarding/templates/mwb-bookings-for-woocommerce-onboarding-template.php:46
 msgid "Welcome to WP Swings"
 msgstr ""
 
-#: onboarding/templates/mwb-bookings-for-woocommerce-onboarding-template.php:48
+#: onboarding/templates/mwb-bookings-for-woocommerce-onboarding-template.php:47
 msgid ""
 "We love making new friends! Subscribe below and we promise to keep you up-to-"
 "date with our latest new plugins, updates, awesome deals and a few special "
 "offers."
 msgstr ""
 
-#: onboarding/templates/mwb-bookings-for-woocommerce-onboarding-template.php:60
+#: onboarding/templates/mwb-bookings-for-woocommerce-onboarding-template.php:59
 msgid "Skip For Now"
 msgstr ""
 
-#: package/rest-api/class-mwb-bookings-for-woocommerce-rest-api.php:182
-#: package/rest-api/class-mwb-bookings-for-woocommerce-rest-api.php:192
+#: package/rest-api/class-mwb-bookings-for-woocommerce-rest-api.php:179
+#: package/rest-api/class-mwb-bookings-for-woocommerce-rest-api.php:189
 #: public/partials/wps-mybookings-details-tab.php:144
 #: public/partials/wps-mybookings-details-tab.php:197
 msgid " To "
 msgstr ""
 
-#: public/class-mwb-bookings-for-woocommerce-public.php:442
+#: public/class-mwb-bookings-for-woocommerce-public.php:445
 msgid "To date can not be less than from date."
 msgstr ""
 
-#: public/class-mwb-bookings-for-woocommerce-public.php:443
+#: public/class-mwb-bookings-for-woocommerce-public.php:446
 msgid "From date can not be greater than To date."
 msgstr ""
 
-#: public/class-mwb-bookings-for-woocommerce-public.php:464
+#: public/class-mwb-bookings-for-woocommerce-public.php:467
 msgid "Please select valid date!"
 msgstr ""
 
-#: public/class-mwb-bookings-for-woocommerce-public.php:660
+#: public/class-mwb-bookings-for-woocommerce-public.php:647
 msgid "required"
 msgstr ""
 
-#: public/class-mwb-bookings-for-woocommerce-public.php:661
+#: public/class-mwb-bookings-for-woocommerce-public.php:648
 msgid "Please select at least one date to book."
 msgstr ""
 
-#: public/class-mwb-bookings-for-woocommerce-public.php:662
+#: public/class-mwb-bookings-for-woocommerce-public.php:649
 msgid "You cannot book past dates."
 msgstr ""
 
-#: public/class-mwb-bookings-for-woocommerce-public.php:663
+#: public/class-mwb-bookings-for-woocommerce-public.php:650
 msgid "This date is not available for booking."
 msgstr ""
 
-#: public/class-mwb-bookings-for-woocommerce-public.php:667
+#: public/class-mwb-bookings-for-woocommerce-public.php:654
 #, php-format
 msgid "You can only select up to %d date(s) per order."
 msgstr ""
 
-#: public/class-mwb-bookings-for-woocommerce-public.php:669
+#: public/class-mwb-bookings-for-woocommerce-public.php:656
 msgid "This day is not available for booking."
 msgstr ""
 
-#: public/class-mwb-bookings-for-woocommerce-public.php:764
+#: public/class-mwb-bookings-for-woocommerce-public.php:751
 msgid "Additional services"
 msgstr ""
 
-#: public/class-mwb-bookings-for-woocommerce-public.php:853
+#: public/class-mwb-bookings-for-woocommerce-public.php:840
 msgid "Check in"
 msgstr ""
 
-#: public/class-mwb-bookings-for-woocommerce-public.php:854
+#: public/class-mwb-bookings-for-woocommerce-public.php:841
 msgid "Check out"
 msgstr ""
 
-#: public/class-mwb-bookings-for-woocommerce-public.php:879
+#: public/class-mwb-bookings-for-woocommerce-public.php:866
 msgid "Choose Booking date"
 msgstr ""
 
-#: public/class-mwb-bookings-for-woocommerce-public.php:884
-#: public/class-mwb-bookings-for-woocommerce-public.php:888
-#: public/class-mwb-bookings-for-woocommerce-public.php:902
-#: public/class-mwb-bookings-for-woocommerce-public.php:906
+#: public/class-mwb-bookings-for-woocommerce-public.php:871
+#: public/class-mwb-bookings-for-woocommerce-public.php:875
+#: public/class-mwb-bookings-for-woocommerce-public.php:889
+#: public/class-mwb-bookings-for-woocommerce-public.php:893
 msgid "Choose date"
 msgstr ""
 
-#: public/class-mwb-bookings-for-woocommerce-public.php:1014
+#: public/class-mwb-bookings-for-woocommerce-public.php:1006
 msgid "The end date cannot be before the start date."
 msgstr ""
 
-#: public/class-mwb-bookings-for-woocommerce-public.php:1067
-#: public/class-mwb-bookings-for-woocommerce-public.php:1077
+#: public/class-mwb-bookings-for-woocommerce-public.php:1059
+#: public/class-mwb-bookings-for-woocommerce-public.php:1069
 msgid "not found"
 msgstr ""
 
-#: public/class-mwb-bookings-for-woocommerce-public.php:1083
+#: public/class-mwb-bookings-for-woocommerce-public.php:1075
 msgid "Service"
 msgstr ""
 
-#: public/class-mwb-bookings-for-woocommerce-public.php:1683
+#: public/class-mwb-bookings-for-woocommerce-public.php:1556
+msgid ""
+"This booking could not be added to the cart. Please select your dates from "
+"the booking calendar again."
+msgstr ""
+
+#: public/class-mwb-bookings-for-woocommerce-public.php:1675
 msgid "Available"
 msgstr ""
 
-#: public/class-mwb-bookings-for-woocommerce-public.php:1687
+#: public/class-mwb-bookings-for-woocommerce-public.php:1679
 msgid "Selected"
 msgstr ""
 
-#: public/class-mwb-bookings-for-woocommerce-public.php:1691
+#: public/class-mwb-bookings-for-woocommerce-public.php:1683
 msgid "Unavailable"
 msgstr ""
 
-#: public/class-mwb-bookings-for-woocommerce-public.php:1697
+#: public/class-mwb-bookings-for-woocommerce-public.php:1689
 msgid "Selected Dates"
 msgstr ""
 
-#: public/class-mwb-bookings-for-woocommerce-public.php:1839
+#: public/class-mwb-bookings-for-woocommerce-public.php:1796
 msgid "Add to Cart"
 msgstr ""
 
@@ -2605,18 +2638,18 @@ msgstr ""
 #: public/partials/wps-mybookings-details-tab.php:106
 #: public/partials/wps-mybookings-details-tab.php:155
 #: public/partials/wps-mybookings-details-tab.php:208
-#: public/partials/wps-mybookings-details-tab.php:252
+#: public/partials/wps-mybookings-details-tab.php:251
 msgid "/my-account/view-order/"
 msgstr ""
 
 #: public/partials/wps-mybookings-details-tab.php:109
 #: public/partials/wps-mybookings-details-tab.php:158
 #: public/partials/wps-mybookings-details-tab.php:211
-#: public/partials/wps-mybookings-details-tab.php:255
+#: public/partials/wps-mybookings-details-tab.php:254
 msgid "View"
 msgstr ""
 
-#: public/partials/wps-mybookings-details-tab.php:285
+#: public/partials/wps-mybookings-details-tab.php:284
 msgid "No bookings have been purchased yet."
 msgstr ""
 

@@ -449,7 +449,7 @@ class Mwb_Bookings_For_Woocommerce_Common {
 				$new_price        = (float) $cart['data']->get_price();
 				$base_price       = 0;
 				$product_id       = $cart['data']->get_id();
-				$custom_cart_data = $cart['mwb_mbfw_booking_values'];
+				$custom_cart_data = wps_mbfw_get_booking_values_for_price( $cart['mwb_mbfw_booking_values'] );
 				$people_number    = isset( $custom_cart_data['people_number'] ) && ( $custom_cart_data['people_number'] > 0 ) ? (int) $custom_cart_data['people_number'] : 1;
 				$hide_base_cost   = wps_booking_get_meta_data( $cart['product_id'], 'mwb_mbfw_booking_base_cost_hide', true );
 				$hide_general_cost = wps_booking_get_meta_data( $cart['product_id'], 'mwb_mbfw_booking_general_cost_hide', true );

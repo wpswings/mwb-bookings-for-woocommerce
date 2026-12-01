@@ -926,6 +926,11 @@ class Mwb_Bookings_For_Woocommerce_Public {
 			$date_time_from           = '';
 			$date_time_to             = '';
 			$booking_slot             = '';
+			// Y-m-d copies of the dates for the price code: the display values above use the
+			// date format of the current language, which strtotime() cannot always read.
+			$single_cal_booking_dates_ymd = '';
+			$date_time_from_ymd           = '';
+			$date_time_to_ymd             = '';
 			if ( 'single_cal' === $booking_type ) {
 				$date_format              = get_option( 'date_format' );
 				$single_cal_booking_dates = array_key_exists( 'wps_booking_single_calendar_form', $_POST ) ? sanitize_text_field( wp_unslash( $_POST['wps_booking_single_calendar_form'] ) ) : '';
@@ -949,6 +954,9 @@ class Mwb_Bookings_For_Woocommerce_Public {
 								// Format final date-time values.
 								$date_time_from = gmdate( $date_format, strtotime( $date ) ) . ' ' . $start_time;
 								$date_time_to = gmdate( $date_format, strtotime( $end_date ) ) . ' ' . $end_time;
+
+								$date_time_from_ymd = gmdate( 'Y-m-d', strtotime( $date ) ) . ' ' . $start_time;
+								$date_time_to_ymd   = gmdate( 'Y-m-d', strtotime( $end_date ) ) . ' ' . $end_time;
 							} else {
 								$date = $booking_dates[0];
 								$start_time = $booking_dates[1]; // 11:30
@@ -963,18 +971,24 @@ class Mwb_Bookings_For_Woocommerce_Public {
 
 								$date_time_from = gmdate( $date_format, strtotime( $date ) ) . ' ' . $start_time;
 								$date_time_to   = gmdate( $date_format, strtotime( $end_date ) ) . ' ' . $end_time;
+
+								$date_time_from_ymd = gmdate( 'Y-m-d', strtotime( $date ) ) . ' ' . $start_time;
+								$date_time_to_ymd   = gmdate( 'Y-m-d', strtotime( $end_date ) ) . ' ' . $end_time;
 							}
 						}
 					}
 					$booking_slot             = $single_cal_booking_dates;
 
 				} else {
-					$booking_dates = explode( ',', $single_cal_booking_dates );
+					$booking_dates     = explode( ',', $single_cal_booking_dates );
+					$booking_dates_ymd = array();
 
 					foreach ( $booking_dates as $key => $value ) {
 						$booking_dates[ $key ] = gmdate( $date_format, strtotime( $value ) );
+						$booking_dates_ymd[]   = gmdate( 'Y-m-d', strtotime( $value ) );
 					}
-					$single_cal_booking_dates = implode( ' | ', $booking_dates );
+					$single_cal_booking_dates     = implode( ' | ', $booking_dates );
+					$single_cal_booking_dates_ymd = implode( ' | ', $booking_dates_ymd );
 
 				}
 			} else {
@@ -1008,16 +1022,24 @@ class Mwb_Bookings_For_Woocommerce_Public {
 				}
 			}
 
+			// Keep the time in the Y-m-d copy only when the display format has it, so both parse to the same timestamp.
+			$date_format_ymd = ( get_option( 'date_format' ) === $date_format ) ? 'Y-m-d' : 'Y-m-d H:i';
+
 			$custom_data = array(
-				'people_number'             => array_key_exists( 'mwb_mbfw_people_number', $_POST ) ? sanitize_text_field( wp_unslash( $_POST['mwb_mbfw_people_number'] ) ) : '',
-				'service_option'            => array_key_exists( 'mwb_mbfw_service_option_checkbox', $_POST ) ? map_deep( wp_unslash( $_POST['mwb_mbfw_service_option_checkbox'] ), 'sanitize_text_field' ) : array(),
-				'service_quantity'          => array_key_exists( 'mwb_mbfw_service_quantity', $_POST ) ? map_deep( wp_unslash( $_POST['mwb_mbfw_service_quantity'] ), 'sanitize_text_field' ) : array(),
-				'date_time_from'            => ! empty( $wps_raw_from ) ? gmdate( $date_format, strtotime( $wps_raw_from ) ) : '',
-				'date_time_to'              => ! empty( $wps_raw_to ) ? gmdate( $date_format, strtotime( $wps_raw_to ) ) : '',
-				'single_cal_booking_dates'  => $single_cal_booking_dates,
-				'single_cal_date_time_from' => $date_time_from,
-				'single_cal_date_time_to'   => $date_time_to,
-				'wps_booking_slot'          => $booking_slot,
+				'people_number'                 => array_key_exists( 'mwb_mbfw_people_number', $_POST ) ? sanitize_text_field( wp_unslash( $_POST['mwb_mbfw_people_number'] ) ) : '',
+				'service_option'                => array_key_exists( 'mwb_mbfw_service_option_checkbox', $_POST ) ? map_deep( wp_unslash( $_POST['mwb_mbfw_service_option_checkbox'] ), 'sanitize_text_field' ) : array(),
+				'service_quantity'              => array_key_exists( 'mwb_mbfw_service_quantity', $_POST ) ? map_deep( wp_unslash( $_POST['mwb_mbfw_service_quantity'] ), 'sanitize_text_field' ) : array(),
+				'date_time_from'                => ! empty( $wps_raw_from ) ? gmdate( $date_format, strtotime( $wps_raw_from ) ) : '',
+				'date_time_to'                  => ! empty( $wps_raw_to ) ? gmdate( $date_format, strtotime( $wps_raw_to ) ) : '',
+				'single_cal_booking_dates'      => $single_cal_booking_dates,
+				'single_cal_date_time_from'     => $date_time_from,
+				'single_cal_date_time_to'       => $date_time_to,
+				'wps_booking_slot'              => $booking_slot,
+				'date_time_from_ymd'            => ! empty( $wps_raw_from ) ? gmdate( $date_format_ymd, strtotime( $wps_raw_from ) ) : '',
+				'date_time_to_ymd'              => ! empty( $wps_raw_to ) ? gmdate( $date_format_ymd, strtotime( $wps_raw_to ) ) : '',
+				'single_cal_booking_dates_ymd'  => $single_cal_booking_dates_ymd,
+				'single_cal_date_time_from_ymd' => $date_time_from_ymd,
+				'single_cal_date_time_to_ymd'   => $date_time_to_ymd,
 			);
 
 			$custom_data =

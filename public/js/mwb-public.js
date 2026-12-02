@@ -108,7 +108,8 @@ jQuery(document).ready(function($){
          from_time =  'mwb-mbfw-booking-from-time';
          to_time =  'mwb-mbfw-booking-to-time';
     const time_format =('twelve_hour' == mwb_mbfw_public_obj.wps_diaplay_time_format )? false:true;
-	const date_time_format = ( 'twelve_hour' == mwb_mbfw_public_obj.wps_diaplay_time_format ) ? "d-m-Y h:i K" : "d-m-Y H:i";
+	const fp_date_fmt = mwb_mbfw_public_obj.flatpickr_date_format || 'd-m-Y';
+	const date_time_format = ( 'twelve_hour' == mwb_mbfw_public_obj.wps_diaplay_time_format ) ? fp_date_fmt + " h:i K" : fp_date_fmt + " H:i";
 
     if( is_pro_active != 'yes' ) {
 
@@ -283,13 +284,13 @@ jQuery(document).ready(function($){
 
 
             } else {
-                flatpickr('#'+from_time, {  
+                flatpickr('#'+from_time, {
                     disableMobile: true,
                     locale: {...flatpickr.l10ns[mwb_mbfw_public_obj.lang] , // Set language
                             firstDayOfWeek: mwb_mbfw_public_obj.firstDayOf_Week,  // Set first day of the week
-                        }, 
-                    dateFormat: "d-m-Y",
-                  
+                        },
+                    dateFormat: fp_date_fmt,
+
                     onDayCreate: function(dObj, dStr, fp, dayElem){
                         dObj = dayElem.dateObj;
 
@@ -321,14 +322,13 @@ jQuery(document).ready(function($){
                     
                 }); 
         
-                flatpickr('#'+to_time, {  
+                flatpickr('#'+to_time, {
                     disableMobile: true,
                     locale: {...flatpickr.l10ns[mwb_mbfw_public_obj.lang] , // Set language
                             firstDayOfWeek: mwb_mbfw_public_obj.firstDayOf_Week,  // Set first day of the week
-                        }, 
-                    dateFormat: "d-m-Y",
-                    
-                   
+                        },
+                    dateFormat: fp_date_fmt,
+
                     onDayCreate: function(dObj, dStr, fp, dayElem){
                         dObj = dayElem.dateObj;
 
@@ -524,13 +524,12 @@ jQuery(document).ready(function($){
 
             }
             else{
-                flatpickr('#'+from_time, {  
-                    
+                flatpickr('#'+from_time, {
                     disableMobile: true,
                     locale: {...flatpickr.l10ns[mwb_mbfw_public_obj.lang] , // Set language
                             firstDayOfWeek: mwb_mbfw_public_obj.firstDayOf_Week,  // Set first day of the week
-                        }, 
-                        dateFormat: "d-m-Y",
+                        },
+                    dateFormat: fp_date_fmt,
                     onDayCreate: function(dObj, dStr, fp, dayElem){
                         dObj = dayElem.dateObj;
 
@@ -560,13 +559,13 @@ jQuery(document).ready(function($){
                    
                 }); 
         
-                flatpickr('#'+to_time, {  
+                flatpickr('#'+to_time, {
                     disableMobile: true,
                     locale: {...flatpickr.l10ns[mwb_mbfw_public_obj.lang] , // Set language
                             firstDayOfWeek: mwb_mbfw_public_obj.firstDayOf_Week,  // Set first day of the week
-                        }, 
-                        dateFormat: "d-m-Y",
-                  
+                        },
+                    dateFormat: fp_date_fmt,
+
                     onDayCreate: function(dObj, dStr, fp, dayElem){
                         dObj = dayElem.dateObj;
 
@@ -664,21 +663,28 @@ jQuery(document).ready(function($){
                   var date_slots = wps_available_slots;
               }
               var count =0;
+              var is_today_date = moment(temp_date1, 'DD-MM-YYYY').isSame(moment(), 'day');
+              var current_time_hhmm = moment().format('HH:mm');
               //custom code
             if ( 'object' == typeof(date_slots)) {
-                date_slots1 = Object.entries(date_slots);
+                date_slots1 = Object.values(date_slots);
             } else {
                 date_slots1 = date_slots;
             }
-            for(let i=0; i< date_slots1.length; i++ ) { 
-                var temp =  date_slots1[i]._from + ' - ' + date_slots1[i]._to;
+            for(let i=0; i< date_slots1.length; i++ ) {
+                var slot_from = date_slots1[i]._from;
+                var temp =  slot_from + ' - ' + date_slots1[i]._to;
                 var temp_check = temp_date + temp;
+                // Exclude past slots on today from the available count
+                if (is_today_date && !moment(slot_from, "HH:mm").isAfter(moment(current_time_hhmm, "HH:mm"))) {
+                    continue;
+                }
                 if (booking_unavailable.length > 0) {
-                    
+
                     if (!booking_unavailable.includes(temp_check)) {
                         count ++;
-                            
-                        
+
+
                     }
                 } else {
                     count ++;
@@ -866,7 +872,7 @@ jQuery(document).ready(function($){
                         }
                         var temp =  start_time_disp + ' - ' + end_time_disp;
                         var temp_check = temp_date + temp;
-                        if ('disable_slot' == mwb_mbfw_public_obj.hide_or_disable_slot ) {
+                        if ("disable_slot" == mwb_mbfw_public_obj.hide_or_disable_slot ) {
 
                             if (booking_unavailable.length > 0) {
                                 if (!booking_unavailable.includes(temp_check)) {
@@ -941,10 +947,39 @@ jQuery(document).ready(function($){
 
                         jQuery(".wps_cal_timeslot button.wps_timeslot_button").removeClass("wps_timeslot_button");
 						jQuery(this).addClass('wps_timeslot_button');
-                        jQuery("#wps_booking_single_calendar_form").val(temp_date + jQuery(this).html());
+                        var selected_slot_val = temp_date + jQuery(this).text().trim();
+                        jQuery("#wps_booking_single_calendar_form").val(selected_slot_val);
                         jQuery("#wps_booking_single_calendar_form").trigger('change');
-						setTimeout(function(){ 
+
+                        var slot_max_to_set = null;
+                        if ( mwb_mbfw_public_obj.is_pro_active != '') {
+                            if ( typeof bfwp_public_param !== 'undefined' &&
+                                bfwp_public_param.max_limit_for_hour !== undefined &&
+                                bfwp_public_param.max_limit_per_slot_for_all_time !== undefined ) {
+                                var already_booked = bfwp_public_param.max_limit_per_slot_for_all_time[selected_slot_val];
+                                if ( already_booked !== undefined ) {
+                                    slot_max_to_set = parseInt( bfwp_public_param.max_limit_for_hour ) - parseInt( already_booked );
+                                }
+                            }
+                        }
+
+						setTimeout(function(){
 							instance.close();
+                            if ( mwb_mbfw_public_obj.is_pro_active != '') {
+
+                                if ( slot_max_to_set !== null ) {
+                                    var qtyInput = document.querySelector('input.qty');
+
+                                    if ( qtyInput ) {
+                                        var newMax = slot_max_to_set > 0 ? slot_max_to_set : 0;
+                                        qtyInput.setAttribute('max', newMax);
+                                        if ( parseInt( qtyInput.value ) > newMax ) {
+                                            qtyInput.value = newMax;
+                                            jQuery(qtyInput).trigger('change');
+                                        }
+                                    }
+                                }
+                            }
 						}, 1000);
                         
                         
@@ -1085,7 +1120,7 @@ jQuery(document).ready(function($){
 
 
    flatpickr('#wps_booking_single_calendar_form_', {  
-        mode: "multiple",
+        mode: mwb_mbfw_public_obj.single_cal_booking_single_date,
     locale: {...flatpickr.l10ns[mwb_mbfw_public_obj.lang] , // Set language
         firstDayOfWeek: mwb_mbfw_public_obj.firstDayOf_Week,  // Set first day of the week
     }, 
@@ -1257,5 +1292,30 @@ jQuery(document).ready(function($){
     });
 
     }
-    
+
+    // Prevent reverse date selection in dual-calendar (booking type: dual, unit: day).
+    // Runs after all conditional flatpickr initialisations above.
+    var fromEl = document.getElementById( 'mwb-mbfw-booking-from-time' );
+    var toEl   = document.getElementById( 'mwb-mbfw-booking-to-time' );
+
+    if ( fromEl && toEl ) {
+        fromEl.addEventListener( 'change', function () {
+            var fromFp = fromEl._flatpickr;
+            var toFp   = toEl._flatpickr;
+
+            if ( ! fromFp || ! toFp ) return;
+
+            if ( fromFp.selectedDates.length > 0 ) {
+                toFp.set( 'minDate', fromFp.selectedDates[0] );
+
+                // If a to-date was already chosen and is now before the from-date, clear it.
+                if ( toFp.selectedDates.length > 0 && toFp.selectedDates[0] < fromFp.selectedDates[0] ) {
+                    toFp.clear();
+                }
+            } else {
+                toFp.set( 'minDate', null );
+            }
+        } );
+    }
+
 });

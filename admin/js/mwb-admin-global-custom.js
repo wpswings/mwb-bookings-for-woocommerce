@@ -1,4 +1,57 @@
 jQuery(function ($) {
+    // Show WooCommerce's Tax status / Tax class fields for booking products.
+    // WooCommerce only shows that group for simple, external and variable products;
+    // with show_if_mwb_booking its own product-type toggle shows it for bookings too.
+    var $taxGroup = $('#_tax_status').closest('.options_group');
+    if ($taxGroup.length) {
+        $taxGroup.addClass('show_if_mwb_booking');
+        if ('mwb_booking' === $('select#product-type').val()) {
+            $taxGroup.show();
+        }
+    }
+
+    function toggleServiceQuantityFields($toggle) {
+        var hasQuantity = $toggle.prop('checked');
+        var $minimumQuantity = $('#mwb_mbfw_service_minimum_quantity');
+        var $maximumQuantity = $('#mwb_mbfw_service_maximum_quantity');
+        var $quantityFields = $minimumQuantity
+            .closest('tr, .mwb-tax-field, .mwb-edit-field')
+            .add($maximumQuantity.closest('tr, .mwb-tax-field, .mwb-edit-field'));
+
+        $minimumQuantity.prop('disabled', !hasQuantity);
+        $maximumQuantity.prop('disabled', !hasQuantity);
+        $quantityFields.toggle(hasQuantity);
+    }
+
+    function validateServiceQuantityFields($changedField) {
+        var minimumValue = $('#mwb_mbfw_service_minimum_quantity').val();
+        var maximumValue = $('#mwb_mbfw_service_maximum_quantity').val();
+        var minimumQuantity = minimumValue === '' ? '' : parseFloat(minimumValue);
+        var maximumQuantity = maximumValue === '' ? '' : parseFloat(maximumValue);
+
+        if ( minimumQuantity !== '' && minimumQuantity < 0 ) {
+            alert(mbfw_product_ajax.service_quantity_negative);
+            $('#mwb_mbfw_service_minimum_quantity').val('');
+            return;
+        }
+
+        if ( maximumQuantity !== '' && maximumQuantity < 0 ) {
+            alert(mbfw_product_ajax.service_quantity_negative);
+            $('#mwb_mbfw_service_maximum_quantity').val('');
+            return;
+        }
+
+        if ( minimumQuantity !== '' && maximumQuantity !== '' && minimumQuantity > maximumQuantity ) {
+            alert(mbfw_product_ajax.service_quantity_invalid_range);
+            $changedField.val('');
+        }
+    }
+
+    if ( $('body').hasClass('post-type-wps_global_booking') ) {
+        $('<style>', {
+            text: '#edit-slug-box,#view-post-btn,.post-preview{display:none !important;}'
+        }).appendTo('head');
+    }
 
     
     
@@ -28,17 +81,19 @@ jQuery(function ($) {
    
 
 
-    $(document).on('change', '#mwb_mbfw_is_service_has_quantity', function(){
-        if ( $(this).prop('checked') ) {
-            $('#mwb_mbfw_service_minimum_quantity').removeAttr('disabled');
-            $('#mwb_mbfw_service_maximum_quantity').removeAttr('disabled');
-        } else {
-            $('#mwb_mbfw_service_minimum_quantity').attr('disabled', 'disabled');
-            $('#mwb_mbfw_service_maximum_quantity').attr('disabled', 'disabled');
-        }
+    $(document).on('change', '#mwb_mbfw_is_service_has_quantity, #mwb-edit-qty', function(){
+        toggleServiceQuantityFields($(this));
+    });
+    $(document).on('change blur', '#mwb_mbfw_service_minimum_quantity, #mwb_mbfw_service_maximum_quantity', function(){
+        validateServiceQuantityFields($(this));
+    });
+    $('#mwb_mbfw_is_service_has_quantity, #mwb-edit-qty').each(function() {
+        toggleServiceQuantityFields($(this));
     });
     if ( $('#mwb_bfwp_order_statuses_to_cancel').length > 0 ) {
-        $('#mwb_bfwp_order_statuses_to_cancel').select2();
+        $('#mwb_bfwp_order_statuses_to_cancel').select2({
+            width: '100%'
+        });
     }
     $(document).on('change', '#mwb_mbfw_cancellation_allowed', function(){
         if ( $(this).prop('checked') ) {
@@ -213,11 +268,14 @@ jQuery(document).ready(function($){
         $(document).find('.wps_mbfw_day_and_days_upto_togather_enabled_field').show();
         $(document).find('.Slots_tab').show();
         $(document).find('.mwb_mbfw_booking_hide_or_diable_slot_field').show();
+                
+
         if ('hour' == $('.woocommerce_options_panel #mwb_mbfw_booking_unit').val()) { 
             $(document).find('.mwb_mbfw_booking_hide_or_diable_slot_field').show();
-
+            $(document).find('.mwb_brfwp_enable_for_single_date_booking_only_field').hide();
         } else{
             $(document).find('.mwb_mbfw_booking_hide_or_diable_slot_field').hide();
+            $(document).find('.mwb_brfwp_enable_for_single_date_booking_only_field').show();
         }
     } else {
         if ('day' == $('.woocommerce_options_panel #mwb_mbfw_booking_unit').val()) { 
@@ -245,7 +303,7 @@ jQuery(document).ready(function($){
         $(document).find('.Slots_tab').hide();
         $(document).find('.mwb_mbfw_booking_hide_or_diable_slot_field').hide();
         $(document).find('.wps_day_based_pricing_wrapper').show();
-
+        $(document).find('.mwb_brfwp_enable_for_single_date_booking_only_field').hide();
        
     }
 
@@ -270,13 +328,15 @@ jQuery(document).ready(function($){
             $(document).find('.wps_mbfw_day_and_days_upto_togather_enabled_field').show();
             $(document).find('.Slots_tab').show();
             // $(document).find('.mwb_mbfw_booking_hide_or_diable_slot_field').show();
+            
 
             if ('hour' == $('.woocommerce_options_panel #mwb_mbfw_booking_unit').val()) { 
                 $(document).find('.mwb_mbfw_booking_hide_or_diable_slot_field').show();
+                $(document).find('.mwb_brfwp_enable_for_single_date_booking_only_field').hide();
     
             } else {
                 $(document).find('.mwb_mbfw_booking_hide_or_diable_slot_field').show();
- 
+                $(document).find('.mwb_brfwp_enable_for_single_date_booking_only_field').show();
             }
         } else {
             if ('day' == $('.woocommerce_options_panel #mwb_mbfw_booking_unit').val()) { 
@@ -288,6 +348,7 @@ jQuery(document).ready(function($){
     
             }
             $(document).find('.wps_day_based_pricing_wrapper').show();
+             $(document).find('.mwb_brfwp_enable_for_single_date_booking_only_field').hide();
 
             $(document).find('.mwb_mbfw_daily_calendar_start_time_field').show();
             $(document).find('.mwb_mbfw_daily_calendar_end_time_field').show();

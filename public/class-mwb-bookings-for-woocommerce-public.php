@@ -58,11 +58,14 @@ class Mwb_Bookings_For_Woocommerce_Public {
 	 * @since    2.0.0
 	 */
 	public function mbfw_public_enqueue_styles() {
+		if ( ! ( is_product() || is_page() || is_singular() ) ) {
+			return;
+		}
 		wp_enqueue_style( $this->plugin_name, MWB_BOOKINGS_FOR_WOOCOMMERCE_DIR_URL . 'public/css/mwb-public.css', array(), $this->version, 'all' );
 		wp_enqueue_style( $this->plugin_name, MWB_BOOKINGS_FOR_WOOCOMMERCE_DIR_URL . 'public/css/datepicker.css', array(), $this->version, 'all' );
 
 		wp_enqueue_style( 'flatpickercss', MWB_BOOKINGS_FOR_WOOCOMMERCE_DIR_URL . 'package/lib/flatpickr/dist/flatpickr.min.css', array(), $this->version, 'all' );
-		wp_enqueue_style( 'mwb-mbfw-select2-css', MWB_BOOKINGS_FOR_WOOCOMMERCE_DIR_URL . 'package/lib/select-2/mwb-bookings-for-woocommerce-select2.css', array(), time(), 'all' );
+		wp_enqueue_style( 'mwb-mbfw-select2-css', MWB_BOOKINGS_FOR_WOOCOMMERCE_DIR_URL . 'package/lib/select-2/mwb-bookings-for-woocommerce-select2.css', array(), $this->version, 'all' );
 		wp_enqueue_style( $this->plugin_name.'global_form', MWB_BOOKINGS_FOR_WOOCOMMERCE_DIR_URL . 'public/css/mwb-public-form.css', array(), $this->version, 'all' );
 	}
 
@@ -96,12 +99,13 @@ class Mwb_Bookings_For_Woocommerce_Public {
 		}
 		$wps_lang = get_option( 'mwb_mbfw_select_language_for_calendar', 'default' );
 
-		wp_enqueue_script( 'flatpicker_js', MWB_BOOKINGS_FOR_WOOCOMMERCE_DIR_URL . 'package/lib/flatpickr/dist/flatpickr.min.js', array( 'jquery' ), time(), true );
+		if ( is_product() || is_page() || is_singular() ) {
+			wp_enqueue_script( 'flatpicker_js', MWB_BOOKINGS_FOR_WOOCOMMERCE_DIR_URL . 'package/lib/flatpickr/dist/flatpickr.min.js', array( 'jquery' ), $this->version, true );
 
-		wp_enqueue_script( 'wps-flatpickr-locale', MWB_BOOKINGS_FOR_WOOCOMMERCE_DIR_URL . 'package/lib/flatpickr/dist/l10n/' . $wps_lang . '.js', array( 'flatpicker_js' ), time(), true );
-		
-	
-		wp_enqueue_script( $this->plugin_name . 'public', MWB_BOOKINGS_FOR_WOOCOMMERCE_DIR_URL . 'public/js/mwb-public.js', array( 'jquery', 'flatpicker_js', 'wps-flatpickr-locale' ), time(), true );
+			wp_enqueue_script( 'wps-flatpickr-locale', MWB_BOOKINGS_FOR_WOOCOMMERCE_DIR_URL . 'package/lib/flatpickr/dist/l10n/' . $wps_lang . '.js', array( 'flatpicker_js' ), $this->version, true );
+
+			wp_enqueue_script( $this->plugin_name . 'public', MWB_BOOKINGS_FOR_WOOCOMMERCE_DIR_URL . 'public/js/mwb-public.js', array( 'jquery', 'flatpicker_js', 'wps-flatpickr-locale' ), $this->version, true );
+		}
 		$daily_start_time                            = '';
 		$daily_end_time                              = '';
 		$upcoming_holiday                            = '';
@@ -126,6 +130,7 @@ class Mwb_Bookings_For_Woocommerce_Public {
 		$today_date_check                            = '';
 		$wps_mbfw_day_and_days_upto_togather_enabled = '';
 		$booking_slot_array_max_limit                = array();
+		$single_cal_booking_single_date = 'multiple';
 		// Get the number of days in the current month.
 		$num_days        = (int) (new DateTime("$current_year-$current_month-01"))->format('t');
 
@@ -246,9 +251,13 @@ class Mwb_Bookings_For_Woocommerce_Public {
 									array(
 										'status'     => array( 'wc-processing', 'wc-on-hold', 'wc-pending' ),
 										'limit'      => -1,
-										'meta_key'   => 'mwb_order_type',
-										'meta_value' => 'booking',
 									)
+								);
+								$_orders = array_filter(
+									$_orders,
+									function( $order ) {
+										return 'booking' === $order->get_meta( 'mwb_order_type', true );
+									}
 								);
 							} else {
 
@@ -258,8 +267,6 @@ class Mwb_Bookings_For_Woocommerce_Public {
 									array(
 										'status'     => array( 'wc-processing', 'wc-on-hold', 'wc-pending' ),
 										'limit'      => -1,
-										'meta_key'   => 'mwb_order_type',
-										'meta_value' => 'booking',
 										'date_query' => array(
 											array(
 												'column' => 'date_created_gmt',
@@ -268,6 +275,12 @@ class Mwb_Bookings_For_Woocommerce_Public {
 											),
 										),
 									)
+								);
+								$_orders = array_filter(
+									$_orders,
+									function( $order ) {
+										return 'booking' === $order->get_meta( 'mwb_order_type', true );
+									}
 								);
 
 							}
@@ -387,6 +400,11 @@ class Mwb_Bookings_For_Woocommerce_Public {
 				}
 			}
 			$single_availables_till = wps_booking_get_meta_data( $product_id, 'wps_mbfw_set_availability_upto', true );
+			if("yes" == get_post_meta( $product_id, 'mwb_brfwp_enable_for_single_date_booking_only', true )){
+				$single_cal_booking_single_date = 'single';
+			} else {
+				$single_cal_booking_single_date = 'multiple';
+			}
 		}
 		$wps_mbfw_day_and_days_upto_togather_enabled = wps_booking_get_meta_data( get_the_ID(), 'wps_mbfw_day_and_days_upto_togather_enabled', true );
 
@@ -416,6 +434,9 @@ class Mwb_Bookings_For_Woocommerce_Public {
 				}
 			}
 		}
+		// Allow pro plugin (or other extensions) to merge additional unavailable dates (e.g. Airbnb iCal).
+		$single_unavailable_dates = apply_filters( 'wps_mbfw_single_unavailable_dates', $single_unavailable_dates, get_the_ID() );
+
 		wp_localize_script(
 			$this->plugin_name . 'public',
 			'mwb_mbfw_public_obj',
@@ -437,6 +458,7 @@ class Mwb_Bookings_For_Woocommerce_Public {
 				'today_date_check'             => $today_date_check,
 				'single_unavailable_dates'     => $single_unavailable_dates,
 				'date_format'                  => get_option( 'date_format' ),
+				'flatpickr_date_format'        => wc_date_format(),
 				'single_unavailable_prices'    => $single_unavailable_prices,
 				'wps_single_dates_temp'        => $wps_single_dates_temp,
 				'wps_single_dates_temp_dual'   => $wps_single_dates_temp_dual,
@@ -449,6 +471,7 @@ class Mwb_Bookings_For_Woocommerce_Public {
 				'firstDayOf_Week' => get_option( 'mwb_mbfw_select_first_day_of_week' ),
 				'hide_or_disable_slot'       => wps_booking_get_meta_data( get_the_ID(), 'mwb_mbfw_booking_hide_or_diable_slot', 'hide_slot' ),
 				'lang' => $wps_lang,
+				'single_cal_booking_single_date' => $single_cal_booking_single_date,
 			)
 		);
 
@@ -474,42 +497,45 @@ class Mwb_Bookings_For_Woocommerce_Public {
 						}
 					}
 				}
-				// FullCalendar CDN.
-				wp_enqueue_script('fullcalendar-js',MWB_BOOKINGS_FOR_WOOCOMMERCE_DIR_URL . 'package/lib/fullcalendar-6.1.19/dist/index.global.min.js', [], null, true);
+				// FullCalendar.
+				wp_enqueue_script( 'fullcalendar-js', MWB_BOOKINGS_FOR_WOOCOMMERCE_DIR_URL . 'package/lib/fullcalendar-6.1.19/dist/index.global.min.js', array(), $this->version, true );
 
-				wp_enqueue_script( 'mwb-mbfw-select2', MWB_BOOKINGS_FOR_WOOCOMMERCE_DIR_URL . 'package/lib/select-2/mwb-bookings-for-woocommerce-select2.js', array( 'jquery' ), time(), false );
+				wp_enqueue_script( 'mwb-mbfw-select2', MWB_BOOKINGS_FOR_WOOCOMMERCE_DIR_URL . 'package/lib/select-2/mwb-bookings-for-woocommerce-select2.js', array( 'jquery' ), $this->version, true );
 				// Your plugin JS.
-				wp_enqueue_script('booking-calendar-form-js', plugin_dir_url(__FILE__) . 'js/mwb-booking-public-form.js', ['jquery'], null, true);
-				wp_enqueue_script('booking-calendar-js', plugin_dir_url(__FILE__) . 'js/mwb-global-booking-shortcode.js', ['fullcalendar-js','mwb-mbfw-select2'], null, true);
+				wp_enqueue_script( 'booking-calendar-form-js', plugin_dir_url( __FILE__ ) . 'js/mwb-booking-public-form.js', array( 'jquery' ), $this->version, true );
+				wp_enqueue_script( 'booking-calendar-js', plugin_dir_url( __FILE__ ) . 'js/mwb-global-booking-shortcode.js', array( 'fullcalendar-js', 'mwb-mbfw-select2' ), $this->version, true );
 				$container_id = 'booking-calendar-' . esc_attr($post_id);
-				$available_days = get_post_meta($post_id, '_available_days', true) ?: [];
-				$unavailable_days = get_post_meta($post_id, '_non_available_days', true) ?: [];
+				$available_days = get_post_meta($post_id, '_available_days', true) ? get_post_meta($post_id, '_available_days', true) : [];
+				$unavailable_days = get_post_meta($post_id, '_non_available_days', true) ? get_post_meta($post_id, '_non_available_days', true) : [];
 
-				// ADD LIMIT-BASED UNAVAILABLE DATES
+				// ADD LIMIT-BASED UNAVAILABLE DATES.
 
 				$limit_per_date = intval(get_post_meta($post_id, '_wps_booking_limit_per_date', true));
 
 				$date_counts = [];
 
-				// 1. Get all booking orders
+				// 1. Get all booking orders.
 
 
 				$orders = wc_get_orders(
 					array(
 						'status'   => array( 'wc-processing', 'wc-on-hold', 'wc-pending', 'wc-completed' ),
 						'limit'    => -1,
-						'meta_key' => 'mwb_order_type', // phpcs:ignore WordPress_wps_single_cal_booking_dates.
-						'meta_val' => 'booking',
 					)
 				);
-				// echo "<pre>";
+				$orders = array_filter(
+					$orders,
+					function( $order ) {
+						return 'booking' === $order->get_meta( 'mwb_order_type', true );
+					}
+				);
 
-				// 2. Extract dates from order items
+				// 2. Extract dates from order items.
 				foreach ( $orders as $order ) {
-					// print_r($order->get_id() );echo "<br/>";
-					foreach ( $order->get_items() as $item ) {
+
+				foreach ( $order->get_items() as $item ) {
 						$dates_string = wc_get_order_item_meta( $item->get_id() , 'Booking Date', true ) ;
-						// print_r($dates_string);echo "<br/>";
+
 						if (empty($dates_string)) continue;
 
 						$dates = array_map('trim', explode(',', $dates_string));
@@ -540,6 +566,26 @@ class Mwb_Bookings_For_Woocommerce_Public {
 				$status_id    = 'booking-status-' . esc_attr($post_id);
 				$events = [];
 
+				$enable_order_limit = get_post_meta( $post_id, '_wps_enable_booking_limit_per_order', true );
+				$order_limit        = intval( get_post_meta( $post_id, '_wps_booking_limit_per_order', true ) );
+				$weekly_off_days    = get_post_meta( $post_id, '_wps_weekly_off_days', true );
+				$weekly_off_days    = is_array( $weekly_off_days ) ? $weekly_off_days : array();
+
+				// Filter out dates that fall on a weekly off day.
+				$is_weekly_off = function( $date ) use ( $weekly_off_days ) {
+					if ( empty( $weekly_off_days ) ) {
+						return false;
+					}
+					return in_array( strtolower( gmdate( 'l', strtotime( $date ) ) ), $weekly_off_days, true );
+				};
+
+				$available_days   = array_values( array_filter( $available_days, function( $date ) use ( $is_weekly_off ) {
+					return ! $is_weekly_off( $date );
+				} ) );
+				$unavailable_days = array_values( array_filter( $unavailable_days, function( $date ) use ( $is_weekly_off ) {
+					return ! $is_weekly_off( $date );
+				} ) );
+
 				$available_days = array_diff($available_days, $unavailable_days);
 
 				// Available days (clickable).
@@ -565,21 +611,50 @@ class Mwb_Bookings_For_Woocommerce_Public {
 
 				$form_heading_color = get_post_meta($selected_form, '_form_heading_color', true) ? get_post_meta($selected_form, '_form_heading_color', true): '#00aaff';
 
+				// Map day names to JS getDay() values (0=Sunday … 6=Saturday).
+				$day_name_to_index = array(
+					'sunday'    => 0,
+					'monday'    => 1,
+					'tuesday'   => 2,
+					'wednesday' => 3,
+					'thursday'  => 4,
+					'friday'    => 5,
+					'saturday'  => 6,
+				);
+				$weekly_off_indexes = array_values(
+					array_map(
+						function( $day ) use ( $day_name_to_index ) {
+							return $day_name_to_index[ $day ];
+						},
+						array_filter( $weekly_off_days, function( $day ) use ( $day_name_to_index ) {
+							return isset( $day_name_to_index[ $day ] );
+						} )
+					)
+				);
+
 				wp_localize_script(
 					'booking-calendar-js', 'bookingCalendarData', [
-					'postId'           => ($post_id),
-					'containerId'      => $container_id,
-					'statusId'         => $status_id,
-					'events'           => $events,
-					'availableDates'   => $available_days,
-					'unavailableDates' => $unavailable_days,
-					'baseUrl'          => esc_url(site_url('/')),
-					'defaultPrice'     => $default_price,
-					'form_color' 	  	=> $form_heading_color,
-					'required_msg'   => __('required', 'mwb-bookings-for-woocommerce'),
-					'date_select_msg'   => __('Please select at least one date to book.', 'mwb-bookings-for-woocommerce'),
-					'passed_dates_msg' => __('You cannot book past dates.', 'mwb-bookings-for-woocommerce'),
-					'unavailable_msg' => __( 'This date is not available for booking.', 'mwb-bookings-for-woocommerce'),
+					'postId'              => ($post_id),
+					'containerId'         => $container_id,
+					'statusId'            => $status_id,
+					'events'              => $events,
+					'availableDates'      => $available_days,
+					'unavailableDates'    => $unavailable_days,
+					'baseUrl'             => esc_url(site_url('/')),
+					'defaultPrice'        => $default_price,
+					'addToCartNonce'      => wp_create_nonce( 'mwb_booking_add_to_cart_' . $post_id ),
+					'form_color'          => $form_heading_color,
+					'required_msg'        => __('required', 'mwb-bookings-for-woocommerce'),
+					'date_select_msg'     => __('Please select at least one date to book.', 'mwb-bookings-for-woocommerce'),
+					'passed_dates_msg'    => __('You cannot book past dates.', 'mwb-bookings-for-woocommerce'),
+					'unavailable_msg'     => __( 'This date is not available for booking.', 'mwb-bookings-for-woocommerce'),
+					'orderLimitEnabled'   => ( '1' === $enable_order_limit ),
+					'orderLimit'          => $order_limit,
+					/* translators: %d: maximum number of dates allowed per order */
+					'order_limit_msg'     => sprintf( __( 'You can only select up to %d date(s) per order.', 'mwb-bookings-for-woocommerce' ), $order_limit ),
+					'weeklyOffDays'       => $weekly_off_indexes,
+					'weekly_off_msg'      => __( 'This day is not available for booking.', 'mwb-bookings-for-woocommerce' ),
+					'currencySymbol'      => get_woocommerce_currency_symbol(),
 				]);
 			}
 		}
@@ -634,6 +709,9 @@ class Mwb_Bookings_For_Woocommerce_Public {
 		 * @since 1.0.0
 		 */
 		apply_filters( 'mwb_mbfw_is_booking_available_filter', $this->mwb_mbfw_is_enable_booking() );
+		if (  'yes' !== get_option( 'mwb_mbfw_is_booking_enable' ) ) {
+			$is_booking_available = false;
+		}
 		if ( $is_booking_available ) {
 			/**
 			 * Template for Booking Product Type.
@@ -848,6 +926,11 @@ class Mwb_Bookings_For_Woocommerce_Public {
 			$date_time_from           = '';
 			$date_time_to             = '';
 			$booking_slot             = '';
+			// Y-m-d copies of the dates for the price code: the display values above use the
+			// date format of the current language, which strtotime() cannot always read.
+			$single_cal_booking_dates_ymd = '';
+			$date_time_from_ymd           = '';
+			$date_time_to_ymd             = '';
 			if ( 'single_cal' === $booking_type ) {
 				$date_format              = get_option( 'date_format' );
 				$single_cal_booking_dates = array_key_exists( 'wps_booking_single_calendar_form', $_POST ) ? sanitize_text_field( wp_unslash( $_POST['wps_booking_single_calendar_form'] ) ) : '';
@@ -871,6 +954,9 @@ class Mwb_Bookings_For_Woocommerce_Public {
 								// Format final date-time values.
 								$date_time_from = gmdate( $date_format, strtotime( $date ) ) . ' ' . $start_time;
 								$date_time_to = gmdate( $date_format, strtotime( $end_date ) ) . ' ' . $end_time;
+
+								$date_time_from_ymd = gmdate( 'Y-m-d', strtotime( $date ) ) . ' ' . $start_time;
+								$date_time_to_ymd   = gmdate( 'Y-m-d', strtotime( $end_date ) ) . ' ' . $end_time;
 							} else {
 								$date = $booking_dates[0];
 								$start_time = $booking_dates[1]; // 11:30
@@ -885,18 +971,24 @@ class Mwb_Bookings_For_Woocommerce_Public {
 
 								$date_time_from = gmdate( $date_format, strtotime( $date ) ) . ' ' . $start_time;
 								$date_time_to   = gmdate( $date_format, strtotime( $end_date ) ) . ' ' . $end_time;
+
+								$date_time_from_ymd = gmdate( 'Y-m-d', strtotime( $date ) ) . ' ' . $start_time;
+								$date_time_to_ymd   = gmdate( 'Y-m-d', strtotime( $end_date ) ) . ' ' . $end_time;
 							}
 						}
 					}
 					$booking_slot             = $single_cal_booking_dates;
 
 				} else {
-					$booking_dates = explode( ',', $single_cal_booking_dates );
+					$booking_dates     = explode( ',', $single_cal_booking_dates );
+					$booking_dates_ymd = array();
 
 					foreach ( $booking_dates as $key => $value ) {
 						$booking_dates[ $key ] = gmdate( $date_format, strtotime( $value ) );
+						$booking_dates_ymd[]   = gmdate( 'Y-m-d', strtotime( $value ) );
 					}
-					$single_cal_booking_dates = implode( ' | ', $booking_dates );
+					$single_cal_booking_dates     = implode( ' | ', $booking_dates );
+					$single_cal_booking_dates_ymd = implode( ' | ', $booking_dates_ymd );
 
 				}
 			} else {
@@ -911,16 +1003,43 @@ class Mwb_Bookings_For_Woocommerce_Public {
 				}
 			}
 
+			// Normalize d/m/Y POST dates (slash-separated DD/MM/YYYY) before strtotime() since
+			// PHP misreads them as m/d/Y. Convert to DD-MM-YYYY which strtotime handles correctly.
+			$wps_raw_from = array_key_exists( 'mwb_mbfw_booking_from_time', $_POST ) ? str_replace( array( 'ДП', 'ПП' ), array( 'AM', 'PM' ), sanitize_text_field( wp_unslash( $_POST['mwb_mbfw_booking_from_time'] ) ) ) : '';
+			$wps_raw_to   = array_key_exists( 'mwb_mbfw_booking_to_time', $_POST ) ? str_replace( array( 'ДП', 'ПП' ), array( 'AM', 'PM' ), sanitize_text_field( wp_unslash( $_POST['mwb_mbfw_booking_to_time'] ) ) ) : '';
+			if ( 'd/m/Y' === wc_date_format() ) {
+				$wps_raw_from = preg_replace( '/^(\d{2})\/(\d{2})\/(\d{4})/', '$1-$2-$3', $wps_raw_from );
+				$wps_raw_to   = preg_replace( '/^(\d{2})\/(\d{2})\/(\d{4})/', '$1-$2-$3', $wps_raw_to );
+			}
+
+			// Validate that the end date is not before the start date for dual-calendar bookings.
+			if ( 'dual_cal' === $booking_type && ! empty( $wps_raw_from ) && ! empty( $wps_raw_to ) ) {
+				$ts_from = strtotime( $wps_raw_from );
+				$ts_to   = strtotime( $wps_raw_to );
+				if ( $ts_from && $ts_to && $ts_to < $ts_from ) {
+					wc_add_notice( __( 'The end date cannot be before the start date.', 'mwb-bookings-for-woocommerce' ), 'error' );
+					return $cart_item_data;
+				}
+			}
+
+			// Keep the time in the Y-m-d copy only when the display format has it, so both parse to the same timestamp.
+			$date_format_ymd = ( get_option( 'date_format' ) === $date_format ) ? 'Y-m-d' : 'Y-m-d H:i';
+
 			$custom_data = array(
-				'people_number'             => array_key_exists( 'mwb_mbfw_people_number', $_POST ) ? sanitize_text_field( wp_unslash( $_POST['mwb_mbfw_people_number'] ) ) : '',
-				'service_option'            => array_key_exists( 'mwb_mbfw_service_option_checkbox', $_POST ) ? map_deep( wp_unslash( $_POST['mwb_mbfw_service_option_checkbox'] ), 'sanitize_text_field' ) : array(),
-				'service_quantity'          => array_key_exists( 'mwb_mbfw_service_quantity', $_POST ) ? map_deep( wp_unslash( $_POST['mwb_mbfw_service_quantity'] ), 'sanitize_text_field' ) : array(),
-				'date_time_from'            => array_key_exists( 'mwb_mbfw_booking_from_time', $_POST ) ? gmdate( $date_format, strtotime( str_replace(['ДП', 'ПП'], ['AM', 'PM'], sanitize_text_field( wp_unslash( $_POST['mwb_mbfw_booking_from_time'] ) ) ) ) ) : '',
-				'date_time_to'              => array_key_exists( 'mwb_mbfw_booking_to_time', $_POST ) ? gmdate( $date_format, strtotime( str_replace(['ДП', 'ПП'], ['AM', 'PM'], sanitize_text_field( wp_unslash( $_POST['mwb_mbfw_booking_to_time'] ) ) ) ) ) : '',
-				'single_cal_booking_dates'  => $single_cal_booking_dates,
-				'single_cal_date_time_from' => $date_time_from,
-				'single_cal_date_time_to'   => $date_time_to,
-				'wps_booking_slot'          => $booking_slot,
+				'people_number'                 => array_key_exists( 'mwb_mbfw_people_number', $_POST ) ? sanitize_text_field( wp_unslash( $_POST['mwb_mbfw_people_number'] ) ) : '',
+				'service_option'                => array_key_exists( 'mwb_mbfw_service_option_checkbox', $_POST ) ? map_deep( wp_unslash( $_POST['mwb_mbfw_service_option_checkbox'] ), 'sanitize_text_field' ) : array(),
+				'service_quantity'              => array_key_exists( 'mwb_mbfw_service_quantity', $_POST ) ? map_deep( wp_unslash( $_POST['mwb_mbfw_service_quantity'] ), 'sanitize_text_field' ) : array(),
+				'date_time_from'                => ! empty( $wps_raw_from ) ? gmdate( $date_format, strtotime( $wps_raw_from ) ) : '',
+				'date_time_to'                  => ! empty( $wps_raw_to ) ? gmdate( $date_format, strtotime( $wps_raw_to ) ) : '',
+				'single_cal_booking_dates'      => $single_cal_booking_dates,
+				'single_cal_date_time_from'     => $date_time_from,
+				'single_cal_date_time_to'       => $date_time_to,
+				'wps_booking_slot'              => $booking_slot,
+				'date_time_from_ymd'            => ! empty( $wps_raw_from ) ? gmdate( $date_format_ymd, strtotime( $wps_raw_from ) ) : '',
+				'date_time_to_ymd'              => ! empty( $wps_raw_to ) ? gmdate( $date_format_ymd, strtotime( $wps_raw_to ) ) : '',
+				'single_cal_booking_dates_ymd'  => $single_cal_booking_dates_ymd,
+				'single_cal_date_time_from_ymd' => $date_time_from_ymd,
+				'single_cal_date_time_to_ymd'   => $date_time_to_ymd,
 			);
 
 			$custom_data =
@@ -1220,7 +1339,7 @@ class Mwb_Bookings_For_Woocommerce_Public {
 	 * @return void
 	 */
 	public function wps_mybookings_populate_tab() {
-		require plugin_dir_path( __FILE__ ) . 'partials/wps-mybookings-details-tab.php';
+    	echo '<div id="mwb-booking-root"></div>';
 	}
 
 	/**
@@ -1416,20 +1535,12 @@ class Mwb_Bookings_For_Woocommerce_Public {
 
 		ob_start();
 		?>
-		<div class='wps_global_calendar_class' id="booking-calendar-<?php echo esc_attr($post_id); ?>"></div>
-		<div id="booking-status-<?php echo esc_attr($post_id); ?>" style="margin-top:10px;"></div>
-		<!-- <div id="booking-calendar-<?php echo esc_attr($post_id); ?>"></div> -->
-
-		<!-- Dynamic field for showing selected dates -->
-		<!-- <textarea id="selected-dates-<?php echo esc_attr($post_id); ?>" readonly placeholder="Selected dates will appear here"></textarea> -->
-
-		<!-- Submit button -->
-		<!-- <button id="booking-submit-<?php echo esc_attr($post_id); ?>">Add to Cart</button> -->
-
-		<div id="wps-attached-global-booking-form">
-			<?php $this->wps_display_selected_form_before_booking( $post_id); ?>
+		<div class="wps-global-booking-widget">
+			<div class='wps_global_calendar_class' id="booking-calendar-<?php echo esc_attr($post_id); ?>"></div>
+			<div id="wps-attached-global-booking-form">
+				<?php $this->wps_display_selected_form_before_booking( $post_id); ?>
+			</div>
 		</div>
-
 		<?php
 		return ob_get_clean();
 	}
@@ -1437,36 +1548,54 @@ class Mwb_Bookings_For_Woocommerce_Public {
 	/**
 	 * Function to add to cart global.
 	 */
-	public function mwb_handle_booking_add_to_cart() {
-		if (isset($_GET['add-booking-to-cart']) && '1' == $_GET['add-booking-to-cart']) {
-			 $json = isset($_GET['global_booking_form'])? wp_unslash( $_GET['global_booking_form'] ) : '';
+	public function mwb_handle_global_booking_add_to_cart() {
+		if ( isset( $_GET['add-booking-to-cart'] ) && '1' === $_GET['add-booking-to-cart'] ) {
+			// Extract calendar_id first so the nonce can be bound to it, preventing calendar-swapping attacks.
+			$calendar_id = isset( $_GET['global_calendar_id'] ) ? absint( wp_unslash( $_GET['global_calendar_id'] ) ) : 0;
+			if ( ! $calendar_id ) {
+				return;
+			}
 
-			 if(! empty($json)){
-				$form_data = json_decode((stripslashes($json)), true);
+			$nonce = isset( $_GET['mwb_booking_nonce'] ) ? sanitize_text_field( wp_unslash( $_GET['mwb_booking_nonce'] ) ) : '';
+			if ( empty( $nonce ) || ! wp_verify_nonce( $nonce, 'mwb_booking_add_to_cart_' . $calendar_id ) ) {
+				return;
+			}
+
+			$json = isset( $_GET['global_booking_form'] ) ? sanitize_text_field( wp_unslash( $_GET['global_booking_form'] ) ) : '';
+
+			if ( ! empty( $json ) ) {
+				$form_data = json_decode( ( stripslashes( $json ) ), true );
 			} else {
 				$form_data = [];
 			}
 
-			$product_id = $this->create_private_booking_product();
-			$booking_date = isset( $_GET['booking_date'] )? sanitize_text_field( wp_unslash( $_GET['booking_date'] ) ) : '';
-			$booking_price = isset( $_GET['booking_price'] )? floatval( wp_unslash( $_GET['booking_price'] ) ) : 0;
-			$booking_date = isset( $_GET['booking_date'] )? sanitize_text_field( wp_unslash( $_GET['booking_date'] ) ) : ''; ;
-			$calendar_id = isset( $_GET['global_calendar_id'] )? sanitize_text_field( wp_unslash( $_GET['global_calendar_id'] ) ) : ''; ;
+			$booking_date = isset( $_GET['booking_date'] ) ? sanitize_text_field( wp_unslash( $_GET['booking_date'] ) ) : '';
 
-			if ($product_id && $booking_date) {
+			// Price is derived server-side from the calendar; any client-supplied booking_price is ignored.
+			// Reject outright when the calendar or dates do not resolve, so nothing is added to the cart.
+			$resolved = Mwb_Bookings_For_Woocommerce_Common::mwb_mbfw_get_global_calendar_booking_price( $calendar_id, $booking_date );
+			if ( false === $resolved ) {
+				wc_add_notice( __( 'This booking could not be added to the cart. Please select your dates from the booking calendar again.', 'mwb-bookings-for-woocommerce' ), 'error' );
+				return;
+			}
+
+			$product_id = $this->create_private_booking_product();
+
+			if ( $product_id ) {
 				// Remove existing booking items (optional).
 				WC()->cart->empty_cart();
 
-				// Add to cart with booking date as custom data.
-				WC()->cart->add_to_cart($product_id, 1, 0, [], [
-					'booking_date' => $booking_date,
-					'booking_price' => $booking_price,
-					'form_data' => $form_data,
-					'calendar_id' => $calendar_id,
-				]);
+				// Temporarily bypass the direct-add block filter; this is the validated handler, not a raw client request.
+				Mwb_Bookings_For_Woocommerce_Common::set_bypass_cart_validation( true );
+				WC()->cart->add_to_cart( $product_id, 1, 0, [], [
+					'booking_date' => implode( ',', $resolved['dates'] ),
+					'form_data'    => $form_data,
+					'calendar_id'  => $calendar_id,
+				] );
+				Mwb_Bookings_For_Woocommerce_Common::set_bypass_cart_validation( false );
 
 				// Redirect to cart.
-				wp_redirect(wc_get_cart_url());
+				wp_safe_redirect( wc_get_cart_url() );
 				exit;
 			}
 		}
@@ -1493,16 +1622,27 @@ class Mwb_Bookings_For_Woocommerce_Public {
 	 * Function to create booking product.
 	 */
 	public function create_private_booking_product() {
-		$existing = get_posts([
-			'post_type'      => 'product',
-			'post_status'    => 'publish',
-			'meta_key'       => '_is_calendar_booking_product',
-			'meta_value'     => 'yes',
-			'posts_per_page' => 1,
-		]);
-
-		if ($existing) {
-			return $existing[0]->ID;
+		$existing_id = (int) get_option( 'mwb_mbfw_calendar_product_id', 0 );
+		if ( $existing_id ) {
+			$existing_product = wc_get_product( $existing_id );
+			if ( $existing_product ) {
+				return $existing_id;
+			}
+		}
+		$query = new WP_Query(
+			[
+				'post_type'      => 'product',
+				'post_status'    => 'publish',
+				'posts_per_page' => 1,
+				'title'          => 'Booking Calendar',
+				'fields'         => 'ids',
+			]
+		);
+		if ( ! empty( $query->posts ) ) {
+			$existing_post_id = (int) $query->posts[0];
+			update_post_meta( $existing_post_id, '_is_calendar_booking_product', 'yes' );
+			update_option( 'mwb_mbfw_calendar_product_id', $existing_post_id );
+			return $existing_post_id;
 		}
 
 		$post_id = wp_insert_post([
@@ -1513,10 +1653,12 @@ class Mwb_Bookings_For_Woocommerce_Public {
 			'post_excerpt' => '',
 		]);
 
-		if ($post_id && !is_wp_error($post_id)) {
+		if ( $post_id && ! is_wp_error( $post_id ) ) {
 			update_post_meta($post_id, '_price', '0');
 			update_post_meta($post_id, '_regular_price', '0');
 			update_post_meta($post_id, '_visibility', 'hidden'); // for older WC.
+			update_post_meta( $post_id, '_is_calendar_booking_product', 'yes' );
+			update_option( 'mwb_mbfw_calendar_product_id', $post_id );
 			update_post_meta($post_id, '_virtual', 'yes');
 			update_post_meta($post_id, '_sold_individually', 'yes');
 			update_post_meta($post_id, '_is_calendar_booking_product', 'yes');
@@ -1547,36 +1689,52 @@ class Mwb_Bookings_For_Woocommerce_Public {
 
     ?>
     <form method="post" class="wps-global-calendar-form">
-		<div id="booking-calendar-<?php echo esc_attr($atts); ?>"></div>
 
-		<div class="wps-global-selected-field-wrapper">
-			
-		<!-- Dynamic field for showing selected dates. -->
-		<input type="text" class="wps-global-form-field-for-selected-date" id="selected-dates-<?php echo esc_attr($atts); ?>" readonly placeholder="Selected dates will appear here"></input>
-		<div class="wps-global-form-field-wrapper">
-			<label> <?php echo esc_html__('Cost', 'mwb-bookings-for-woocommerce' ); ?></label>
-		<div class="wps_global-selected-date-cost" id="wps_global-selected-date-cost"> <?php echo esc_attr( $default_price );?> X 0 = 0</div>
+		<!-- Legend -->
+		<div class="wps-gcal-legend">
+			<div class="wps-gcal-legend-item">
+				<span class="wps-gcal-legend-dot available"></span>
+				<?php esc_html_e( 'Available', 'mwb-bookings-for-woocommerce' ); ?>
+			</div>
+			<div class="wps-gcal-legend-item">
+				<span class="wps-gcal-legend-dot selected"></span>
+				<?php esc_html_e( 'Selected', 'mwb-bookings-for-woocommerce' ); ?>
+			</div>
+			<div class="wps-gcal-legend-item">
+				<span class="wps-gcal-legend-dot unavailable"></span>
+				<?php esc_html_e( 'Unavailable', 'mwb-bookings-for-woocommerce' ); ?>
+			</div>
 		</div>
+		<div class="wps-gcal-limit-info" id="wps-gcal-limit-info-<?php echo esc_attr($atts); ?>"></div>
+
+		<!-- Selected date chip tags -->
+		<div class="wps-gcal-selected-label"><?php esc_html_e( 'Selected Dates', 'mwb-bookings-for-woocommerce' ); ?></div>
+		<div class="wps-gcal-chips-container" id="wps-gcal-chips-<?php echo esc_attr($atts); ?>"></div>
+
+		<!-- Price summary -->
+		<div class="wps-gcal-price-row" id="wps-gcal-price-row-<?php echo esc_attr($atts); ?>" style="display:none;">
+			<span class="wps-gcal-price-breakdown" id="wps-gcal-price-breakdown-<?php echo esc_attr($atts); ?>"></span>
+			<span class="wps-gcal-price-total" id="wps-gcal-price-total-<?php echo esc_attr($atts); ?>"></span>
 		</div>
+
+		<!-- Hidden field for selected dates (used on form submit) -->
+		<input type="hidden" id="selected-dates-<?php echo esc_attr($atts); ?>" name="booking_dates" value="">
+
 		<div class="wps-global-form-field-wrapper-group">
-                
+
 		<div class="wps-display-form-title">
-
-			<?php   $form_heading = get_post_meta($selected_form, '_wps_calendar_form_heading', true);
-			
+			<?php
+			$form_heading = get_post_meta($selected_form, '_wps_calendar_form_heading', true);
 			if (!empty($form_heading)) {
-				?> <h2><?php echo esc_html($form_heading); ?></h2> <?php
-
+				?><h2><?php echo esc_html($form_heading); ?></h2><?php
 			}
 			?>
-
 		</div>
-    <!-- Hidden field that WooCommerce will actually use. -->
-    <input type="hidden" id="booking-dates-<?php echo esc_attr($atts); ?>" name="booking_dates" value="">
-	 <?php if ( ! empty($selected_form) && is_array($fields)) {
+
+		<?php if ( ! empty($selected_form) && is_array($fields)) {
 			?><div class="wps-global-form-field-wr-gr-content"><?php
 		} else {
-			?>	<div class="wps-global-form-field-wr-gr-content-empty"><?php
+			?><div class="wps-global-form-field-wr-gr-content-empty"><?php
 		}
          if ( ! empty($selected_form)) {
 			if ( ! empty($fields)&& is_array($fields)) {
@@ -1654,10 +1812,10 @@ class Mwb_Bookings_For_Woocommerce_Public {
         <?php endforeach;
 		}
 	 } ?>
-   <!-- hidden add-to-cart field (important for WooCommerce). -->
+   <!-- Hidden add-to-cart field (required by WooCommerce). -->
     <input type="hidden" name="add-to-cart" value="<?php echo esc_attr($atts); ?>">
-		<!-- Submit button. -->
-		<button type="submit" class="wps_global_calendar_add_cart_button" id="booking-submit-<?php echo esc_attr($atts); ?>">Add to Cart</button>
+		<!-- Submit button — inherits theme color via .button.alt -->
+		<button type="submit" class="wps_global_calendar_add_cart_button button alt" id="booking-submit-<?php echo esc_attr($atts); ?>"><?php esc_html_e( 'Add to Cart', 'mwb-bookings-for-woocommerce' ); ?></button>
     
 	</div>
 		</div>
@@ -1669,5 +1827,3 @@ class Mwb_Bookings_For_Woocommerce_Public {
 
 	//end of plugin class.
 }
-
-

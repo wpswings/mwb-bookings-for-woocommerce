@@ -1,27 +1,27 @@
-=== Bookings for WooCommerce – Create Booking Calendar, Start Scheduling, Manage Bookings And Appointments  ===
+=== WPS Bookings for WooCommerce ===
 Contributors: wpswings
-Donate link:  https://wpswings.com/
+Donate link: https://wpswings.com
 Tags: Bookings, Appointments, Appointment Booking, Booking System, Scheduling
-Requires at least: 5.5.0
-Tested up to: 6.9.0
-WC requires at least: 6.8.1
-WC tested up to: 10.4.3
-Stable tag: 3.10.2
-Requires PHP: 7.2
-License: GNU General Public License v3.0 
+Requires at least: 6.2
+Tested up to: 7.1.4
+WC requires at least: 6.5
+WC tested up to: 11.2.2
+Stable tag: 3.13.1
+Requires PHP: 7.4
+License: GPLv3 or later 
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
 This WordPress Booking Plugin lets you manage full-day bookings, service appointments, Accept/reject bookings, show booking availability & much more.
 
 == Description ==
 
-**BOOKINGS FOR WOOCOMMERCE IS THE MOST POWERFUL AND BEST AMONG ALL WORDPRESS SCHEDULING PLUGINS TRUSTED BY THOUSANDS OF BRAND OWNERS.**
+**Bookings for WooCommerce allows store owners to offer bookable products such as appointments, rentals, and events directly from their WooCommerce store.**
 
-Incorporate the finest, dependable online booking system for your bookings based business, designed specifically for your WooCommerce store. [**WooCommerce Bookings**](https://wpswings.com/product/bookings-for-woocommerce-pro/?utm_source=wpswings-bookings-pro&utm_medium=bookings-org-page&utm_campaign=bookings-pro) is an all-in-one appointment scheduling plugin Motivated to facilitate and automate your booking operations directly within your WooCommerce store. It empowers business owners to transform standard products into fully bookable services making time slot reservations seamless, intuitive, and entirely customer-driven.
+Incorporate the reliable, dependable online booking system for your bookings based business, designed specifically for your WooCommerce store. [**WooCommerce Bookings**](https://wpswings.com/product/bookings-for-woocommerce-pro/?utm_source=wpswings-bookings-pro&utm_medium=bookings-org-page&utm_campaign=bookings-pro) is an all-in-one appointment scheduling plugin Motivated to facilitate and automate your booking operations directly within your WooCommerce store. It empowers business owners to transform standard products into fully bookable services making time slot reservations seamless, intuitive, and entirely customer-driven.
 
 This WordPress booking plugin allows you to add a booking calendar on your website in order to schedule online appointments. You can also show your booking calendar on websites like Booking.com and Airbnb. Set the booking people types (adults, kids, and oldies), and manage your bookings with ease by utilizing the listing calendar and regulating the booking durations.
 
-You can now simply book time slots utilizing the WordPress booking plugin, confirm/reject bookings, display reservations on calendar listings, enable booking cancellations, promote booking availability, regulate booking duration, and much more using the WooCommerce Bookings plugin's capabilities.
+You can now simply book time slots utilizing the WordPress booking plugin, confirm/reject bookings, display reservations on calendar listings, enable booking cancellations, promote booking availability, regulate booking duration, and much more using the Bookings plugin's capabilities.
 
 == WooCommerce Bookings is the ultimate solution for all your booking and appointment needs across diverse industries: ==
 
@@ -29,7 +29,7 @@ You can now simply book time slots utilizing the WordPress booking plugin, confi
 
 * **Fitness Trainers & Gyms** – Our Bookings Plugin is compatible with the WooCommerce subscriptions plugin, which gives you the power of creating subscription-based booking products for your fitness classes, personal training sessions, and Gym memberships.
 
-* **Healthcare Providers** – Utilize the functionality of the WooCommerce booking plugin and set booking time slots – [24 hours or AM/PM](https://docs.wpswings.com/bookings-for-woocommerce/?utm_source=wpswings-bookings-org&utm_medium=referral&utm_campaign=documentation#product-data-settings-2), and schedule doctor’s appointments, therapy sessions, and consultations.
+* **Healthcare Providers** – Utilize the functionality of the booking plugin and set booking time slots – [24 hours or AM/PM](https://docs.wpswings.com/bookings-for-woocommerce/?utm_source=wpswings-bookings-org&utm_medium=referral&utm_campaign=documentation#product-data-settings-2), and schedule doctor’s appointments, therapy sessions, and consultations.
 
 * **Consultants & Coaches** – Administrators can [integrate Google Calendar](https://docs.wpswings.com/bookings-for-woocommerce/?utm_source=wpswings-bookings-org&utm_medium=referral&utm_campaign=documentation#general-settings-36), which allows clients to book appointments for consultations, coaching sessions, or workshops.
 
@@ -41,103 +41,62 @@ You can now simply book time slots utilizing the WordPress booking plugin, confi
 
 == KEY FEATURES OF THE FREE VERSION OF THE WORDPRESS BOOKING PLUGIN: ==
 
-####1) Sync Global Calendar With Airbnb 
+####1) Turn Peak Dates into Peak Revenue 
+Different dates have different demand, and your prices can reflect that! With Dynamic Pricing, store owners can set higher rates during festive seasons, or offer special discounts on selected days. Choose between fixed or percentage-based adjustments and create pricing that fits your booking strategy.
+
+####2) Analytics For Bookings 
+Take one glance at your booking data to turn it into actionable insights. Track key metrics like total bookings, revenue, cancellation rates, peak days, and product performance in an intuitive analytics dashboard. Store owners can utilize these insights to understand customer trends and optimize their booking strategy.
+
+####3) Centralized View For Bookings 
+Customers can view their bookings in a centralized manner. They can see the name of the booking product (which is clickable), the payment method they used, the option to add the booking to their Google Calendar, the booking status, and the cancellation option (if the merchant has enabled this functionality). Furthermore, customers can also select whether they want to view the bookings in a list or grid format. 
+
+####4) Sync Global Calendar With Airbnb 
 Merchants can sync their [global booking](https://docs.wpswings.com/sync-global-calendar-with-airbnb/#sync-global-calendar-with-airbnb) calendar with their Airbnb listing calendar. If specific dates are set as unavailable on Airbnb, an automated cron job that runs every 5 minutes will update the bookings calendar( listed on your WooCommerce store) to block those same dates, and vice versa. Similarly, any changes made in your store’s global calendar will reflect on Airbnb’s calendar too, ensuring both stay perfectly in sync.
 
-####2) Global Calendar Booking 
+####5) Set Booking Limit  & Weekoffs for Global Calendar
+Merchants can now set a limit per date and per order for bookings over the Global Calendar. They can also mark particular days off for the week. This helps them manage overbooking by capping the total number of bookings allowed in a given period.
+
+####6) Global Calendar Booking 
 By utilizing this feature of the booking plugin, merchants can easily integrate the [global calendar](https://docs.wpswings.com/sync-global-calendar-with-airbnb/#global-calendar) into any page on their booking website. This eliminates the hassle of creating multiple calendars. Merchants can also add unique forms to the global calendars; these forms are there to collect relevant information that will help you process the bookings more efficiently. Once a date is marked unavailable, the same date can not be marked available, and vice-versa.
 
 **NOTE:** Merchants can only add up to 5 fields while creating the form if you’re using the Free version of the plugin, and the “required” action is only accessible for users with the Premium Version.  
 
-####3) Hide Unavailable Dates
-Merchants can utilize this WooCommerce booking functionality to hide unavailable dates, avoiding confusion for customers. 
-
-####4) Choose Your Week’s Starting Day
+####7) Choose Your Week’s Starting Day
 The admins can conveniently select the start day for the week suiting the requirements of your booking website. 
 
-####5) Multi-Language Support for Calendars
+####8) Multi-Language Support for Calendars
 Merchants can select the language that aligns well with their target audience. This functionality helps merchants make their booking websites familiar to their customers.
 
-####6) Option To Hide/ Show Base Cost
-This feature allows admins to hide the base cost of booking products from customers, ensuring that only the final price is visible. This is especially useful in scenarios, where the base cost may fluctuate due to seasonal changes.
-
-####7) Booking Spotlight
+####9) Booking Spotlight
 Enhance your customer's online booking experience with this intuitive feature. Whenever a customer selects a particular date or slot for booking, it visually gets highlighted, making it easier for the customers to track their choices. 
 
-####8) No Slots, No Selection
-This smart feature of the WooCommerce bookings plugin automatically disables the date selection when all its slots are fully booked. This prevents customers from booking unavailable slots and makes their booking experience hassle-free.
-
-####9) Offer Bookings Availability Settings
+####10) Offer Bookings Availability Settings
 With the Bookings for WooCommerce Plugin, admins can effortlessly manage availability and scheduling for WooCommerce appointments. They can set daily availability as well as specific booking deadlines, simply by adjusting Start and End times in the plugin’s Availability tab within settings. This flexibility allows for more than 10 slots based on individual needs. Marketers can leverage this feature to customize availability for particular days, weeks, or even months.
 
 For instance, Marketers can set Mondays and Tuesdays as available until December.
 
-####10) Cost Concealment
-The admins can utilize this feature to hide the base cost of the booking product from the customers.
-
-####11) Projected Availability Timeline
-The admins can mention the availability window or set the day availability up to a particular date by using this feature.
-
-####12) Advanced Booking Filter
-Admins can utilize the filter to filter out the bookings by choosing them as per their preference, these being On-hold, pending, processing, or completed. This further helps streamline the booking management process convenient for the websites.
-
-####13) Easily Access Booking Links
-WordPress booking plugin now enables the admins to easily access the booking links from the calendar itself. All these links are clickable and it redirects the admins to the Order ID for that particular booking. 
-
-####14) Prompt Pop-Up For Cancellation
-Customers will be notified during the cancellation of a booking request if they still want to cancel the booking by utilizing the feature of the WooCommerce bookings plugin.
-
-####15) Toggle between Single Calendar & Dual Calendar
-With WooCommerce calendar booking, the merchant gets a chance to toggle between Single or Dual Calendar based on the requirements of your organization. 
-
-If a merchant decides to go ahead with the Dual Calendar, he will be in a position to mention the dates of booking which are unavailable and the days which are unavailable on a weekly basis (weekly off). The users can choose “to” and “from” dates for WP booking.
-
-But if a merchant decides to go ahead with the Single Calendar, he will be in a position to mention the dates of booking which are available. The customer can choose multiple dates. Users also get a chance to implement AM/PM timings to their current booking products in both calendars. Users also get a chance to implement AM/PM timings to their current booking products. 
-
-**NOTE:** If you have more unavailable dates, then you can go for the dual calendar, but if you have more available, you can go for the single calendar. 
-
-####16) Enable WordPress Bookings
-Using the WordPress Bookings plugin General Settings tab toggle button functionality, admin managers can simply enable/disable the plugin as well as the plugin's Woo bookings feature.
-
-####17) Flexible WooCommerce Bookings
+####11) Flexible Bookings
 With the booking and appointment plugin for WooCommerce, customers can tailor their WP booking criteria to their specific booking unit (hour, day, and minutes), budget, event, and requirements. You can make reservations without bothering to place a call, thus you can do so from the comfort of your home following easy booking management.
 
-####18) WordPress Bookings Confirmations & Cancellation Offered
+####12) WordPress Bookings Confirmations & Cancellation Offered
 With the WooCommerce appointments plugin, Admin managers can easily offer confirmations for booking requests made by customers, as well as easy booking cancellations, by utilizing the plugin’s capabilities.
 
-####19) Booking Listing and Sorting by Tag
-All requested WooCommerce booking plugin-based orders made by the customers are to be listed in the WooCommerce Order Listing table. Admin managers can conveniently sort the booking out of the orders using the Bookings tag available there.
-
-####20) Disable the Book Now Button
-The booking & appointment plugin for WooCommerce comes equipped with a useful feature that allows you to disable the “Book Now” button in the event that the form is empty. Additionally, this feature can also be configured to disable the “Book Now” button until dates have been selected on the WooCommerce calendar.
+####13) Booking Listing and Sorting by Tag
+All requested booking plugin-based orders made by the customers are to be listed in the WooCommerce Order Listing table. Admin managers can conveniently sort the booking out of the orders using the Bookings tag available there.
 
 By utilizing this feature, you can ensure that your customers are only able to submit complete and accurate booking requests, leading to a more efficient and streamlined booking process.
 
-####21) Add your Bookings to Google Calendar
+####14) Add your Bookings to Google Calendar
 With the click of a button, you can now instantly add your WP Booking requests utilizing our plugin-based setting option to your Google Calendar.
 Isn’t this a WOW feature? It goes without saying that this enables you to take pleasure in your reservations while also keeping you informed of their status and serving as a virtual reminder of them.
 
-####22) Ease of Structuring WooCommerce Calendar Booking
-The WooCommerce bookings plugin, allows merchants to build and analyze how their day or month is progressing. They can also make changes to current bookings or availability according to that.
+####15) Offered Services & Additional Costs
+With the WooCommerce appointments plugin, admin managers can easily create booking services and additional costs using the backend settings, and also can easily display them over the checkout page as well as over the individual bookable resource page.
 
-####23) Offered Services & Additional Costs
-With the WooCommerce appointments plugin, admin managers can easily create WooCommerce booking services and additional costs using the backend settings, and also can easily display them over the checkout page as well as over the individual bookable resource page.
-
-####24) Responsive Interface
+####16) Responsive Interface
 WordPress Online Booking provides an online mobile-friendly WooCommerce easy free online booking system, i.e. a responsive UI that works on a variety of devices. In short, they offer ease of access for their customers for online appointment booking products.
 
-####25) Easy Uptime Schedule Outlining
-With the help of the WooCommerce Booking Calendar, retailers can easily create and monitor their monthly bookings. Customers can also use such information to find out the start and end times of your service and easily start booking an appointment for them. Yes, retailers may now quickly specify the start and end times of the service for each day on the WP booking calendar. Moreover, let your clients have timetables that are simple to learn.
-
-####26) Offer Bookings Availability Settings
-Admin managers may easily specify booking and scheduling for WooCommerce-based availability for the day, as well as the exact deadline for booking an appointment with WooCommerce appointments. They only need to modify the Start and End times in the WooCommerce booking Availability tab of the plugin settings area to do so. The admins are free to add more than 10 slots based on their requirements.
-
-You can also mark your bookings unavailability for a day or for an upcoming event or a holiday in advance using our exclusive one-day unavailability settings.
-
-####27) Dedicated My Bookings Tab
-Yes, our plugin has a special My Bookings Tab for managing your booking requests easily. Your website's My Account section contains a link to this tab. You can easily visit there and check the information for all of your upcoming reservations.
-
-####28) Avoid Unwanted Bookings
+####17) Avoid Unwanted Bookings
 Prior to a day, admin managers can easily determine the maximum amount of WooCommerce appointments that can be made. So that they may provide easy booking management for their items, avoid unnecessary bookings, and easily indicate unavailability with the WordPress booking plugin.
 
 == BOOKING APPOINTMENT WORDPRESS PLUGIN MEETS YOUR REQUIREMENT, SO ==
@@ -151,62 +110,58 @@ Prior to a day, admin managers can easily determine the maximum amount of WooCom
 
 **Demo For Live Preview**
 
-* [WordPress Booking Demo : Different Pricing On Different Dates](https://demo.wpswings.com/bookings-for-woocommerce-pro/product/different-pricing/?utm_source=booking-org&utm_medium=referral&utm_campaign=wpswings-bookings-demo)
+* [WordPress Booking Demo : Different Pricing On Different Dates](https://demo.wpswings.com/bookings-for-woocommerce-pro/product/car-wash/?utm_source=booking-org&utm_medium=referral&utm_campaign=wpswings-bookings-demo)
 * [WordPress Booking Demo : Configurable Booking Start and End Times](https://demo.wpswings.com/bookings-for-woocommerce-pro/product/spa-services/?utm_source=booking-org&utm_medium=referral&utm_campaign=wpswings-bookings-demo)
 * [WordPress Booking Demo : Booking Calendar](https://demo.wpswings.com/bookings-for-woocommerce-pro/product/booking-calander/?utm_source=booking-org&utm_medium=referral&utm_campaign=wpswings-bookings-demo)
-
-== WITH THE WOOCOMMERCE BOOKINGS PLUGIN ON YOUR STORE YOU CAN: ==
-
-
-* With WooCommerce Booking you can Easily define additional booking costs and services from the backend.
-* Unit, base(days/hours), and additional cost-based WooCommerce bookable products can be defined.
-* With WooCommerce Appointment Plugin you can easily define the maximum number of bookings per day with the HMS unit.
-* Provide an easy upcoming Woo booking list as well as set daily start/end times using the WooCommerce Bookings Calendar.
-* Can define WooCommerce bookings availability Start and End time for the day with ease with a free online booking system.
-
 
 == WORDPRESS BOOKINGS PLUGIN COMPATIBILITIES ==
 * The Bookings plugin is compatible with [**Points and Rewards for WooCommerce**](https://wordpress.org/plugins/points-and-rewards-for-woocommerce/) and [**Points and Rewards for WooCommerce Pro**](https://wpswings.com/product/points-and-rewards-for-woocommerce-plugin/?utm_source=wpswings-bookings-org&utm_medium=referral&utm_campaign=Points-and-rewards-pro). This allows merchants to offer points and rewards on bookable products. 
 * Compatibility with Gutenberg Block allows merchants to seamlessly add the global calendar, just by entering the calendar ID to incorporate the calendar into different pages. This eliminates the need to copy and paste the unique global calendar shortcodes.
-* [Elementor Page Builder](https://wordpress.org/plugins/elementor/) is compatible with WooCommerce bookings plugin. This compatibility lets you use Elementor’s capabilities to add the “global calendar” to different pages without copying shortcodes. 
+* [Elementor Page Builder](https://wordpress.org/plugins/elementor/) is compatible with bookings plugin. This compatibility lets you use Elementor’s capabilities to add the “global calendar” to different pages without copying shortcodes. 
 * WooCommerce bookings plugin is compatible with [**Upsell Funnel Builder**](https://wordpress.org/plugins/upsell-order-bump-offer-for-woocommerce/). This allows admins to upsell booking-related items or whatever best suits the requirements of their online booking business.
-* WooCommerce Bookings plugin is compatible with [**Return Refund and Exchange for WooCommerce**](https://wordpress.org/plugins/woo-refund-and-exchange-lite/) and [**WooCommerce RMA For Return Refund & Exchange**](https://wpswings.com/product/rma-return-refund-exchange-for-woocommerce-pro/?utm_source=wpswings-bookings-org&utm_medium=bookings-org-page&utm_campaign=rma-pro-plugin). This will help the customers in receiving the overdue reimbursement or refunds easily using the WooCommerce bookings plugin.
+* WooCommerce Bookings plugin is compatible with [**Return Refund and Exchange for WooCommerce**](https://wordpress.org/plugins/woo-refund-and-exchange-lite/) and [**WooCommerce RMA For Return Refund & Exchange**](https://wpswings.com/product/rma-return-refund-exchange-for-woocommerce-pro/?utm_source=wpswings-bookings-org&utm_medium=bookings-org-page&utm_campaign=rma-pro-plugin). This will help the customers in receiving the overdue reimbursement or refunds easily using the bookings plugin.
 
 * The Bookings for WooCommerce is compatible with WordPress Multilingual i.e. WPML plugin and Multisite.
 
 * Our Bookings plugin is compatible with [**Subscriptions for WooCommerce**](https://wordpress.org/plugins/subscriptions-for-woocommerce/) and [**Subscriptions For WooCommerce Pro**](https://wpswings.com/product/subscriptions-for-woocommerce-pro/?utm_source=booking-org-page&utm_medium=referral&utm_campaign=subscriptions-pro). This allows merchants to list subscription-based booking products on their websites. They can charge sign-up fees and make it a recurring booking product. 
 * Bookings for WooCommerce plugin is compatible with our [Wallet System for WooCommerce](https://wordpress.org/plugins/wallet-system-for-woocommerce/). This allows customers to make bookings through the wallet frontend panel and recharge their wallets to use the balance for future purchases.
-* WooCommerce Bookings is compatible with [Ultimate Gift Cards for WooCommerce](https://wordpress.org/plugins/woo-gift-cards-lite/) and [Gift Cards for WooCommerce Pro](https://wpswings.com/product/gift-cards-for-woocommerce-pro/). This enables merchants to run offers wherein they can offer gift cards for salons, spas, etc, along with their booking products. 
-
+* Our Bookings plugin is compatible with [Ultimate Gift Cards for WooCommerce](https://wordpress.org/plugins/woo-gift-cards-lite/) and [Gift Cards for WooCommerce Pro](https://wpswings.com/product/gift-cards-for-woocommerce-pro/). This enables merchants to run offers wherein they can offer gift cards for salons, spas, etc, along with their booking products. 
 
 
 == WHAT PREMIUM VERSION OF BOOKINGS FOR WOOCOMMERCE PRO OFFERS ==
 
-####1. Color Codes to Display Availability:
+####1. Allow Single-Day Booking For Customers 
+
+Utilize this functionality of the bookings plugin if merchants want their customers to book for a single day/date, not multiple days. This feature is suitable if you have a booking product that you want to enable for a day/date. 
+
+**NOTE:** This functionality works for Single Calendar. 
+
+
+####2. Color Codes to Display Availability:
 
 As an admin, you can now allow your customers and visitors to view the availability and unavailability of given slots with the help of [color codes](https://docs.wpswings.com/bookings-for-woocommerce/#product-data-settings-2) in the date picker calendar with our WP booking plugin. 
 
-####2. Export Booking Order by Booking Name
+####3. Export Booking Order by Booking Name
 
 You can now effectively export your Woo bookings order data with ease just by referring to the name of that particular WooCommerce Appointment product.
 
-####3. Google Calendar Sync:
+####4. Google Calendar Sync:
 Admins can use this feature to sync the processed bookings to their [Google Calendar](https://docs.wpswings.com/integrate-bookings-with-google-calendar/#set-up-google-calendar-with-bookings-for-woocommerce-pro). 
 
-####4. Resource’s Daily Maximum Number of Bookings
+####5. Resource’s Daily Maximum Number of Bookings
 
 This option allows you to set the maximum booking limit for a single day. You can specify the number as per your ease here and easily avoid getting overburdened for a day.
 
-####5. Day-Wise Slot Management
+####6. Day-Wise Slot Management
 The admins can utilize this functionality to schedule different appointment slots every day.
 
-####6. Smart Pre-Booking Email/SMS Reminders
+####7. Smart Pre-Booking Email/SMS Reminders
 
 This reminder settings tab offers multiple setting options for setting up your booking email and SMS-based reminders.
 
 == TAKE ADVANTAGE OF EXCLUSIVE FEATURES OF WOOCOMMERCE BOOKINGS PLUGIN ==
 
-The Online Reservation Plugin i.e. Bookings for WooCommerce turns your ordinary WooCommerce store into an effective booking plugin in WordPress solution provider. Making use of WooCommerce bookings plugin features, you can create an online appointment booking system that caters to all your customer’s requirements with ease.
+The Online Reservation Plugin i.e. Bookings for WooCommerce turns your ordinary WooCommerce store into an effective booking plugin in WordPress solution provider. Making use of bookings plugin features, you can create an online appointment booking system that caters to all your customer’s requirements with ease.
 
 > Note: Get [**Bookings for WooCommerce Pro**](https://wpswings.com/product/bookings-for-woocommerce-pro/?utm_source=wpswings-bookings-pro&utm_medium=bookings-org-page&utm_campaign=bookings-pro)
 
@@ -236,31 +191,112 @@ In the search field type **"Bookings for WooCommerce"** and click Search Plugins
 = Manual installation =
 The manual installation method involves downloading our Bookings for WooCommerce and uploading it to your web server via your favorite FTP application. The WordPress codex contains [**instructions on how to do this here**](https://wordpress.org/support/article/managing-plugins/#manual-plugin-installation).
 
-= Updating =
-Automatic updates should work like a charm; as always though, ensure you backup your site just in case.
+== External Services ==
+
+**WP Swings Support Service**
+
+Purpose: Submit user support queries
+Data Sent: Name, email, message (user-provided form data)
+When: On form submission via support page
+
+Service endpoint:
+https://wpswings.com/submit-query/
+Terms of Service:
+https://wpswings.com/terms-and-conditions/
+Privacy Policy:
+https://wpswings.com/privacy-policy/
+
+**WP Swings Demos**
+Purpose: Provides users with access to live product demo previews to explore plugin features and functionality.
+Data Sent: Standard web request data such as IP address, browser type, and referring URL.
+When: Data is sent only when the user voluntarily clicks on a demo link. No automatic requests are made by the plugin.
+
+Service endpoints:
+https://demo.wpswings.com/bookings-for-woocommerce-pro/
+Terms of Service:
+https://wpswings.com/terms-and-conditions/
+Privacy Policy:
+https://wpswings.com/privacy-policy/
+
+**HubSpot Forms**
+Used for onboarding and deactivation feedback forms.
+Data sent: Form fields submitted by admin, plus currency, and context pageUri, pageName, and ipAddress.
+When: When onboarding/deactivation form is submitted from the plugin.
+Service endpoint:
+https://api.hsforms.com/
+Terms of Service:
+https://legal.hubspot.com/terms-of-service
+Privacy Policy:
+https://legal.hubspot.com/privacy-policy
+
+**Google Calendar (Add-to-Calendar Link)**
+Purpose: Create calendar events
+Data Sent: Event details (title, date, location)
+When: When user clicks the calendar link.
+Service Endpoints:
+https://calendar.google.com/calendar/r/eventedit
+Terms: https://policies.google.com/terms
+Privacy: https://policies.google.com/privacy
+
+**Google Calendar API (FullCalendar Integration)**
+Purpose: Sync calendar events
+Data sent: Calendar ID, API key, and query parameters.
+When: When FullCalendar is configured to pull events from Google Calendar.
+
+Service endpoint:
+https://www.googleapis.com/calendar/v3/calendars
+Terms of Service:
+https://policies.google.com/terms
+Privacy Policy:
+https://policies.google.com/privacy
+
+**Google Maps Embed**
+Purpose: Used to display booking location maps on the frontend product pages.
+Data Sent: The booking location/address string is sent as a query parameter in the embedded map URL, along with standard browser request data.
+When: Every time a booking product page with location map is loaded.
+
+Service endpoint:
+https://maps.google.it/maps
+Terms of Service:
+https://policies.google.com/terms
+Privacy Policy:
+https://policies.google.com/privacy
+
+**Google Fonts (Static Assets)**
+Purpose: Used to load font assets (if referenced by styles).
+Data sent: Standard web request data for font files.
+When: When fonts are loaded.
+
+Service endpoint:
+https://fonts.gstatic.com/
+Terms of Service:
+https://policies.google.com/terms
+Privacy Policy:
+https://policies.google.com/privacy
 
 ==Screenshots==
 
-1. General Settings Tab
-2. Configuration settings Tab (Bookings Form Settings)
-3. Configuration settings Tab (Availability Settings)
-4. Configuration settings Tab (Additional Cost  Settings)
-5. Configuration settings Tab (Additional Service  Settings)
-6. Booking Calendar Setting Tab
-7. Product Data (general settings tab) 
-8. Product Data (Cost settings tab) 
-9. Product Data (People Type  settings tab) 
-10. Product Data (Service  settings tab) 
-11. Product Data (Availability Settings Tab) – Single Calendar 
-12. My Booking Tab (My Account Section)
-13. Add Booking to Google Calendar (My Account Tab)
-14. Multi Calendar Booking (general settings tab) 
-15. Product Data (Availability Settings Tab) – Dual Calendar
-16. Compatibility With Points and Rewards – Allow customers to earn points.
-17. Global Calendar 
-18. Sync Global Calendar With AirBnb.
-19. Global Calendar Form: The admins can create forms for global calendars to collect relevant customer information.
-20. Set limit for booking for particular date in global calendar
+1. General Settings 
+2. Configuration Settings (Bookings Form Settings)
+3. Configuration Settings (Additional Cost  Settings)
+4. Configuration Settings (Additional Service  Settings)
+5. Booking Calendar Setting 
+6. Availability Settings
+7. Product Data (General settings)
+8. Product Data (Cost settings) 
+9. Product Data (People Type Settings) 
+10. Product Data (Service Settings) 
+11. Product Data (Availability Settings) – Single Calendar 
+12. Add Booking to Google Calendar (My Account)
+13. Multi Calendar Booking  
+14. Product Data (Availability Settings) – Dual Calendar
+15. Compatibility With Points and Rewards – Allow customers to earn points.
+16. Global Calendar 
+17. Sync Global Calendar With Airbnb.
+18. Global Calendar Form: The admins can create forms for global calendars to collect relevant customer information.
+19. Set a limit for bookings for a particular date, order, and week off for Global Calendar
+20. Dynamic Pricing: Admins can now update the pricing for a particular date by setting custom fixed or percentage-based price adjustments.
+21. Analytics: Monitor key metrics like total bookings, revenue, cancellation rates, peak days, and product performance.
 
 == Frequently Asked Questions ==
 
@@ -309,7 +345,69 @@ Check out [**WooCommerce Bookings knowledge base**](https://support.wpswings.com
 
 == Changelog ==
 
-= 3.10.2 - Released on 8th January 2025 =
+= 3.13.1 - Released on 05 Nov 2026 =
+
+* Fix : Booking calendar mobile display issue fixed
+* New : Vat included for booking products
+* New : Automatic change status to completed after payment
+* New: Latest Compatibility with WP [7.1.4] and WC [11.2.2]
+
+= 3.13.0 - Released on 05 Oct 2026 =
+
+* New : Global calendar front-end design changes
+* New : Calculation table display for additional people and services
+* New : Booking analytics dashboard — occupancy rate, peak slots, etc.
+* New : Dynamic/demand-based pricing — automatic price increase for peak dates
+* New : PHP 8.3 compatibility audit and fixes
+* New : Latest Compatibility with WP [7.1.2] and WC [11.1.2]
+
+= 3.12.0 - Released on 06 August 2026 =
+
+* New: Latest Compatibility with WP [7.0.2] and WC [11.0.0]
+* Fix : Need to enhance dual calender feature for airbnb compatibility
+* Fix : Slot/capacity limit not enforced
+* Fix : Booking amount showing $0.00 in WooCommerce order emails
+* Fix : Date format (MM-DD-YYYY) conflict with Flatpickr
+
+= 3.11.7 - Released on 24 June 2026 =
+ 
+* Fix: Vulnerability issues fixed
+* New: Latest Compatibility with WP [7.0] and WC [10.8.1]
+
+= 3.11.6 - Released on 12 May 2026 =
+ 
+* New: Performance optimization.
+* New: Dashboard design change.
+* New: Latest Compatibility with WP [6.9] and WC [10.7].
+
+= 3.11.5 - Released on 17 April 2026 =
+
+* New: Latest compatibility With WP [6.9] and WC [10.7].
+* Fix: Deprecated function removed.
+
+= 3.11.4 - Released on 13 April 2026 =
+
+* New: Latest compatibility With WP [6.9] and WC [10.6.2].
+* Fix: Deprecated function issues and escaping issues.
+
+= 3.11.3 - Released on 08 April 2026 =
+
+* New: Latest compatibility With WP [6.9] and WC [10.6.2].
+
+= 3.11.2 - Released on 3rd March 2026 =
+
+* New: Latest compatibility With WP [6.9.1] and WC [10.5.2].
+
+= 3.11.1 - Released on 10th February 2026 =
+
+* New: Latest compatibility With WP [6.9.1] and WC [10.5.0].
+
+= 3.11.0 - Released on 28th January 2026 =
+
+* New: Created a new React based layout for bookings in My account section.
+* New: Latest compatibility With WP[6.9.0] and WC[10.4.3].
+
+= 3.10.2 - Released on 8th January 2026 =
 
 * New: Set limit for booking for particular date in global calendar.
 * New: Latest compatibility With WP[6.9.0] and WC[10.4.3].
@@ -542,7 +640,9 @@ Check out [**WooCommerce Bookings knowledge base**](https://support.wpswings.com
 
 == Upgrade Notice ==
 
-= 3.10.2 - Released on 8th January 2025 =
+= 3.13.1 - Released on 05 Nov 2026 =
 
-* New: Set limit for booking for particular date in global calendar.
-* New: Latest compatibility With WP[6.9.0] and WC[10.4.3].
+* Fix : Booking calendar mobile display issue fixed
+* New : Vat included for booking products
+* New : Automatic change status to completed after payment
+* New: Latest Compatibility with WP [7.1.4] and WC [11.2.2]

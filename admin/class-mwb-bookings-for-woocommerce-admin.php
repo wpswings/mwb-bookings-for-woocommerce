@@ -66,31 +66,37 @@ class Mwb_Bookings_For_Woocommerce_Admin {
 	public function mbfw_admin_enqueue_styles( $hook ) {
 		$screen = get_current_screen();
 
+
 		$mwb_bfw_taxonomy_array = $this->mwb_get_taxonomy_array();
+		global $post_type;
+		$mbfw_is_plugin_page = ( ( isset( $screen->id ) && ( ( 'wp-swings_page_mwb_bookings_for_woocommerce_menu' === $screen->id ) || ( 'wp-swings_page_home' === $screen->id ) ) ) || ( in_array( get_current_screen()->taxonomy, $mwb_bfw_taxonomy_array ) ) );
+		if ( $mbfw_is_plugin_page ) {
 
-		if ( ( isset( $screen->id ) && ( ( 'wp-swings_page_mwb_bookings_for_woocommerce_menu' === $screen->id ) || ( 'wp-swings_page_home' === $screen->id ) ) || ( in_array( get_current_screen()->taxonomy, $mwb_bfw_taxonomy_array ) ) ) ) {
+			wp_enqueue_style( 'mwb-mbfw-select2-css', MWB_BOOKINGS_FOR_WOOCOMMERCE_DIR_URL . 'package/lib/select-2/mwb-bookings-for-woocommerce-select2.css', array(), $this->version, 'all' );
 
-			wp_enqueue_style( 'mwb-mbfw-select2-css', MWB_BOOKINGS_FOR_WOOCOMMERCE_DIR_URL . 'package/lib/select-2/mwb-bookings-for-woocommerce-select2.css', array(), time(), 'all' );
+			wp_enqueue_style( 'mwb-mbfw-meterial-css', MWB_BOOKINGS_FOR_WOOCOMMERCE_DIR_URL . 'package/lib/material-design/material-components-web.min.css', array(), $this->version, 'all' );
+			wp_enqueue_style( 'mwb-mbfw-meterial-css2', MWB_BOOKINGS_FOR_WOOCOMMERCE_DIR_URL . 'package/lib/material-design/material-components-v5.0-web.min.css', array(), $this->version, 'all' );
+			wp_enqueue_style( 'mwb-mbfw-meterial-lite', MWB_BOOKINGS_FOR_WOOCOMMERCE_DIR_URL . 'package/lib/material-design/material-lite.min.css', array(), $this->version, 'all' );
 
-			wp_enqueue_style( 'mwb-mbfw-meterial-css', MWB_BOOKINGS_FOR_WOOCOMMERCE_DIR_URL . 'package/lib/material-design/material-components-web.min.css', array(), time(), 'all' );
-			wp_enqueue_style( 'mwb-mbfw-meterial-css2', MWB_BOOKINGS_FOR_WOOCOMMERCE_DIR_URL . 'package/lib/material-design/material-components-v5.0-web.min.css', array(), time(), 'all' );
-			wp_enqueue_style( 'mwb-mbfw-meterial-lite', MWB_BOOKINGS_FOR_WOOCOMMERCE_DIR_URL . 'package/lib/material-design/material-lite.min.css', array(), time(), 'all' );
-
-			wp_enqueue_style( 'mwb-mbfw-meterial-icons-css', MWB_BOOKINGS_FOR_WOOCOMMERCE_DIR_URL . 'package/lib/material-design/icon.css', array(), time(), 'all' );
-			wp_enqueue_style( 'mwb-mbfw-admin-min-css', MWB_BOOKINGS_FOR_WOOCOMMERCE_DIR_URL . 'admin/css/mwb-admin.min.css', array(), $this->version, 'all' );
+			wp_enqueue_style( 'mwb-mbfw-meterial-icons-css', MWB_BOOKINGS_FOR_WOOCOMMERCE_DIR_URL . 'package/lib/material-design/icon.css', array(), $this->version, 'all' );
+			wp_enqueue_style( 'mwb-mbfw-admin-min-css', MWB_BOOKINGS_FOR_WOOCOMMERCE_DIR_URL . 'admin/css/mwb-admin.css', array(), filemtime( MWB_BOOKINGS_FOR_WOOCOMMERCE_DIR_PATH . 'admin/css/mwb-admin.css' ), 'all' );
 			wp_enqueue_style( 'mwb-datatable-css', MWB_BOOKINGS_FOR_WOOCOMMERCE_DIR_URL . 'package/lib/datatables/media/css/jquery.dataTables.min.css', array(), $this->version, 'all' );
-			wp_enqueue_style( 'mwb-admin-full-calendar-css', MWB_BOOKINGS_FOR_WOOCOMMERCE_DIR_URL . 'package/lib/full-calendar/main.css', array(), '5.8.0', 'all' );
-			wp_enqueue_style( 'wps-admin-boo-home-css', MWB_BOOKINGS_FOR_WOOCOMMERCE_DIR_URL . 'admin/css/wps-admin-boo-home.min.css', array(), '5.8.0', 'all' );
+			wp_enqueue_style( 'mwb-admin-full-calendar-css', MWB_BOOKINGS_FOR_WOOCOMMERCE_DIR_URL . 'package/lib/full-calendar/main.css', array(), $this->version, 'all' );
+			wp_enqueue_style( 'wps-admin-boo-home-css', MWB_BOOKINGS_FOR_WOOCOMMERCE_DIR_URL . 'admin/css/wps-admin-boo-home.min.css', array(), $this->version, 'all' );
 
 		}
 
-		wp_enqueue_style( 'mwb-mbfw-global-custom-css', MWB_BOOKINGS_FOR_WOOCOMMERCE_DIR_URL . 'admin/css/mwb-admin-global-custom.min.css', array(), $this->version, 'all' );
-		global $post_type;
+		if ( $mbfw_is_plugin_page || in_array( $post_type, array( 'product', 'wps_global_booking', 'wps_dynamic_form' ), true ) ) {
+			wp_enqueue_style( 'mwb-mbfw-global-custom-css', MWB_BOOKINGS_FOR_WOOCOMMERCE_DIR_URL . 'admin/css/mwb-admin-global-custom.min.css', array(), $this->version, 'all' );
+		}
+
 		if ( 'wps_global_booking' === $post_type ) {
 			wp_enqueue_style( 'flatpickercss', MWB_BOOKINGS_FOR_WOOCOMMERCE_DIR_URL . 'package/lib/flatpickr/dist/flatpickr.min.css', array(), $this->version, 'all' );
+			wp_enqueue_style( 'mwb-mbfw-select2-css', MWB_BOOKINGS_FOR_WOOCOMMERCE_DIR_URL . 'package/lib/select-2/mwb-bookings-for-woocommerce-select2.css', array(), $this->version, 'all' );
+			wp_enqueue_style( 'wps-global-booking-admin-css', MWB_BOOKINGS_FOR_WOOCOMMERCE_DIR_URL . 'admin/css/wps-global-booking-admin.css', array( 'mwb-mbfw-select2-css' ), filemtime( MWB_BOOKINGS_FOR_WOOCOMMERCE_DIR_PATH . 'admin/css/wps-global-booking-admin.css' ), 'all' );
 		}
 		if ( 'wps_dynamic_form' === $post_type ) {
-			wp_enqueue_style( 'wps_global_booking_form_design', MWB_BOOKINGS_FOR_WOOCOMMERCE_DIR_URL . 'admin/css/wps-global-booking-form-design.css', array(), $this->version, 'all' );
+			wp_enqueue_style( 'wps_global_booking_form_design', MWB_BOOKINGS_FOR_WOOCOMMERCE_DIR_URL . 'admin/css/wps-global-booking-form-design.min.css', array(), $this->version, 'all' );
 		}
 	}
 
@@ -105,16 +111,20 @@ class Mwb_Bookings_For_Woocommerce_Admin {
 		$screen                 = get_current_screen();
 		$mwb_bfw_taxonomy_array = $this->mwb_get_taxonomy_array();
 		$is_pro_active          = 'no';
-		if ( ( isset( $screen->id ) && ( ( 'wp-swings_page_mwb_bookings_for_woocommerce_menu' === $screen->id ) || ( 'wp-swings_page_home' === $screen->id ) ) || ( in_array( get_current_screen()->taxonomy, $mwb_bfw_taxonomy_array ) ) ) ) {
-			wp_enqueue_script( 'mwb-mbfw-select2', MWB_BOOKINGS_FOR_WOOCOMMERCE_DIR_URL . 'package/lib/select-2/mwb-bookings-for-woocommerce-select2.js', array( 'jquery' ), time(), false );
+		global $post_type;
 
-			wp_enqueue_script( 'mwb-mbfw-metarial-js', MWB_BOOKINGS_FOR_WOOCOMMERCE_DIR_URL . 'package/lib/material-design/material-components-web.min.js', array(), time(), false );
-			wp_enqueue_script( 'mwb-mbfw-metarial-js2', MWB_BOOKINGS_FOR_WOOCOMMERCE_DIR_URL . 'package/lib/material-design/material-components-v5.0-web.min.js', array(), time(), false );
-			wp_enqueue_script( 'mwb-mbfw-metarial-lite', MWB_BOOKINGS_FOR_WOOCOMMERCE_DIR_URL . 'package/lib/material-design/material-lite.min.js', array(), time(), false );
-			wp_enqueue_script( 'mwb-mbfw-datatable', MWB_BOOKINGS_FOR_WOOCOMMERCE_DIR_URL . 'package/lib/datatables.net/js/jquery.dataTables.min.js', array(), time(), false );
-			wp_enqueue_script( 'mwb-mbfw-datatable-btn', MWB_BOOKINGS_FOR_WOOCOMMERCE_DIR_URL . 'package/lib/datatables.net/buttons/dataTables.buttons.min.js', array(), time(), false );
-			wp_enqueue_script( 'mwb-mbfw-datatable-btn-2', MWB_BOOKINGS_FOR_WOOCOMMERCE_DIR_URL . 'package/lib/datatables.net/buttons/buttons.html5.min.js', array(), time(), false );
-			wp_register_script( $this->plugin_name . 'admin-js', MWB_BOOKINGS_FOR_WOOCOMMERCE_DIR_URL . 'admin/js/mwb-bookings-for-woocommerce-admin.js', array( 'jquery', 'mwb-mbfw-select2', 'mwb-mbfw-metarial-js', 'mwb-mbfw-metarial-js2', 'mwb-mbfw-metarial-lite' ), $this->version, false );
+		$mbfw_is_plugin_page = ( ( isset( $screen->id ) && ( ( 'wp-swings_page_mwb_bookings_for_woocommerce_menu' === $screen->id ) || ( 'wp-swings_page_home' === $screen->id ) ) ) || ( in_array( get_current_screen()->taxonomy, $mwb_bfw_taxonomy_array ) ) );
+
+		if ( $mbfw_is_plugin_page ) {
+			wp_enqueue_script( 'mwb-mbfw-select2', MWB_BOOKINGS_FOR_WOOCOMMERCE_DIR_URL . 'package/lib/select-2/mwb-bookings-for-woocommerce-select2.js', array( 'jquery' ), $this->version, true );
+
+			wp_enqueue_script( 'mwb-mbfw-metarial-js', MWB_BOOKINGS_FOR_WOOCOMMERCE_DIR_URL . 'package/lib/material-design/material-components-web.min.js', array(), $this->version, true );
+			wp_enqueue_script( 'mwb-mbfw-metarial-js2', MWB_BOOKINGS_FOR_WOOCOMMERCE_DIR_URL . 'package/lib/material-design/material-components-v5.0-web.min.js', array(), $this->version, true );
+			wp_enqueue_script( 'mwb-mbfw-metarial-lite', MWB_BOOKINGS_FOR_WOOCOMMERCE_DIR_URL . 'package/lib/material-design/material-lite.min.js', array(), $this->version, true );
+			wp_enqueue_script( 'mwb-mbfw-datatable', MWB_BOOKINGS_FOR_WOOCOMMERCE_DIR_URL . 'package/lib/datatables.net/js/jquery.dataTables.min.js', array(), $this->version, true );
+			wp_enqueue_script( 'mwb-mbfw-datatable-btn', MWB_BOOKINGS_FOR_WOOCOMMERCE_DIR_URL . 'package/lib/datatables.net/buttons/dataTables.buttons.min.js', array(), $this->version, true );
+			wp_enqueue_script( 'mwb-mbfw-datatable-btn-2', MWB_BOOKINGS_FOR_WOOCOMMERCE_DIR_URL . 'package/lib/datatables.net/buttons/buttons.html5.min.js', array(), $this->version, true );
+			wp_register_script( $this->plugin_name . 'admin-js', MWB_BOOKINGS_FOR_WOOCOMMERCE_DIR_URL . 'admin/js/mwb-bookings-for-woocommerce-admin.js', array( 'jquery', 'mwb-mbfw-select2', 'mwb-mbfw-metarial-js', 'mwb-mbfw-metarial-js2', 'mwb-mbfw-metarial-lite' ), filemtime( MWB_BOOKINGS_FOR_WOOCOMMERCE_DIR_PATH . 'admin/js/mwb-bookings-for-woocommerce-admin.js' ), true );
 			wp_localize_script(
 				$this->plugin_name . 'admin-js',
 				'mbfw_admin_param',
@@ -122,6 +132,7 @@ class Mwb_Bookings_For_Woocommerce_Admin {
 					'todays_date'               => current_time( 'Y-m-d' ),
 					'ajaxurl'                   => admin_url( 'admin-ajax.php' ),
 					'nonce'                     => wp_create_nonce( 'mwb_mbfw_admin_nonce' ),
+					'talk_to_expert_nonce'      => wp_create_nonce( 'mwb_mbfw_talk_to_expert_nonce' ),
 					'reloadurl'                 => admin_url( 'admin.php?page=mwb_bookings_for_woocommerce_menu' ),
 					'mbfw_gen_tab_enable'       => get_option( 'mbfw_radio_switch_demo' ),
 					'mbfw_admin_param_location' => ( admin_url( 'admin.php' ) . '?page=mwb_bookings_for_woocommerce_menu&mbfw_tab=mwb-bookings-for-woocommerce-general' ),
@@ -135,12 +146,13 @@ class Mwb_Bookings_For_Woocommerce_Admin {
 				)
 			);
 			wp_enqueue_script( $this->plugin_name . 'admin-js' );
-			wp_enqueue_script( 'mwb-mbfw-admin-min-js', MWB_BOOKINGS_FOR_WOOCOMMERCE_DIR_URL . 'admin/js/mwb-admin.js', array( 'jquery' ), time(), true );
-			wp_enqueue_script( 'mwb-admin-full-calendar-js', MWB_BOOKINGS_FOR_WOOCOMMERCE_DIR_URL . 'package/lib/full-calendar/main.js', array( 'jquery' ), time(), true );
+			wp_enqueue_script( 'mwb-mbfw-admin-min-js', MWB_BOOKINGS_FOR_WOOCOMMERCE_DIR_URL . 'admin/js/mwb-admin.js', array( 'jquery' ), $this->version, true );
+			wp_enqueue_script( 'mwb-admin-full-calendar-js', MWB_BOOKINGS_FOR_WOOCOMMERCE_DIR_URL . 'package/lib/full-calendar/main.js', array( 'jquery' ), $this->version, true );
 
 		}
 
-		wp_register_script( 'mwb-mbfw-admin-custom-global-js', MWB_BOOKINGS_FOR_WOOCOMMERCE_DIR_URL . 'admin/js/mwb-admin-global-custom.js', array( 'jquery' ), time(), false );
+		if ( $mbfw_is_plugin_page || in_array( $post_type, array( 'product', 'wps_global_booking', 'wps_dynamic_form' ), true ) ) {
+			wp_register_script( 'mwb-mbfw-admin-custom-global-js', MWB_BOOKINGS_FOR_WOOCOMMERCE_DIR_URL . 'admin/js/mwb-admin-global-custom.js', array( 'jquery' ), $this->version, true );
 			wp_localize_script(
 				'mwb-mbfw-admin-custom-global-js',
 				'mbfw_product_ajax',
@@ -148,17 +160,18 @@ class Mwb_Bookings_For_Woocommerce_Admin {
 					'alert_booking'               => __( 'Booking cost should not be less than 0  !', 'mwb-bookings-for-woocommerce' ),
 					'end_date_validate_booking'   => __( 'End time should be greater than start time', 'mwb-bookings-for-woocommerce' ),
 					'start_date_validate_booking' => __( 'Start time should be less than end time', 'mwb-bookings-for-woocommerce' ),
-
+					'service_quantity_negative'   => __( 'Service quantity should not be less than 0.', 'mwb-bookings-for-woocommerce' ),
+					'service_quantity_invalid_range' => __( 'Minimum quantity cannot be greater than maximum quantity.', 'mwb-bookings-for-woocommerce' ),
 				)
 			);
-
 			wp_enqueue_script( 'mwb-mbfw-admin-custom-global-js' );
-		global $post_type;
+		}
 		if ( 'wps_global_booking' === $post_type ) {
 
-			wp_enqueue_script( 'flatpicker_js', MWB_BOOKINGS_FOR_WOOCOMMERCE_DIR_URL . 'package/lib/flatpickr/dist/flatpickr.min.js', array( 'jquery' ), time(), true );
+			wp_enqueue_script( 'flatpicker_js', MWB_BOOKINGS_FOR_WOOCOMMERCE_DIR_URL . 'package/lib/flatpickr/dist/flatpickr.min.js', array( 'jquery' ), $this->version, true );
+			wp_enqueue_script( 'mwb-mbfw-select2', MWB_BOOKINGS_FOR_WOOCOMMERCE_DIR_URL . 'package/lib/select-2/mwb-bookings-for-woocommerce-select2.js', array( 'jquery' ), $this->version, true );
 
-			wp_enqueue_script( 'mwb-mbfw-admin-global-calendar-custom-js', MWB_BOOKINGS_FOR_WOOCOMMERCE_DIR_URL . 'admin/js/mwb-admin-global-calendar-custom.js', array( 'jquery', 'flatpicker_js' ), time(), true );
+			wp_enqueue_script( 'mwb-mbfw-admin-global-calendar-custom-js', MWB_BOOKINGS_FOR_WOOCOMMERCE_DIR_URL . 'admin/js/mwb-admin-global-calendar-custom.js', array( 'jquery', 'flatpicker_js', 'mwb-mbfw-select2' ), $this->version, true );
 			global $post;
 			if ( isset( $post ) && is_object( $post ) ) {
 				$available_days     = get_post_meta( $post->ID, '_available_days', true ) ? get_post_meta( $post->ID, '_available_days', true ) : array();
@@ -240,7 +253,7 @@ class Mwb_Bookings_For_Woocommerce_Admin {
 	public function mbfw_options_page() {
 		global $submenu;
 		if ( empty( $GLOBALS['admin_page_hooks']['wps-plugins'] ) ) {
-			add_menu_page( 'WP Swings', 'WP Swings', 'manage_options', 'wps-plugins', array( $this, 'mwb_plugins_listing_page' ), MWB_BOOKINGS_FOR_WOOCOMMERCE_DIR_URL . 'admin/image/wpswings_logo.png', 15 );
+			add_menu_page( 'WP Swings', 'WP Swings', 'manage_options', 'wps-plugins', array( $this, 'mwb_plugins_listing_page' ), MWB_BOOKINGS_FOR_WOOCOMMERCE_DIR_URL . 'admin/image/wpswings_logo.png', 65 );
 			add_submenu_page( 'wps-plugins', 'Home', 'Home', 'manage_options', 'home', array( $this, 'wpswings_welcome_callback_function' ), 1 );
 			$mbfw_menus =
 			/**
@@ -293,7 +306,7 @@ class Mwb_Bookings_For_Woocommerce_Admin {
 	 */
 	public function mbfw_admin_submenu_page( $menus = array() ) {
 		$menus[] = array(
-			'name'      => __( 'Bookings For WooCommerce', 'mwb-bookings-for-woocommerce' ),
+			'name'      => __( 'Wps Bookings For WooCommerce', 'mwb-bookings-for-woocommerce' ),
 			'slug'      => 'mwb_bookings_for_woocommerce_menu',
 			'menu_link' => 'mwb_bookings_for_woocommerce_menu',
 			'instance'  => $this,
@@ -453,6 +466,15 @@ class Mwb_Bookings_For_Woocommerce_Admin {
 				'class'       => 'mwb_mbfw_disable_book_now',
 				'name'        => 'mwb_mbfw_disable_book_now',
 			),
+			array(
+				'title'       => __( 'Enable auto status change to completion after the payment is processed', 'mwb-bookings-for-woocommerce' ),
+				'type'        => 'radio-switch',
+				'description' => __( 'When enabled, a booking-only order is moved from Processing to Completed automatically once its payment is processed. When disabled (default), the order stays in Processing. Orders that need admin confirmation are never completed automatically.', 'mwb-bookings-for-woocommerce' ),
+				'id'          => 'mwb_mbfw_auto_complete_processing_order',
+				'value'       => get_option( 'mwb_mbfw_auto_complete_processing_order' ),
+				'class'       => 'mwb_mbfw_auto_complete_processing_order',
+				'name'        => 'mwb_mbfw_auto_complete_processing_order',
+			),
 
 		);
 		$mbfw_settings_general =
@@ -493,7 +515,7 @@ class Mwb_Bookings_For_Woocommerce_Admin {
 				'description' => sprintf(
 					/* translators:%s booking services link */
 					__( 'Enable this to show %s on the booking form.', 'mwb-bookings-for-woocommerce' ),
-					'<a href="' . admin_url( 'edit-tags.php?taxonomy=mwb_booking_service&post_type=product' ) . '" class="mwb-bfwp-helper-link__admin" target="_blank">' . __( 'booking services', 'mwb-bookings-for-woocommerce' ) . '</a>'
+					'<a href="' . admin_url( 'admin.php?page=mwb_bookings_for_woocommerce_menu&mbfw_tab=mwb-bookings-for-woocommerce-configuration&bfw_sub_nav=mwb_booking_service' ) . '" class="mwb-bfwp-helper-link__admin" target="_blank">' . __( 'booking services', 'mwb-bookings-for-woocommerce' ) . '</a>'
 				),
 				'id'          => 'mwb_mbfw_is_show_included_service',
 				'value'       => get_option( 'mwb_mbfw_is_show_included_service' ),
@@ -578,7 +600,7 @@ class Mwb_Bookings_For_Woocommerce_Admin {
 				'title'       => __( 'Daily Start Time', 'mwb-bookings-for-woocommerce' ),
 				'id'          => 'mwb_mbfw_daily_start_time',
 				'name'        => 'mwb_mbfw_daily_start_time',
-				'class'       => 'mwb_mbfw_daily_start_time mbfw_time_picker',
+				'class'       => 'mwb_mbfw_daily_start_time mbfw_time_picker wps-daily-time-pill',
 				'value'       => get_option( 'mwb_mbfw_daily_start_time' ),
 				'type'        => 'time',
 				'description' => __( 'Please choose daily start time, users will be able to book from this time.', 'mwb-bookings-for-woocommerce' ),
@@ -587,7 +609,7 @@ class Mwb_Bookings_For_Woocommerce_Admin {
 				'title'       => __( 'Daily End Time', 'mwb-bookings-for-woocommerce' ),
 				'id'          => 'mwb_mbfw_daily_end_time',
 				'name'        => 'mwb_mbfw_daily_end_time',
-				'class'       => 'mwb_mbfw_daily_end_time mbfw_time_picker',
+				'class'       => 'mwb_mbfw_daily_end_time mbfw_time_picker wps-daily-time-pill',
 				'value'       => get_option( 'mwb_mbfw_daily_end_time' ),
 				'type'        => 'time',
 				'description' => __( 'Please choose daily end time, bookings will be closed for users after this time.', 'mwb-bookings-for-woocommerce' ),
@@ -623,6 +645,9 @@ class Mwb_Bookings_For_Woocommerce_Admin {
 			return;
 		}
 		if ( ! isset( $_POST['mwb_tabs_nonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['mwb_tabs_nonce'] ) ), 'admin_save_data' ) ) {
+			return;
+		}
+		if ( ! current_user_can( 'manage_woocommerce' ) ) {
 			return;
 		}
 
@@ -1216,8 +1241,6 @@ class Mwb_Bookings_For_Woocommerce_Admin {
 			require_once MWB_BOOKINGS_FOR_WOOCOMMERCE_DIR_PATH . '/admin/partials/mwb-bookings-for-woocommerce-time-slot.php';
 			?>
 		</div>
-		
-
 		<?php
 	}
 
@@ -1280,6 +1303,9 @@ class Mwb_Bookings_For_Woocommerce_Admin {
 			if ( ! isset( $_POST['_mwb_nonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['_mwb_nonce'] ) ), 'mwb_booking_product_meta' ) ) {
 				return;
 			}
+			if ( ! current_user_can( 'manage_woocommerce' ) ) {
+				return;
+			}
 
 			$product_meta_data = array(
 				'mwb_mbfw_booking_criteria'                => array_key_exists( 'mwb_mbfw_booking_criteria', $_POST ) ? sanitize_text_field( wp_unslash( $_POST['mwb_mbfw_booking_criteria'] ) ) : '',
@@ -1339,8 +1365,8 @@ class Mwb_Bookings_For_Woocommerce_Admin {
 			$month_name_cost = '';
 			session_start();
 			if ( isset( $_SESSION['slot_month'] ) || isset( $_SESSION['month'] ) ) {
-				$month_name      = gmdate( 'M', mktime( 0, 0, 0, $_SESSION['slot_month'], 1 ) );
-				$month_name_cost = gmdate( 'M', mktime( 0, 0, 0, $_SESSION['month'], 1 ) );
+				$month_name      = gmdate( 'M', mktime( 0, 0, 0, absint( $_SESSION['slot_month'] ), 1 ) );
+				$month_name_cost = gmdate( 'M', mktime( 0, 0, 0, absint( $_SESSION['month'] ), 1 ) );
 
 			}
 
@@ -1554,6 +1580,9 @@ class Mwb_Bookings_For_Woocommerce_Admin {
 	 */
 	public function mbfw_saving_custom_fields_at_booking_cost_taxonomy_page( $term_id ) {
 		if ( ! isset( $_POST['_mwb_nonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['_mwb_nonce'] ) ), 'mwb_edit_taxonomy_page' ) ) {
+			return;
+		}
+		if ( ! current_user_can( 'manage_woocommerce' ) ) {
 			return;
 		}
 		$b_cost = array_key_exists( 'mwb_mbfw_booking_cost', $_POST ) ? sanitize_text_field( wp_unslash( $_POST['mwb_mbfw_booking_cost'] ) ) : '';
@@ -1778,7 +1807,10 @@ class Mwb_Bookings_For_Woocommerce_Admin {
 	 * @return void
 	 */
 	public function mbfw_saving_custom_fields_at_booking_service_taxonomy_page( $term_id ) {
-		if ( ! isset( $_POST['_mwb_nonce'] ) && ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['_mwb_nonce'] ) ), 'mwb_edit_taxonomy_page' ) ) {
+		if ( ! isset( $_POST['_mwb_nonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['_mwb_nonce'] ) ), 'mwb_edit_taxonomy_page' ) ) {
+			return;
+		}
+		if ( ! current_user_can( 'manage_woocommerce' ) ) {
 			return;
 		}
 		$b_service = array_key_exists( 'mwb_mbfw_service_cost', $_POST ) ? sanitize_text_field( wp_unslash( $_POST['mwb_mbfw_service_cost'] ) ) : '';
@@ -2015,28 +2047,33 @@ class Mwb_Bookings_For_Woocommerce_Admin {
 	public function mwb_mbfw_get_all_events_date() {
 
 		check_ajax_referer( 'mwb_mbfw_admin_nonce', 'nonce' );
+		if ( ! current_user_can( 'manage_woocommerce' ) ) {
+			wp_die();
+		}
 
 		$status = ! empty( $_POST['status'] ) ? sanitize_text_field( wp_unslash( $_POST['status'] ) ) : '';
 		$orders = '';
 		if ( ! empty( $status ) ) {
 			$orders = wc_get_orders(
 				array(
-					'status'   => $status,
-					'limit'    => -1,
-					'meta_key' => 'mwb_order_type', // phpcs:ignore WordPress_wps_single_cal_booking_dates.
-					'meta_val' => 'booking',
+					'status' => $status,
+					'limit'  => -1,
 				)
 			);
 		} else {
 			$orders = wc_get_orders(
 				array(
-					'status'   => array( 'wc-processing', 'wc-on-hold', 'wc-pending', 'wc-completed' ),
-					'limit'    => -1,
-					'meta_key' => 'mwb_order_type', // phpcs:ignore WordPress_wps_single_cal_booking_dates.
-					'meta_val' => 'booking',
+					'status' => array( 'wc-processing', 'wc-on-hold', 'wc-pending', 'wc-completed' ),
+					'limit'  => -1,
 				)
 			);
 		}
+		$orders = array_filter(
+			$orders,
+			function( $order ) {
+				return 'booking' === $order->get_meta( 'mwb_order_type', true );
+			}
+		);
 
 		$all_events = array();
 		foreach ( $orders as $order ) {
@@ -2059,13 +2096,19 @@ class Mwb_Bookings_For_Woocommerce_Admin {
 
 					if ( 'single_cal' == $booking_type && 'hour' == $booking_unit ) {
 
-						$time_range = $date_time_from;
+						$time_range = explode( ' ', $date_time_from )[1];
 						if ( 'd/m/Y' == wc_date_format() ) {
 
 							$date_time_from = str_replace( '/', '-', $date_time_from );// custom.
 							$date_time_to   = str_replace( '/', '-', $date_time_to );// custom.
 						}
+						if ( preg_match( '/^(\d{2}[\/-]\d{2}[\/-]\d{4})\s+(\d{1,2}:\d{2}\s*-\s*\d{1,2}:\d{2})$/', $date_time_from, $m ) ) {
+							$date = $m[1]; // 06-03-2026 or 06/03/2026
+							$time_range = $m[2]; // 9:00 - 10:00
+						}
 						list($date_time_from, $date_time_to) = explode( ' - ', $time_range );
+						$date_time_from = $date . ' ' . $date_time_from;
+						$date_time_to   = $date . ' ' . $date_time_to;
 
 						// Assume this is used inside a loop and $order, $item, $status exist.
 						$all_events[] = array(
@@ -2263,6 +2306,12 @@ class Mwb_Bookings_For_Woocommerce_Admin {
 		$class      = false;
 		$product_id = $product->get_id();
 		if ( 'mwb_booking' === $product->get_type() ) {
+				    
+		$cancelled = wc_get_order_item_meta( $item_id, '_item_cancelled', true );
+
+		if ( 'yes' === $cancelled ) {
+			return;
+		}
 			if ( ! empty( $item->get_meta( '_mwb_mbfw_service_and_count', true ) ) ) {
 				$services_and_count = $item->get_meta( '_mwb_mbfw_service_and_count', true );
 				$product_id         = $item->get_product_id();
@@ -2323,7 +2372,6 @@ class Mwb_Bookings_For_Woocommerce_Admin {
 	public function wps_fetch_calendar_languages() {
 		$array = array( 'az' => __( 'Azerbaijani', 'mwb-bookings-for-woocommerce' ) );
 		return array(
-			''        => __( 'Select', 'mwb-bookings-for-woocommerce' ),
 			'default' => __( 'Default (English)', 'mwb-bookings-for-woocommerce' ),
 			'at'      => __( 'Austria', 'mwb-bookings-for-woocommerce' ),
 			'be'      => __( 'Belarusian', 'mwb-bookings-for-woocommerce' ),
@@ -2410,11 +2458,11 @@ class Mwb_Bookings_For_Woocommerce_Admin {
 				'show_in_rest' => true,
 				'show_ui'             => true,
 				'show_in_menu'        => true,
+				'menu_position'       => 66,
 				'exclude_from_search' => true,
-				'publicly_queryable'  => false,   // IMPORTANT
-				'has_archive'         => false,   // IMPORTANT
-				'rewrite'             => false,   // IMPORTANT
-				'supports'            => array('title'),
+				'publicly_queryable'  => false,   // IMPORTANT.
+				'has_archive'         => false,   // IMPORTANT.
+				'rewrite'             => false,   // IMPORTANT.
 			)
 		);
 			$labels = array(
@@ -2692,7 +2740,7 @@ class Mwb_Bookings_For_Woocommerce_Admin {
 		}
 
 		// Check if current user has permission.
-		if ( ! current_user_can( 'edit_post', $post_id ) ) {
+		if ( ! current_user_can( 'manage_woocommerce' ) ) {
 			return;
 		}
 
@@ -2729,7 +2777,7 @@ class Mwb_Bookings_For_Woocommerce_Admin {
 		}
 
 		// Check if current user has permission.
-		if ( ! current_user_can( 'edit_post', $post_id ) ) {
+		if ( ! current_user_can( 'manage_woocommerce' ) ) {
 			return;
 		}
 
@@ -2793,6 +2841,23 @@ class Mwb_Bookings_For_Woocommerce_Admin {
 				intval( $_POST['wps_booking_limit_per_date'] )
 			);
 		}
+
+		$enable_order_limit = isset( $_POST['wps_enable_booking_limit_per_order'] ) ? '1' : '0';
+		update_post_meta( $post_id, '_wps_enable_booking_limit_per_order', $enable_order_limit );
+
+		if ( '1' === $enable_order_limit && isset( $_POST['wps_booking_limit_per_order'] ) ) {
+			update_post_meta(
+				$post_id,
+				'_wps_booking_limit_per_order',
+				intval( $_POST['wps_booking_limit_per_order'] )
+			);
+		}
+
+		$allowed_days    = array( 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday' );
+		$weekly_off_days = isset( $_POST['wps_weekly_off_days'] ) && is_array( $_POST['wps_weekly_off_days'] )
+			? array_intersect( array_map( 'sanitize_key', wp_unslash( $_POST['wps_weekly_off_days'] ) ), $allowed_days )
+			: array();
+		update_post_meta( $post_id, '_wps_weekly_off_days', array_values( $weekly_off_days ) );
 	}
 
 	/**
@@ -2830,7 +2895,6 @@ class Mwb_Bookings_For_Woocommerce_Admin {
 				$ical .= "SUMMARY:Unavailable\r\n";
 				$ical .= "DTSTART;VALUE=DATE:$date\r\n";
 				$ical .= "DTEND;VALUE=DATE:$date\r\n";
-				// $ical .= "STATUS:CANCELLED\r\n";
 				$ical .= "END:VEVENT\r\n";
 			}
 		}
@@ -2936,19 +3000,14 @@ class Mwb_Bookings_For_Woocommerce_Admin {
 				'posts_per_page' => -1,
 				'post_status'    => 'publish',
 				'fields'         => 'ids', // ✅ only return IDs
-				'meta_query'     => array(
-					'relation' => 'AND',
-					array(
-						'key'     => '_airbnb_ical_link',
-						'compare' => 'EXISTS',
-					),
-					array(
-						'key'     => '_airbnb_ical_link',
-						'value'   => '',
-						'compare' => '!=',
-					),
-				),
 			)
+		);
+		$calendar_posts = array_filter(
+			$calendar_posts,
+			function( $post_id ) {
+				$ical_link = get_post_meta( $post_id, '_airbnb_ical_link', true );
+				return ! empty( $ical_link );
+			}
 		);
 
 		if ( ! empty( $calendar_posts ) && is_array( $calendar_posts ) ) {
@@ -3048,17 +3107,7 @@ class Mwb_Bookings_For_Woocommerce_Admin {
 	 * Hide the view URL and permalink box for global booking post type.
 	 */
 	public function wps_hide_view_url_global_booking() {
-		global $post;
-
-		// Check for your CPT (replace 'wps_global_booking' with your CPT slug).
-		if ( isset( $post ) && 'wps_global_booking' === $post->post_type ) {
-			// Hide permalink and 'View Post' using CSS.
-			echo '<style>
-				#edit-slug-box,
-				#view-post-btn,
-				.post-preview { display: none !important; }
-			</style>';
-		}
+		// Styles moved to admin/js/mwb-admin-global-custom.js.
 	}
 
 	/**
@@ -3084,26 +3133,85 @@ class Mwb_Bookings_For_Woocommerce_Admin {
 	 *
 	 * @param WP_Post $post The post object.
 	 */
-	function wps_global_booking_availability_metabox_cb( $post ) {
+	public function wps_global_booking_availability_metabox_cb( $post ) {
 
 		wp_nonce_field( 'wps_global_booking_global_limit_nonce', 'wps_global_booking_global_limit_nonce_field' );
 
-		$limit = get_post_meta( $post->ID, '_wps_booking_limit_per_date', true );
+		$limit              = get_post_meta( $post->ID, '_wps_booking_limit_per_date', true );
+		$order_limit        = get_post_meta( $post->ID, '_wps_booking_limit_per_order', true );
+		$enable_order_limit = get_post_meta( $post->ID, '_wps_enable_booking_limit_per_order', true );
+		$weekly_off_days    = get_post_meta( $post->ID, '_wps_weekly_off_days', true );
+		$weekly_off_days    = is_array( $weekly_off_days ) ? $weekly_off_days : array();
+		$all_days           = array(
+			'monday'    => __( 'Monday', 'mwb-bookings-for-woocommerce' ),
+			'tuesday'   => __( 'Tuesday', 'mwb-bookings-for-woocommerce' ),
+			'wednesday' => __( 'Wednesday', 'mwb-bookings-for-woocommerce' ),
+			'thursday'  => __( 'Thursday', 'mwb-bookings-for-woocommerce' ),
+			'friday'    => __( 'Friday', 'mwb-bookings-for-woocommerce' ),
+			'saturday'  => __( 'Saturday', 'mwb-bookings-for-woocommerce' ),
+			'sunday'    => __( 'Sunday', 'mwb-bookings-for-woocommerce' ),
+		);
 		?>
 
-		<label for="wps_booking_limit_per_date"><strong><?php _e( 'Maximum Bookings Per Date', 'mwb-bookings-for-woocommerce' ); ?></strong></label>
-		<input 
-			type="number" 
+		<label for="wps_booking_limit_per_date"><strong><?php echo esc_html__( 'Maximum Bookings Per Date', 'mwb-bookings-for-woocommerce' ); ?></strong></label>
+		<input
+			type="number"
 			id="wps_booking_limit_per_date"
 			name="wps_booking_limit_per_date"
 			value="<?php echo esc_attr( $limit ); ?>"
 			min="0"
 			style="width:100%; margin-top:8px;"
 		>
-		<p class="description"><?php echo __('This limit will apply to every date.','mwb-bookings-for-woocommerce'); ?></p>
+		<p class="description"><?php echo esc_html__('This limit will apply to every date.','mwb-bookings-for-woocommerce'); ?></p>
+
+		<p style="margin-top:12px;">
+			<label>
+				<input
+					type="checkbox"
+					id="wps_enable_booking_limit_per_order"
+					name="wps_enable_booking_limit_per_order"
+					value="1"
+					<?php checked( '1', $enable_order_limit ); ?>
+				>
+				<strong><?php echo esc_html__( 'Enable Booking Limit Per Order', 'mwb-bookings-for-woocommerce' ); ?></strong>
+			</label>
+		</p>
+
+		<div id="wps_booking_limit_per_order_wrap" style="<?php echo $enable_order_limit ? '' : 'display:none;'; ?>">
+			<label for="wps_booking_limit_per_order"><strong><?php echo esc_html__( 'Maximum Bookings Per Order', 'mwb-bookings-for-woocommerce' ); ?></strong></label>
+			<input
+				type="number"
+				id="wps_booking_limit_per_order"
+				name="wps_booking_limit_per_order"
+				value="<?php echo esc_attr( $order_limit ); ?>"
+				min="1"
+				style="width:100%; margin-top:8px;"
+			>
+			<p class="description"><?php echo esc_html__('This limit will apply to every order, which means that maximum four dates can be added at a time.','mwb-bookings-for-woocommerce'); ?></p>
+		</div>
+
+		<p style="margin-top:16px;">
+			<label for="wps_weekly_off_days"><strong><?php echo esc_html__( 'Weekly Off', 'mwb-bookings-for-woocommerce' ); ?></strong></label>
+			<span class="description" style="display:block; margin-top:4px;"><?php echo esc_html__( 'Select the days of the week that are unavailable for booking.', 'mwb-bookings-for-woocommerce' ); ?></span>
+		</p>
+		<select
+			id="wps_weekly_off_days"
+			name="wps_weekly_off_days[]"
+			multiple="multiple"
+			style="width:100%; margin-top:4px;"
+			size="7"
+		>
+			<?php foreach ( $all_days as $day_key => $day_label ) : ?>
+				<option
+					value="<?php echo esc_attr( $day_key ); ?>"
+					<?php selected( in_array( $day_key, $weekly_off_days, true ), true ); ?>
+				>
+					<?php echo esc_html( $day_label ); ?>
+				</option>
+			<?php endforeach; ?>
+		</select>
 
 		<?php
 	}
 	// End of admin class.
 }
-

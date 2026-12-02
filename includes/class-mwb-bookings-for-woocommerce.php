@@ -25,6 +25,17 @@
  * @package    Mwb_Bookings_For_Woocommerce
  * @subpackage Mwb_Bookings_For_Woocommerce/includes
  */
+
+// If this file is called directly, abort.
+if ( ! defined( 'ABSPATH' ) ) {
+	die;
+}
+/**
+ * The core plugin class.
+ *
+ * @package    Mwb_Bookings_For_Woocommerce
+ * @subpackage Mwb_Bookings_For_Woocommerce/includes
+ */
 class Mwb_Bookings_For_Woocommerce {
 
 	/**
@@ -75,7 +86,7 @@ class Mwb_Bookings_For_Woocommerce {
 
 			$this->version = MWB_BOOKINGS_FOR_WOOCOMMERCE_VERSION;
 		} else {
-			$this->version = '3.10.2';
+			$this->version = '3.13.1';
 		}
 
 		$this->plugin_name = 'bookings-for-woocommerce';
@@ -122,6 +133,8 @@ class Mwb_Bookings_For_Woocommerce {
 
 			// The class responsible for defining all actions that occur in the admin area.
 			include_once plugin_dir_path( dirname( __FILE__ ) ) . 'admin/class-mwb-bookings-for-woocommerce-admin.php';
+			include_once plugin_dir_path( dirname( __FILE__ ) ) . 'includes/class-mwb-bookings-for-woocommerce-talk-to-expert-form.php';
+			include_once plugin_dir_path( dirname( __FILE__ ) ) . 'admin/class-mwb-bookings-for-woocommerce-analytics.php';
 
 			// The class responsible for on-boarding steps for plugin.
 			if ( is_dir( plugin_dir_path( dirname( __FILE__ ) ) . 'onboarding' ) && ! class_exists( 'Mwb_Bookings_For_Woocommerce_Onboarding_Steps' ) ) {
@@ -145,6 +158,9 @@ class Mwb_Bookings_For_Woocommerce {
 		 * of the plugin.
 		 */
 		include_once plugin_dir_path( dirname( __FILE__ ) ) . 'common/class-mwb-bookings-for-woocommerce-common.php';
+
+		// Dynamic pricing feature — included always; class guards admin-only hooks internally.
+		include_once plugin_dir_path( dirname( __FILE__ ) ) . 'includes/class-mwb-bookings-dynamic-pricing.php';
 
 		$this->loader = new Mwb_Bookings_For_Woocommerce_Loader();
 
@@ -170,6 +186,8 @@ class Mwb_Bookings_For_Woocommerce {
 	 */
 	private function mwb_bookings_for_woocommerce_admin_hooks() {
 		$mbfw_plugin_admin = new Mwb_Bookings_For_Woocommerce_Admin( $this->mbfw_get_plugin_name(), $this->mbfw_get_version() );
+		new Mwb_Bookings_For_Woocommerce_Talk_To_Expert_Form();
+		new Mwb_Bookings_For_Woocommerce_Analytics();
 
 		$this->loader->add_action( 'admin_enqueue_scripts', $mbfw_plugin_admin, 'mbfw_admin_enqueue_styles' );
 		$this->loader->add_action( 'admin_enqueue_scripts', $mbfw_plugin_admin, 'mbfw_admin_enqueue_scripts' );
@@ -265,6 +283,10 @@ class Mwb_Bookings_For_Woocommerce {
 	 * @since 2.0.0
 	 */
 	private function mwb_bookings_for_woocommerce_common_hooks() {
+		// Dynamic pricing: registers admin UI hooks when is_admin(), and always
+		// registers the price-adjustment filters for cart and AJAX preview.
+		new Mwb_Bookings_Dynamic_Pricing();
+
 		$mbfw_plugin_common = new Mwb_Bookings_For_Woocommerce_Common( $this->mbfw_get_plugin_name(), $this->mbfw_get_version() );
 		$this->loader->add_action( 'wp_enqueue_scripts', $mbfw_plugin_common, 'mbfw_common_enqueue_styles' );
 		$this->loader->add_action( 'wp_enqueue_scripts', $mbfw_plugin_common, 'mbfw_common_enqueue_scripts' );
@@ -280,18 +302,22 @@ class Mwb_Bookings_For_Woocommerce {
 			$this->loader->add_action( 'admin_bar_menu', $mbfw_plugin_common, 'mbfw_add_admin_menu_custom_tab', 100 );
 			$this->loader->add_action( 'wp_ajax_mbfw_retrieve_booking_total_single_page', $mbfw_plugin_common, 'mbfw_retrieve_booking_total_single_page' );
 			$this->loader->add_action( 'wp_ajax_nopriv_mbfw_retrieve_booking_total_single_page', $mbfw_plugin_common, 'mbfw_retrieve_booking_total_single_page' );
+			$this->loader->add_action( 'woocommerce_before_calculate_totals', $mbfw_plugin_common, 'mwb_mbfw_enforce_global_calendar_cart_price', 5 );
 			$this->loader->add_action( 'woocommerce_before_calculate_totals', $mbfw_plugin_common, 'mwb_mbfw_show_extra_charges_in_total' );
+			$this->loader->add_filter( 'woocommerce_add_to_cart_validation', $mbfw_plugin_common, 'mwb_mbfw_block_direct_global_calendar_add_to_cart', 10, 2 );
 			$this->loader->add_action( 'woocommerce_new_order', $mbfw_plugin_common, 'mwb_bfwp_set_order_as_mwb_booking', 10, 2 );
 			$this->loader->add_action( 'woocommerce_thankyou', $mbfw_plugin_common, 'mwb_bfwp_change_order_status' );
 			$this->loader->add_action( 'woocommerce_order_item_meta_end', $mbfw_plugin_common, 'mbfw_show_booking_details_on_my_account_page_user', 10, 3 );
 			$this->loader->add_filter( 'woocommerce_valid_order_statuses_for_order_again', $mbfw_plugin_common, 'mwb_mbfw_hide_reorder_button_my_account_orders' );
+			$this->loader->add_action( 'woocommerce_order_status_changed', $mbfw_plugin_common, 'mwb_mbfw_autocomplete_processing_booking_order', 999, 4 );
 			$this->loader->add_action( 'wp_ajax_bfw_cancelled_booked_order', $mbfw_plugin_common, 'wps_bfw_cancelled_booked_order' );
 
 			$this->loader->add_action( 'wp_ajax_mbfw_get_cart_data', $mbfw_plugin_common, 'mwb_mbfw_get_cart_items' );
 			$this->loader->add_action( 'wp_ajax_nopriv_mbfw_get_cart_data', $mbfw_plugin_common, 'mwb_mbfw_get_cart_items' );
 			$this->loader->add_action( 'wps_sfw_compatible_points_and_rewards', $mbfw_plugin_common, 'wps_sfw_compatible_with_subscription' );
 			$this->loader->add_action( 'wps_sfw_after_renewal_payment', $mbfw_plugin_common, 'wps_bfw_after_renewal_payment', 10, 3 );
-
+			$this->loader->add_action( 'wp_ajax_mwb_check_service_max_qty', $mbfw_plugin_common, 'mwb_check_service_max_qty_cb' );
+			$this->loader->add_action( 'wp_ajax_nopriv_mwb_check_service_max_qty', $mbfw_plugin_common, 'mwb_check_service_max_qty_cb' );
 			// air bnb calendar export.
 			$this->loader->add_action('template_redirect', $mbfw_plugin_common, 'wps_bfw_export_booking_data');
 			$this->loader->add_action('init', $mbfw_plugin_common, 'wps_rewite_rules_for_export_data');
@@ -336,7 +362,7 @@ class Mwb_Bookings_For_Woocommerce {
 			$this->loader->add_action( 'woocommerce_store_api_product_quantity_minimum', $mbfw_plugin_public, 'mwb_mbfw_woocommerce_store_api_product_quantity_maximum', 10, 3 );
 			$this->loader->add_action( 'woocommerce_checkout_create_order', $mbfw_plugin_public, 'mwb_mbfw_custom_reduce_stock_of_booking', 10, 3 );
 			$this->loader->add_action( 'plugins_loaded', $mbfw_plugin_public, 'mwb_mbfw_shortcode_search_page' );
-			$this->loader->add_action('template_redirect', $mbfw_plugin_public, 'mwb_handle_booking_add_to_cart');
+			$this->loader->add_action('template_redirect', $mbfw_plugin_public, 'mwb_handle_global_booking_add_to_cart');
 			$this->loader->add_action('woocommerce_add_order_item_meta',$mbfw_plugin_public, 'mwb_add_global_order_item_meta', 10, 3);
 			$this->loader->add_action( 'wps_before_global_booking_form ', $mbfw_plugin_public, 'wps_display_selected_form_before_booking', 10, 1);
 		}
@@ -413,6 +439,12 @@ class Mwb_Bookings_For_Woocommerce {
 	public function mwb_mbfw_plug_default_tabs() {
 		$mbfw_default_tabs = array();
 
+		$mbfw_default_tabs['mwb-bookings-for-woocommerce-overview'] = array(
+			'title'     => esc_html__( 'Overview', 'mwb-bookings-for-woocommerce' ),
+			'name'      => 'mwb-bookings-for-woocommerce-overview',
+			'file_path' => MWB_BOOKINGS_FOR_WOOCOMMERCE_DIR_PATH . 'admin/partials/mwb-bookings-for-woocommerce-overview.php',
+		);
+
 		$mbfw_default_tabs['mwb-bookings-for-woocommerce-general'] = array(
 			'title'     => esc_html__( 'General Settings', 'mwb-bookings-for-woocommerce' ),
 			'name'      => 'mwb-bookings-for-woocommerce-general',
@@ -423,6 +455,12 @@ class Mwb_Bookings_For_Woocommerce {
 			'title'     => esc_html__( 'Configuration Settings', 'mwb-bookings-for-woocommerce' ),
 			'name'      => 'mwb-bookings-for-woocommerce-configuration',
 			'file_path' => MWB_BOOKINGS_FOR_WOOCOMMERCE_DIR_PATH . 'admin/partials/mwb-bookings-for-woocommerce-configuration.php',
+		);
+
+		$mbfw_default_tabs['mwb-bookings-for-woocommerce-analytics'] = array(
+			'title'     => esc_html__( 'Analytics', 'mwb-bookings-for-woocommerce' ),
+			'name'      => 'mwb-bookings-for-woocommerce-analytics',
+			'file_path' => MWB_BOOKINGS_FOR_WOOCOMMERCE_DIR_PATH . 'admin/partials/mwb-bookings-for-woocommerce-analytics.php',
 		);
 
 		$mbfw_default_tabs =
@@ -442,11 +480,6 @@ class Mwb_Bookings_For_Woocommerce {
 			'title'     => esc_html__( 'Availability Settings', 'mwb-bookings-for-woocommerce' ),
 			'name'      => 'mwb-bookings-for-woocommerce-booking-availability-settings',
 			'file_path' => MWB_BOOKINGS_FOR_WOOCOMMERCE_DIR_PATH . 'admin/partials/mwb-bookings-for-woocommerce-booking-availability-settings.php',
-		);
-		$mbfw_default_tabs['mwb-bookings-for-woocommerce-overview'] = array(
-			'title'     => esc_html__( 'Overview', 'mwb-bookings-for-woocommerce' ),
-			'name'      => 'mwb-bookings-for-woocommerce-overview',
-			'file_path' => MWB_BOOKINGS_FOR_WOOCOMMERCE_DIR_PATH . 'admin/partials/mwb-bookings-for-woocommerce-overview.php',
 		);
 		return $mbfw_default_tabs;
 	}
@@ -547,35 +580,26 @@ class Mwb_Bookings_For_Woocommerce {
 									<label for="<?php echo esc_attr( $mbfw_component['id'] ); ?>" class="mwb-form-label"><?php echo ( isset( $mbfw_component['title'] ) ? esc_html( $mbfw_component['title'] ) : '' ); ?></label>
 								</div>
 								<div class="mwb-form-group__control">
-									<label class="mdc-text-field mdc-text-field--outlined">
-										<span class="mdc-notched-outline">
-											<span class="mdc-notched-outline__leading"></span>
-											<span class="mdc-notched-outline__notch">
-												<?php if ( 'number' !== $mbfw_component['type'] ) { ?>
-													<span class="mdc-floating-label" id="my-label-id" style=""><?php echo ( isset( $mbfw_component['placeholder'] ) ? esc_attr( $mbfw_component['placeholder'] ) : '' ); ?></span>
-												<?php } ?>
-											</span>
-											<span class="mdc-notched-outline__trailing"></span>
-										</span>
+									<div class="wps-field-inline">
 										<input
-										class="mdc-text-field__input <?php echo ( isset( $mbfw_component['class'] ) ? esc_attr( $mbfw_component['class'] ) : '' ); ?>" 
-										name="<?php echo ( isset( $mbfw_component['name'] ) ? esc_html( $mbfw_component['name'] ) : esc_html( $mbfw_component['id'] ) ); ?>"
-										id="<?php echo esc_attr( $mbfw_component['id'] ); ?>"
-										type="<?php echo esc_attr( $mbfw_component['type'] ); ?>"
-										value="<?php echo ( isset( $mbfw_component['value'] ) ? esc_attr( $mbfw_component['value'] ) : '' ); ?>"
-										placeholder="<?php echo ( isset( $mbfw_component['placeholder'] ) ? esc_attr( $mbfw_component['placeholder'] ) : '' ); ?>"
-										<?php
-										if ( isset( $mbfw_component['custom_attribute'] ) ) {
-											$custom_attributes = $mbfw_component['custom_attribute'];
-											foreach ( $custom_attributes as $attr_key => $attr_val ) {
-												echo esc_attr( $attr_key . '=' . $attr_val . ' ' );
+											class="wps-text-input <?php echo ( isset( $mbfw_component['class'] ) ? esc_attr( $mbfw_component['class'] ) : '' ); ?>"
+											name="<?php echo ( isset( $mbfw_component['name'] ) ? esc_html( $mbfw_component['name'] ) : esc_html( $mbfw_component['id'] ) ); ?>"
+											id="<?php echo esc_attr( $mbfw_component['id'] ); ?>"
+											type="<?php echo esc_attr( $mbfw_component['type'] ); ?>"
+											value="<?php echo ( isset( $mbfw_component['value'] ) ? esc_attr( $mbfw_component['value'] ) : '' ); ?>"
+											placeholder="<?php echo ( isset( $mbfw_component['placeholder'] ) ? esc_attr( $mbfw_component['placeholder'] ) : '' ); ?>"
+											<?php
+											if ( isset( $mbfw_component['custom_attribute'] ) ) {
+												$custom_attributes = $mbfw_component['custom_attribute'];
+												foreach ( $custom_attributes as $attr_key => $attr_val ) {
+													echo esc_attr( $attr_key . '=' . $attr_val . ' ' );
+												}
 											}
-										}
-										?>
+											?>
 										>
-									</label>
-									<div class="mdc-text-field-helper-line">
-										<div class="mdc-text-field-helper-text--persistent mwb-helper-text" id="" aria-hidden="true"><?php echo ( isset( $mbfw_component['description'] ) ? esc_attr( $mbfw_component['description'] ) : '' ); ?></div>
+										<?php if ( ! empty( $mbfw_component['description'] ) ) { ?>
+											<span class="wps-helper-text"><?php echo esc_html( $mbfw_component['description'] ); ?></span>
+										<?php } ?>
 									</div>
 								</div>
 							</div>
@@ -646,32 +670,34 @@ class Mwb_Bookings_For_Woocommerce {
 									<label class="mwb-form-label" for="<?php echo esc_attr( $mbfw_component['id'] ); ?>"><?php echo ( isset( $mbfw_component['title'] ) ? esc_html( $mbfw_component['title'] ) : '' ); ?></label>
 								</div>
 								<div class="mwb-form-group__control">
-									<div class="mwb-form-select">
-										<select id="<?php echo esc_attr( $mbfw_component['id'] ); ?>" name="<?php echo ( isset( $mbfw_component['name'] ) ? esc_html( $mbfw_component['name'] ) : esc_html( $mbfw_component['id'] ) ); ?><?php echo ( 'multiselect' === $mbfw_component['type'] ) ? '[]' : ''; ?>" id="<?php echo esc_attr( $mbfw_component['id'] ); ?>" class="mdl-textfield__input <?php echo ( isset( $mbfw_component['class'] ) ? esc_attr( $mbfw_component['class'] ) : '' ); ?>" <?php echo 'multiselect' === $mbfw_component['type'] ? 'multiple="multiple"' : ''; ?> >
-											<?php
-
-											foreach ( $mbfw_component['options'] as $mbfw_key => $mbfw_val ) {
-												?>
-												<option value="<?php echo esc_attr( $mbfw_key ); ?>"
-													<?php
-													if ( is_array( $mbfw_component['value'] ) ) {
-														selected( in_array( (string) $mbfw_key, $mbfw_component['value'], true ), true );
-													} else {
-														selected( $mbfw_component['value'], (string) $mbfw_key );
-													}
-													?>
-													>
-													<?php echo esc_html( $mbfw_val ); ?>
-												</option>
-												<?php
-											}
-											?>
-										</select>
-										<label class="mdl-textfield__label" for="<?php echo esc_attr( $mbfw_component['id'] ); ?>"><?php echo esc_html( $mbfw_component['description'] ); ?></label>
+									<div class="wps-field-inline">
+										<div class="wps-select-wrap<?php echo 'multiselect' === $mbfw_component['type'] ? ' wps-select-wrap--multiple' : ''; ?>">
+											<select
+												class="wps-select <?php echo 'multiselect' === $mbfw_component['type'] ? 'wps-select--multiple ' : ''; ?><?php echo ( isset( $mbfw_component['class'] ) ? esc_attr( $mbfw_component['class'] ) : '' ); ?>"
+												id="<?php echo esc_attr( $mbfw_component['id'] ); ?>"
+												name="<?php echo ( isset( $mbfw_component['name'] ) ? esc_html( $mbfw_component['name'] ) : esc_html( $mbfw_component['id'] ) ); ?><?php echo ( 'multiselect' === $mbfw_component['type'] ) ? '[]' : ''; ?>"
+												<?php echo 'multiselect' === $mbfw_component['type'] ? 'multiple="multiple"' : ''; ?>
+											>
+												<?php foreach ( $mbfw_component['options'] as $mbfw_key => $mbfw_val ) { ?>
+													<option value="<?php echo esc_attr( $mbfw_key ); ?>"
+														<?php
+														if ( is_array( $mbfw_component['value'] ) ) {
+															selected( in_array( (string) $mbfw_key, $mbfw_component['value'], true ), true );
+														} else {
+															selected( $mbfw_component['value'], (string) $mbfw_key );
+														}
+														?>
+													><?php echo esc_html( $mbfw_val ); ?></option>
+												<?php } ?>
+											</select>
+										</div>
+										<?php if ( ! empty( $mbfw_component['description'] ) ) { ?>
+											<span class="wps-helper-text wps-select-description"><?php echo esc_html( $mbfw_component['description'] ); ?></span>
+										<?php } ?>
 									</div>
 								</div>
 							</div>
-								<?php
+							<?php
 							break;
 
 						case 'checkbox':
@@ -680,30 +706,26 @@ class Mwb_Bookings_For_Woocommerce {
 								<div class="mwb-form-group__label">
 									<label for="<?php echo esc_attr( $mbfw_component['id'] ); ?>" class="mwb-form-label"><?php echo ( isset( $mbfw_component['title'] ) ? esc_html( $mbfw_component['title'] ) : '' ); ?></label>
 								</div>
-								<div class="mwb-form-group__control mwb-pl-4">
-									<div class="mdc-form-field">
-										<div class="mdc-checkbox">
-											<input 
-											name="<?php echo ( isset( $mbfw_component['name'] ) ? esc_html( $mbfw_component['name'] ) : esc_html( $mbfw_component['id'] ) ); ?>"
-											id="<?php echo esc_attr( $mbfw_component['id'] ); ?>"
-											type="checkbox"
-											class="mdc-checkbox__native-control <?php echo ( isset( $mbfw_component['class'] ) ? esc_attr( $mbfw_component['class'] ) : '' ); ?>"
-											value="<?php echo ( isset( $mbfw_component['value'] ) ? esc_attr( $mbfw_component['value'] ) : '' ); ?>"
-											<?php checked( $mbfw_component['value'], '1' ); ?>
-											/>
-											<div class="mdc-checkbox__background">
-												<svg class="mdc-checkbox__checkmark" viewBox="0 0 24 24">
-													<path class="mdc-checkbox__checkmark-path" fill="none" d="M1.73,12.91 8.1,19.28 22.79,4.59"/>
-												</svg>
-												<div class="mdc-checkbox__mixedmark"></div>
-											</div>
-											<div class="mdc-checkbox__ripple"></div>
-										</div>
-										<label for="checkbox-1"><?php echo ( isset( $mbfw_component['description'] ) ? esc_attr( $mbfw_component['description'] ) : '' ); ?></label>
+								<div class="mwb-form-group__control">
+									<div class="wps-field-inline">
+										<label class="wps-checkbox">
+											<input
+												type="checkbox"
+												name="<?php echo ( isset( $mbfw_component['name'] ) ? esc_html( $mbfw_component['name'] ) : esc_html( $mbfw_component['id'] ) ); ?>"
+												id="<?php echo esc_attr( $mbfw_component['id'] ); ?>"
+												class="wps-checkbox__input <?php echo ( isset( $mbfw_component['class'] ) ? esc_attr( $mbfw_component['class'] ) : '' ); ?>"
+												value="<?php echo ( isset( $mbfw_component['value'] ) ? esc_attr( $mbfw_component['value'] ) : '' ); ?>"
+												<?php checked( $mbfw_component['value'], '1' ); ?>
+											>
+											<span class="wps-checkbox__box"></span>
+										</label>
+										<?php if ( ! empty( $mbfw_component['description'] ) ) { ?>
+											<span class="wps-helper-text"><?php echo esc_html( $mbfw_component['description'] ); ?></span>
+										<?php } ?>
 									</div>
 								</div>
 							</div>
-								<?php
+							<?php
 							break;
 
 						case 'radio':
@@ -747,33 +769,30 @@ class Mwb_Bookings_For_Woocommerce {
 							?>
 							<div class="mwb-form-group">
 								<div class="mwb-form-group__label">
-									<label for="" class="mwb-form-label"><?php echo ( isset( $mbfw_component['title'] ) ? esc_html( $mbfw_component['title'] ) : '' ); ?></label>
+									<label class="mwb-form-label"><?php echo ( isset( $mbfw_component['title'] ) ? esc_html( $mbfw_component['title'] ) : '' ); ?></label>
 								</div>
 								<div class="mwb-form-group__control">
-									<div>
-										<div class="mdc-switch">
-											<div class="mdc-switch__track"></div>
-											<div class="mdc-switch__thumb-underlay">
-												<div class="mdc-switch__thumb"></div>
-												<input
-												name="<?php echo ( isset( $mbfw_component['name'] ) ? esc_html( $mbfw_component['name'] ) : esc_html( $mbfw_component['id'] ) ); ?>"
+									<div class="wps-toggle-wrap">
+										<label class="wps-toggle">
+											<input
 												type="checkbox"
+												name="<?php echo ( isset( $mbfw_component['name'] ) ? esc_html( $mbfw_component['name'] ) : esc_html( $mbfw_component['id'] ) ); ?>"
 												id="<?php echo esc_html( $mbfw_component['id'] ); ?>"
 												value="yes"
-												class="mdc-switch__native-control <?php echo ( isset( $mbfw_component['class'] ) ? esc_attr( $mbfw_component['class'] ) : '' ); ?>"
-												role="switch" 
-												aria-checked="<?php echo esc_html( 'yes' === $mbfw_component['value'] ) ? 'true' : 'false'; ?>"
+												class="wps-toggle__input <?php echo ( isset( $mbfw_component['class'] ) ? esc_attr( $mbfw_component['class'] ) : '' ); ?>"
+												role="switch"
+												aria-checked="<?php echo ( 'yes' === $mbfw_component['value'] ) ? 'true' : 'false'; ?>"
 												<?php checked( $mbfw_component['value'], 'yes' ); ?>
-												>
-											</div>
-										</div>
-									</div>
-									<div class="mdc-text-field-helper-line">
-										<div class="mdc-text-field-helper-text--persistent mwb-helper-text" id="" aria-hidden="true"><?php echo ( isset( $mbfw_component['description'] ) ? wp_kses_post( $mbfw_component['description'] ) : '' ); ?></div>
+											>
+											<span class="wps-toggle__slider"></span>
+										</label>
+										<?php if ( ! empty( $mbfw_component['description'] ) ) { ?>
+											<span class="wps-helper-text"><?php echo wp_kses_post( $mbfw_component['description'] ); ?></span>
+										<?php } ?>
 									</div>
 								</div>
 							</div>
-								<?php
+							<?php
 							break;
 
 						case 'button':
@@ -830,8 +849,38 @@ class Mwb_Bookings_For_Woocommerce {
 							<?php
 							break;
 						case 'color':
+							$mbfw_color_value = isset( $mbfw_component['value'] ) ? esc_attr( $mbfw_component['value'] ) : '#000000';
+							?>
+							<div class="mwb-form-group mwb-mbfw-color">
+								<div class="mwb-form-group__label">
+									<label for="<?php echo esc_attr( $mbfw_component['id'] ); ?>" class="mwb-form-label"><?php echo ( isset( $mbfw_component['title'] ) ? esc_html( $mbfw_component['title'] ) : '' ); ?></label>
+								</div>
+								<div class="mwb-form-group__control">
+									<div class="mwb-color-input-wrap">
+										<input
+											type="color"
+											class="mwb-color-swatch-input <?php echo ( isset( $mbfw_component['class'] ) ? esc_attr( $mbfw_component['class'] ) : '' ); ?>"
+											name="<?php echo ( isset( $mbfw_component['name'] ) ? esc_html( $mbfw_component['name'] ) : esc_html( $mbfw_component['id'] ) ); ?>"
+											id="<?php echo esc_attr( $mbfw_component['id'] ); ?>"
+											value="<?php echo esc_attr( $mbfw_color_value ); ?>"
+											autocomplete="off"
+										>
+										<div class="mwb-color-input-details">
+											<div class="mwb-color-input-top-row">
+												<span class="mwb-color-badge"><?php esc_html_e( 'COLOR', 'mwb-bookings-for-woocommerce' ); ?></span>
+												<span class="mwb-color-hex-display" id="<?php echo esc_attr( $mbfw_component['id'] ); ?>_hex_display"><?php echo esc_html( strtoupper( $mbfw_color_value ) ); ?></span>
+											</div>
+											<?php if ( ! empty( $mbfw_component['description'] ) ) { ?>
+												<span class="mwb-color-input-description"><?php echo esc_html( $mbfw_component['description'] ); ?></span>
+											<?php } ?>
+										</div>
+									</div>
+								</div>
+							</div>
+							<?php
+							break;
+
 						case 'date':
-						case 'file':
 						case 'time':
 							?>
 							<div class="mwb-form-group mwb-mbfw-<?php echo esc_attr( $mbfw_component['type'] ); ?>">
@@ -839,18 +888,42 @@ class Mwb_Bookings_For_Woocommerce {
 									<label for="<?php echo esc_attr( $mbfw_component['id'] ); ?>" class="mwb-form-label"><?php echo ( isset( $mbfw_component['title'] ) ? esc_html( $mbfw_component['title'] ) : '' ); ?></label>
 								</div>
 								<div class="mwb-form-group__control">
-									<label>
-										<input 
-										class="<?php echo ( isset( $mbfw_component['class'] ) ? esc_attr( $mbfw_component['class'] ) : '' ); ?>" 
+									<div class="wps-field-inline wps-time-row">
+										<input
+										class="wps-time-input <?php echo ( isset( $mbfw_component['class'] ) ? esc_attr( $mbfw_component['class'] ) : '' ); ?>"
 										name="<?php echo ( isset( $mbfw_component['name'] ) ? esc_html( $mbfw_component['name'] ) : esc_html( $mbfw_component['id'] ) ); ?>"
 										id="<?php echo esc_attr( $mbfw_component['id'] ); ?>"
 										type="<?php echo esc_attr( ( 'date' === $mbfw_component['type'] || 'time' === $mbfw_component['type'] ) ? 'text' : $mbfw_component['type'] ); ?>"
 										value="<?php echo ( isset( $mbfw_component['value'] ) ? esc_attr( $mbfw_component['value'] ) : '' ); ?>"
 										autocomplete="off"
 										>
-									</label>
-									<div class="mdc-text-field-helper-line">
-										<div class="mdc-text-field-helper-text--persistent mwb-helper-text" id="" aria-hidden="true"><?php echo ( isset( $mbfw_component['description'] ) ? esc_attr( $mbfw_component['description'] ) : '' ); ?></div>
+										<?php if ( ! empty( $mbfw_component['description'] ) ) { ?>
+											<span class="wps-helper-text wps-time-description"><?php echo esc_html( $mbfw_component['description'] ); ?></span>
+										<?php } ?>
+									</div>
+								</div>
+							</div>
+							<?php
+							break;
+
+						case 'file':
+							?>
+							<div class="mwb-form-group mwb-mbfw-<?php echo esc_attr( $mbfw_component['type'] ); ?>">
+								<div class="mwb-form-group__label">
+									<label for="<?php echo esc_attr( $mbfw_component['id'] ); ?>" class="mwb-form-label"><?php echo ( isset( $mbfw_component['title'] ) ? esc_html( $mbfw_component['title'] ) : '' ); ?></label>
+								</div>
+								<div class="mwb-form-group__control">
+									<div class="wps-field-inline">
+										<input
+										class="<?php echo ( isset( $mbfw_component['class'] ) ? esc_attr( $mbfw_component['class'] ) : '' ); ?>"
+										name="<?php echo ( isset( $mbfw_component['name'] ) ? esc_html( $mbfw_component['name'] ) : esc_html( $mbfw_component['id'] ) ); ?>"
+										id="<?php echo esc_attr( $mbfw_component['id'] ); ?>"
+										type="file"
+										autocomplete="off"
+										>
+										<?php if ( ! empty( $mbfw_component['description'] ) ) { ?>
+											<span class="wps-helper-text"><?php echo esc_html( $mbfw_component['description'] ); ?></span>
+										<?php } ?>
 									</div>
 								</div>
 							</div>

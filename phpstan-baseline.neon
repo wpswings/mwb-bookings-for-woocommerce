@@ -1,0 +1,943 @@
+parameters:
+	ignoreErrors:
+		-
+			message: '#^Call to function is_array\(\) with non\-empty\-array will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: admin/class-mwb-bookings-for-woocommerce-admin.php
+
+		-
+			message: '#^Call to function is_array\(\) with non\-empty\-list\<string\> will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: admin/class-mwb-bookings-for-woocommerce-admin.php
+
+		-
+			message: '#^Constant MWB_BOOKINGS_FOR_WOOCOMMERCE_DIR_PATH not found\.$#'
+			identifier: constant.notFound
+			count: 14
+			path: admin/class-mwb-bookings-for-woocommerce-admin.php
+
+		-
+			message: '#^Constant MWB_BOOKINGS_FOR_WOOCOMMERCE_DIR_URL not found\.$#'
+			identifier: constant.notFound
+			count: 33
+			path: admin/class-mwb-bookings-for-woocommerce-admin.php
+
+		-
+			message: '#^Function wps_booking_update_meta_data invoked with 4 parameters, 3 required\.$#'
+			identifier: arguments.count
+			count: 1
+			path: admin/class-mwb-bookings-for-woocommerce-admin.php
+
+		-
+			message: '#^Negated boolean expression is always true\.$#'
+			identifier: booleanNot.alwaysTrue
+			count: 1
+			path: admin/class-mwb-bookings-for-woocommerce-admin.php
+
+		-
+			message: '#^Parameter \#1 \$item_id of function wc_get_order_item_meta expects int, object given\.$#'
+			identifier: argument.type
+			count: 1
+			path: admin/class-mwb-bookings-for-woocommerce-admin.php
+
+		-
+			message: '#^Parameter \#1 \$text of function esc_attr expects string, int given\.$#'
+			identifier: argument.type
+			count: 2
+			path: admin/class-mwb-bookings-for-woocommerce-admin.php
+
+		-
+			message: '#^Parameter \#1 \$text of function esc_attr expects string, int\<0, max\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: admin/class-mwb-bookings-for-woocommerce-admin.php
+
+		-
+			message: '#^Parameter \#1 \$text of function esc_html expects string, int given\.$#'
+			identifier: argument.type
+			count: 1
+			path: admin/class-mwb-bookings-for-woocommerce-admin.php
+
+		-
+			message: '#^Parameter \#1 \$text of function esc_html expects string, int\<0, max\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: admin/class-mwb-bookings-for-woocommerce-admin.php
+
+		-
+			message: '#^Parameter \#2 \$non_available_days of method Mwb_Bookings_For_Woocommerce_Admin\:\:generate_ical_content\(\) expects array, string given\.$#'
+			identifier: argument.type
+			count: 2
+			path: admin/class-mwb-bookings-for-woocommerce-admin.php
+
+		-
+			message: '#^Parameter \#3 \$single of function get_post_meta expects bool, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: admin/class-mwb-bookings-for-woocommerce-admin.php
+
+		-
+			message: '#^Parameter \#3 \$v of function wps_booking_get_meta_data expects string, true given\.$#'
+			identifier: argument.type
+			count: 32
+			path: admin/class-mwb-bookings-for-woocommerce-admin.php
+
+		-
+			message: '#^Parameter \#5 \$args of function wp_enqueue_script expects array\{in_footer\?\: bool, strategy\?\: ''async''\|''defer'', fetchpriority\?\: ''auto''\|''high''\|''low'', module_dependencies\?\: array\<array\{id\: non\-empty\-string, \.\.\.\}\|non\-empty\-string\>\}\|bool, ''all'' given\.$#'
+			identifier: argument.type
+			count: 1
+			path: admin/class-mwb-bookings-for-woocommerce-admin.php
+
+		-
+			message: '#^Result of && is always true\.$#'
+			identifier: booleanAnd.alwaysTrue
+			count: 1
+			path: admin/class-mwb-bookings-for-woocommerce-admin.php
+
+		-
+			message: '#^Result of \|\| is always true\.$#'
+			identifier: booleanOr.alwaysTrue
+			count: 1
+			path: admin/class-mwb-bookings-for-woocommerce-admin.php
+
+		-
+			message: '#^Variable \$currentdate might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: admin/class-mwb-bookings-for-woocommerce-admin.php
+
+		-
+			message: '#^Variable \$date might not be defined\.$#'
+			identifier: variable.undefined
+			count: 2
+			path: admin/class-mwb-bookings-for-woocommerce-admin.php
+
+		-
+			message: '#^Variable \$date_time_from in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 1
+			path: admin/class-mwb-bookings-for-woocommerce-admin.php
+
+		-
+			message: '#^Variable \$date_time_to in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 1
+			path: admin/class-mwb-bookings-for-woocommerce-admin.php
+
+		-
+			message: '#^Variable \$mbfw_button_index in isset\(\) always exists and is not nullable\.$#'
+			identifier: isset.variable
+			count: 1
+			path: admin/class-mwb-bookings-for-woocommerce-admin.php
+
+		-
+			message: '#^Call to an undefined method WC_Order_Item\:\:get_product_id\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: admin/class-mwb-bookings-for-woocommerce-analytics.php
+
+		-
+			message: '#^Call to an undefined method WC_Order_Item\:\:get_total\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: admin/class-mwb-bookings-for-woocommerce-analytics.php
+
+		-
+			message: '#^Comparison operation "\>" between int\<1, max\> and 0 is always true\.$#'
+			identifier: greater.alwaysTrue
+			count: 1
+			path: admin/class-mwb-bookings-for-woocommerce-analytics.php
+
+		-
+			message: '#^Constant MWB_BOOKINGS_FOR_WOOCOMMERCE_DIR_URL not found\.$#'
+			identifier: constant.notFound
+			count: 2
+			path: admin/class-mwb-bookings-for-woocommerce-analytics.php
+
+		-
+			message: '#^Constant MWB_BOOKINGS_FOR_WOOCOMMERCE_VERSION not found\.$#'
+			identifier: constant.notFound
+			count: 2
+			path: admin/class-mwb-bookings-for-woocommerce-analytics.php
+
+		-
+			message: '#^Unreachable statement \- code above always terminates\.$#'
+			identifier: deadCode.unreachable
+			count: 2
+			path: admin/class-mwb-bookings-for-woocommerce-analytics.php
+
+		-
+			message: '#^Constant MWB_BOOKINGS_FOR_WOOCOMMERCE_VERSION not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: admin/partials/mwb-bookings-for-woocommerce-admin-dashboard.php
+
+		-
+			message: '#^Loose comparison using \=\= between ''select'' and ''''\|''wc\-completed''\|''wc\-on\-hold''\|''wc\-pending''\|''wc\-processing'' will always evaluate to false\.$#'
+			identifier: equal.alwaysFalse
+			count: 1
+			path: admin/partials/mwb-bookings-for-woocommerce-booking-calendar-listing.php
+
+		-
+			message: '#^Constant MWB_BOOKINGS_FOR_WOOCOMMERCE_DIR_PATH not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: admin/partials/mwb-bookings-for-woocommerce-configuration.php
+
+		-
+			message: '#^Parameter \#1 \$text of function esc_attr expects string, int given\.$#'
+			identifier: argument.type
+			count: 2
+			path: admin/partials/mwb-bookings-for-woocommerce-taxonomy-inline.php
+
+		-
+			message: '#^Parameter \#3 \$v of function wps_booking_get_meta_data expects string, true given\.$#'
+			identifier: argument.type
+			count: 1
+			path: admin/partials/mwb-bookings-for-woocommerce-time-slot.php
+
+		-
+			message: '#^Call to an undefined method WC_Order_Item\:\:get_product\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: common/class-mwb-bookings-for-woocommerce-common.php
+
+		-
+			message: '#^Call to an undefined method WC_Order_Item\:\:get_product_id\(\)\.$#'
+			identifier: method.notFound
+			count: 5
+			path: common/class-mwb-bookings-for-woocommerce-common.php
+
+		-
+			message: '#^Call to an undefined method WC_Order_Item\:\:get_taxes\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: common/class-mwb-bookings-for-woocommerce-common.php
+
+		-
+			message: '#^Call to an undefined method WC_Order_Item\:\:get_total\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: common/class-mwb-bookings-for-woocommerce-common.php
+
+		-
+			message: '#^Call to an undefined method WC_Order_Item\:\:set_subtotal\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: common/class-mwb-bookings-for-woocommerce-common.php
+
+		-
+			message: '#^Call to an undefined method WC_Order_Item\:\:set_subtotal_tax\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: common/class-mwb-bookings-for-woocommerce-common.php
+
+		-
+			message: '#^Call to an undefined method WC_Order_Item\:\:set_taxes\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: common/class-mwb-bookings-for-woocommerce-common.php
+
+		-
+			message: '#^Call to an undefined method WC_Order_Item\:\:set_total\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: common/class-mwb-bookings-for-woocommerce-common.php
+
+		-
+			message: '#^Call to an undefined method WC_Order_Item\:\:set_total_tax\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: common/class-mwb-bookings-for-woocommerce-common.php
+
+		-
+			message: '#^Constant MWB_BOOKINGS_FOR_WOOCOMMERCE_DIR_PATH not found\.$#'
+			identifier: constant.notFound
+			count: 2
+			path: common/class-mwb-bookings-for-woocommerce-common.php
+
+		-
+			message: '#^Constant MWB_BOOKINGS_FOR_WOOCOMMERCE_DIR_URL not found\.$#'
+			identifier: constant.notFound
+			count: 16
+			path: common/class-mwb-bookings-for-woocommerce-common.php
+
+		-
+			message: '#^Method Mwb_Bookings_For_Woocommerce_Common\:\:wps_sfw_compatible_with_subscription\(\) should return bool but return statement is missing\.$#'
+			identifier: return.missing
+			count: 2
+			path: common/class-mwb-bookings-for-woocommerce-common.php
+
+		-
+			message: '#^PHPDoc tag @param has invalid value \(\[type\] \$payment_method payment method used\.\)\: Unexpected token "\[", expected type at offset 175 on line 6$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: common/class-mwb-bookings-for-woocommerce-common.php
+
+		-
+			message: '#^PHPDoc tag @param has invalid value \(\[type\] \$subscription_id subscription id\.\)\: Unexpected token "\[", expected type at offset 123 on line 5$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: common/class-mwb-bookings-for-woocommerce-common.php
+
+		-
+			message: '#^PHPDoc tag @param has invalid value \(\[type\] \$target_order_id is the order type\.\)\: Unexpected token "\[", expected type at offset 54 on line 4$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: common/class-mwb-bookings-for-woocommerce-common.php
+
+		-
+			message: '#^PHPDoc tag @param has invalid value \(\[type\] \$wps_new_order new recurring order\.\)\: Unexpected token "\[", expected type at offset 69 on line 4$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: common/class-mwb-bookings-for-woocommerce-common.php
+
+		-
+			message: '#^Parameter \#1 \$data of function wp_kses_post expects string, int given\.$#'
+			identifier: argument.type
+			count: 1
+			path: common/class-mwb-bookings-for-woocommerce-common.php
+
+		-
+			message: '#^Parameter \#1 \$id of function wps_booking_get_meta_data expects int, string given\.$#'
+			identifier: argument.type
+			count: 13
+			path: common/class-mwb-bookings-for-woocommerce-common.php
+
+		-
+			message: '#^Parameter \#1 \$post_id of function get_post_meta expects int, string given\.$#'
+			identifier: argument.type
+			count: 2
+			path: common/class-mwb-bookings-for-woocommerce-common.php
+
+		-
+			message: '#^Parameter \#1 \$price of function wc_price expects float, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: common/class-mwb-bookings-for-woocommerce-common.php
+
+		-
+			message: '#^Parameter \#1 \$price of method WC_Product\:\:get_price_suffix\(\) expects string, float\|int given\.$#'
+			identifier: argument.type
+			count: 1
+			path: common/class-mwb-bookings-for-woocommerce-common.php
+
+		-
+			message: '#^Parameter \#1 \$product_id of method Mwb_Bookings_For_Woocommerce_Common\:\:mbfw_extra_charges_calculation\(\) expects int, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: common/class-mwb-bookings-for-woocommerce-common.php
+
+		-
+			message: '#^Parameter \#1 \$product_id of method Mwb_Bookings_For_Woocommerce_Common\:\:mbfw_extra_service_charge\(\) expects int, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: common/class-mwb-bookings-for-woocommerce-common.php
+
+		-
+			message: '#^Parameter \#1 \$product_id of method Mwb_Bookings_For_Woocommerce_Common\:\:mbfw_extra_service_charge_items\(\) expects int, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: common/class-mwb-bookings-for-woocommerce-common.php
+
+		-
+			message: '#^Parameter \#3 \$product_id of method Mwb_Bookings_For_Woocommerce_Common\:\:mbfw_booking_total_listing_single_page\(\) expects int, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: common/class-mwb-bookings-for-woocommerce-common.php
+
+		-
+			message: '#^Parameter \#3 \$product_id of method Mwb_Bookings_For_Woocommerce_Common\:\:mwb_mbfw_wps_mbfw_set_per_day_price_day\(\) expects int, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: common/class-mwb-bookings-for-woocommerce-common.php
+
+		-
+			message: '#^Parameter \#3 \$single of function get_post_meta expects bool, string given\.$#'
+			identifier: argument.type
+			count: 3
+			path: common/class-mwb-bookings-for-woocommerce-common.php
+
+		-
+			message: '#^Parameter \#3 \$v of function wps_booking_get_meta_data expects string, true given\.$#'
+			identifier: argument.type
+			count: 38
+			path: common/class-mwb-bookings-for-woocommerce-common.php
+
+		-
+			message: '#^Parameter \#4 \$ver of function wp_enqueue_script expects bool\|string\|null, int\<1, max\> given\.$#'
+			identifier: argument.type
+			count: 2
+			path: common/class-mwb-bookings-for-woocommerce-common.php
+
+		-
+			message: '#^Constant MWB_BOOKINGS_FOR_WOOCOMMERCE_DIR_URL not found\.$#'
+			identifier: constant.notFound
+			count: 3
+			path: includes/class-mwb-bookings-dynamic-pricing.php
+
+		-
+			message: '#^Constant MWB_BOOKINGS_FOR_WOOCOMMERCE_VERSION not found\.$#'
+			identifier: constant.notFound
+			count: 3
+			path: includes/class-mwb-bookings-dynamic-pricing.php
+
+		-
+			message: '#^Parameter \#3 \$v of function wps_booking_get_meta_data expects string, true given\.$#'
+			identifier: argument.type
+			count: 10
+			path: includes/class-mwb-bookings-dynamic-pricing.php
+
+		-
+			message: '#^Call to function is_array\(\) with non\-empty\-list\<array\{name\: array\|string, value\: mixed\}\> will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: includes/class-mwb-bookings-for-woocommerce-onboarding-steps.php
+
+		-
+			message: '#^Cannot unset offset ''mwb\-mbfw\-show…'' on non\-empty\-list\<array\{name\: array\<string\>\|string, value\: mixed\}\>\.$#'
+			identifier: unset.offset
+			count: 1
+			path: includes/class-mwb-bookings-for-woocommerce-onboarding-steps.php
+
+		-
+			message: '#^Constant MWB_BOOKINGS_FOR_WOOCOMMERCE_DIR_PATH not found\.$#'
+			identifier: constant.notFound
+			count: 2
+			path: includes/class-mwb-bookings-for-woocommerce-onboarding-steps.php
+
+		-
+			message: '#^Constant MWB_BOOKINGS_FOR_WOOCOMMERCE_DIR_URL not found\.$#'
+			identifier: constant.notFound
+			count: 11
+			path: includes/class-mwb-bookings-for-woocommerce-onboarding-steps.php
+
+		-
+			message: '#^Default value of the parameter \#1 \$submission \(false\) of method Mwb_Bookings_For_Woocommerce_Onboarding_Steps\:\:mwb_mbfw_handle_form_submission_for_hubspot\(\) is incompatible with type array\.$#'
+			identifier: parameter.defaultValue
+			count: 1
+			path: includes/class-mwb-bookings-for-woocommerce-onboarding-steps.php
+
+		-
+			message: '#^Method Mwb_Bookings_For_Woocommerce_Onboarding_Steps\:\:get_instance\(\) has invalid return type Onboarding\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/class-mwb-bookings-for-woocommerce-onboarding-steps.php
+
+		-
+			message: '#^Negated boolean expression is always true\.$#'
+			identifier: booleanNot.alwaysTrue
+			count: 2
+			path: includes/class-mwb-bookings-for-woocommerce-onboarding-steps.php
+
+		-
+			message: '#^Offset ''name'' on array\{name\: array\|string, value\: mixed\} in isset\(\) always exists and is not nullable\.$#'
+			identifier: isset.offset
+			count: 1
+			path: includes/class-mwb-bookings-for-woocommerce-onboarding-steps.php
+
+		-
+			message: '#^PHPDoc tag @var has invalid value \(\$_instance object of onboarding\.\)\: Unexpected token "\$_instance", expected type at offset 74 on line 5$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: includes/class-mwb-bookings-for-woocommerce-onboarding-steps.php
+
+		-
+			message: '#^Parameter \#1 \$response of function wp_remote_retrieve_response_code expects array\|WP_Error, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: includes/class-mwb-bookings-for-woocommerce-onboarding-steps.php
+
+		-
+			message: '#^Parameter \#2 \$post_params of method Mwb_Bookings_For_Woocommerce_Onboarding_Steps\:\:mwb_mbfw_hic_post\(\) expects array, string\|false given\.$#'
+			identifier: argument.type
+			count: 1
+			path: includes/class-mwb-bookings-for-woocommerce-onboarding-steps.php
+
+		-
+			message: '#^Parameter \#3 \$headers of method Mwb_Bookings_For_Woocommerce_Onboarding_Steps\:\:mwb_mbfw_hic_post\(\) expects array, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: includes/class-mwb-bookings-for-woocommerce-onboarding-steps.php
+
+		-
+			message: '#^Parameter \#4 \$ver of function wp_enqueue_script expects bool\|string\|null, int\<1, max\> given\.$#'
+			identifier: argument.type
+			count: 4
+			path: includes/class-mwb-bookings-for-woocommerce-onboarding-steps.php
+
+		-
+			message: '#^Parameter \#4 \$ver of function wp_enqueue_style expects bool\|string\|null, int\<1, max\> given\.$#'
+			identifier: argument.type
+			count: 6
+			path: includes/class-mwb-bookings-for-woocommerce-onboarding-steps.php
+
+		-
+			message: '#^Static property Mwb_Bookings_For_Woocommerce_Onboarding_Steps\:\:\$mwb_mbfw_plugin_name is never read, only written\.$#'
+			identifier: property.onlyWritten
+			count: 1
+			path: includes/class-mwb-bookings-for-woocommerce-onboarding-steps.php
+
+		-
+			message: '#^Variable \$action_type in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 1
+			path: includes/class-mwb-bookings-for-woocommerce-onboarding-steps.php
+
+		-
+			message: '#^Variable \$current_user_email might not be defined\.$#'
+			identifier: variable.undefined
+			count: 2
+			path: includes/class-mwb-bookings-for-woocommerce-onboarding-steps.php
+
+		-
+			message: '#^Constant MWB_BOOKINGS_FOR_WOOCOMMERCE_DIR_PATH not found\.$#'
+			identifier: constant.notFound
+			count: 7
+			path: includes/class-mwb-bookings-for-woocommerce.php
+
+		-
+			message: '#^Default value of the parameter \#1 \$mbfw_components \(array\) of method Mwb_Bookings_For_Woocommerce\:\:mwb_mbfw_plug_generate_html\(\) is incompatible with type string\.$#'
+			identifier: parameter.defaultValue
+			count: 1
+			path: includes/class-mwb-bookings-for-woocommerce.php
+
+		-
+			message: '#^Method Mwb_Bookings_For_Woocommerce\:\:mbfw_get_onboard\(\) has invalid return type Mwb_Bookings_For_Woocommerce_Onboard\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/class-mwb-bookings-for-woocommerce.php
+
+		-
+			message: '#^Method Mwb_Bookings_For_Woocommerce\:\:mbfw_get_onboard\(\) should return Mwb_Bookings_For_Woocommerce_Onboard but returns string\.$#'
+			identifier: return.type
+			count: 1
+			path: includes/class-mwb-bookings-for-woocommerce.php
+
+		-
+			message: '#^Method Mwb_Bookings_For_Woocommerce\:\:mwb_saved_notice_hook_name\(\) is unused\.$#'
+			identifier: method.unused
+			count: 1
+			path: includes/class-mwb-bookings-for-woocommerce.php
+
+		-
+			message: '#^Method WC_Product_Mwb_Booking\:\:get_product_url\(\) should return string but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: includes/class-wc-product-mwb-booking.php
+
+		-
+			message: '#^Constant MWB_BOOKINGS_FOR_WOOCOMMERCE_DIR_URL not found\.$#'
+			identifier: constant.notFound
+			count: 2
+			path: mwb-bookings-for-woocommerce.php
+
+		-
+			message: '#^Parameter \#2 \$args of function register_block_type expects array\{api_version\?\: string, title\?\: string, category\?\: string\|null, parent\?\: array\<string\>\|null, ancestor\?\: array\<string\>\|null, allowed_blocks\?\: array\<string\>\|null, icon\?\: string\|null, description\?\: string, \.\.\.\}, array\{editor_script\: ''wpswings\-booking…'', render_callback\: ''wpswings_render…'', attributes\: array\{id\: array\{type\: ''number'', default\: 0\}\}\} given\.$#'
+			identifier: argument.type
+			count: 1
+			path: mwb-bookings-for-woocommerce.php
+
+		-
+			message: '#^Parameter \#3 \$single of function get_post_meta expects bool, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: mwb-bookings-for-woocommerce.php
+
+		-
+			message: '#^Binary operation "\-" between \(int\|false\) and string results in an error\.$#'
+			identifier: binaryOp.invalid
+			count: 4
+			path: package/rest-api/class-mwb-bookings-for-woocommerce-rest-api.php
+
+		-
+			message: '#^Binary operation "\-" between int\|false and string results in an error\.$#'
+			identifier: binaryOp.invalid
+			count: 2
+			path: package/rest-api/class-mwb-bookings-for-woocommerce-rest-api.php
+
+		-
+			message: '#^Call to an undefined method WC_Order_Item\:\:get_product\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: package/rest-api/class-mwb-bookings-for-woocommerce-rest-api.php
+
+		-
+			message: '#^Call to an undefined method WC_Order_Item\:\:get_total\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: package/rest-api/class-mwb-bookings-for-woocommerce-rest-api.php
+
+		-
+			message: '#^Constant MWB_BOOKINGS_FOR_WOOCOMMERCE_DIR_PATH not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: package/rest-api/class-mwb-bookings-for-woocommerce-rest-api.php
+
+		-
+			message: '#^Function esc_html invoked with 2 parameters, 1 required\.$#'
+			identifier: arguments.count
+			count: 2
+			path: package/rest-api/class-mwb-bookings-for-woocommerce-rest-api.php
+
+		-
+			message: '#^Method Mwb_Bookings_For_Woocommerce_Rest_Api\:\:mwb_mbfw_default_callback\(\) should return array but returns WP_Error\|WP_REST_Response\.$#'
+			identifier: return.type
+			count: 1
+			path: package/rest-api/class-mwb-bookings-for-woocommerce-rest-api.php
+
+		-
+			message: '#^Method Mwb_Bookings_For_Woocommerce_Rest_Api\:\:mwb_mbfw_default_permission_check\(\) should return array but returns true\.$#'
+			identifier: return.type
+			count: 1
+			path: package/rest-api/class-mwb-bookings-for-woocommerce-rest-api.php
+
+		-
+			message: '#^Method Mwb_Bookings_For_Woocommerce_Rest_Api\:\:wps_mbfw_get_gmt_offset_seconds\(\) should return string but returns int\.$#'
+			identifier: return.type
+			count: 1
+			path: package/rest-api/class-mwb-bookings-for-woocommerce-rest-api.php
+
+		-
+			message: '#^Parameter \#1 \$code of class WP_Error constructor expects int\|string, array given\.$#'
+			identifier: argument.type
+			count: 1
+			path: package/rest-api/class-mwb-bookings-for-woocommerce-rest-api.php
+
+		-
+			message: '#^Parameter \#1 \$date of method Mwb_Bookings_For_Woocommerce_Rest_Api\:\:wps_mbfw_get_gmt_offset_seconds\(\) expects string\|null, \(int\|false\) given\.$#'
+			identifier: argument.type
+			count: 2
+			path: package/rest-api/class-mwb-bookings-for-woocommerce-rest-api.php
+
+		-
+			message: '#^Parameter \#1 \$date of method Mwb_Bookings_For_Woocommerce_Rest_Api\:\:wps_mbfw_get_gmt_offset_seconds\(\) expects string\|null, int\|false given\.$#'
+			identifier: argument.type
+			count: 1
+			path: package/rest-api/class-mwb-bookings-for-woocommerce-rest-api.php
+
+		-
+			message: '#^Parameter \#2 \$timestamp of function gmdate expects int, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: package/rest-api/class-mwb-bookings-for-woocommerce-rest-api.php
+
+		-
+			message: '#^Parameter \#2 \$value of function wc_get_endpoint_url expects string, int given\.$#'
+			identifier: argument.type
+			count: 1
+			path: package/rest-api/class-mwb-bookings-for-woocommerce-rest-api.php
+
+		-
+			message: '#^Parameter \#3 \$single of function get_post_meta expects bool, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: package/rest-api/class-mwb-bookings-for-woocommerce-rest-api.php
+
+		-
+			message: '#^Parameter \#3 \$v of function wps_booking_get_meta_data expects string, true given\.$#'
+			identifier: argument.type
+			count: 1
+			path: package/rest-api/class-mwb-bookings-for-woocommerce-rest-api.php
+
+		-
+			message: '#^Variable \$date_time_from in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 1
+			path: package/rest-api/class-mwb-bookings-for-woocommerce-rest-api.php
+
+		-
+			message: '#^Variable \$pro_short_desc might not be defined\.$#'
+			identifier: variable.undefined
+			count: 3
+			path: package/rest-api/class-mwb-bookings-for-woocommerce-rest-api.php
+
+		-
+			message: '#^Cannot call method get_headers\(\) on array\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: package/rest-api/version1/class-mwb-bookings-for-woocommerce-api-process.php
+
+		-
+			message: '#^Call to function is_array\(\) with non\-empty\-list\<string\> will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: public/class-mwb-bookings-for-woocommerce-public.php
+
+		-
+			message: '#^Call to method mbfw_get_all_dtes_booking_occurence__\(\) on an unknown class Bookings_For_Woocommerce_Pro_Public\.$#'
+			identifier: class.notFound
+			count: 1
+			path: public/class-mwb-bookings-for-woocommerce-public.php
+
+		-
+			message: '#^Call to method mbfw_get_all_dtes_booking_occurence_dual\(\) on an unknown class Bookings_For_Woocommerce_Pro_Public\.$#'
+			identifier: class.notFound
+			count: 1
+			path: public/class-mwb-bookings-for-woocommerce-public.php
+
+		-
+			message: '#^Constant MWB_BOOKINGS_FOR_WOOCOMMERCE_DIR_PATH not found\.$#'
+			identifier: constant.notFound
+			count: 2
+			path: public/class-mwb-bookings-for-woocommerce-public.php
+
+		-
+			message: '#^Constant MWB_BOOKINGS_FOR_WOOCOMMERCE_DIR_URL not found\.$#'
+			identifier: constant.notFound
+			count: 12
+			path: public/class-mwb-bookings-for-woocommerce-public.php
+
+		-
+			message: '#^Instantiated class Bookings_For_Woocommerce_Pro_Public not found\.$#'
+			identifier: class.notFound
+			count: 2
+			path: public/class-mwb-bookings-for-woocommerce-public.php
+
+		-
+			message: '#^Method Mwb_Bookings_For_Woocommerce_Public\:\:mwb_mbfw_add_additional_data_in_cart\(\) should return array but empty return statement found\.$#'
+			identifier: return.empty
+			count: 1
+			path: public/class-mwb-bookings-for-woocommerce-public.php
+
+		-
+			message: '#^PHPDoc tag @param has invalid value \(\[type\] \$atts is the order placed\.\)\: Unexpected token "\[", expected type at offset 55 on line 4$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: public/class-mwb-bookings-for-woocommerce-public.php
+
+		-
+			message: '#^PHPDoc tag @param has invalid value \(\[type\] \$atts is the order placed\.\)\: Unexpected token "\[", expected type at offset 74 on line 4$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: public/class-mwb-bookings-for-woocommerce-public.php
+
+		-
+			message: '#^PHPDoc tag @param has invalid value \(\[type\] \$cart_item cart items\.\)\: Unexpected token "\[", expected type at offset 152 on line 6$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: public/class-mwb-bookings-for-woocommerce-public.php
+
+		-
+			message: '#^PHPDoc tag @param has invalid value \(\[type\] \$cart_item_key is the order placed\.\)\: Unexpected token "\[", expected type at offset 176 on line 6$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: public/class-mwb-bookings-for-woocommerce-public.php
+
+		-
+			message: '#^PHPDoc tag @param has invalid value \(\[type\] \$data is the order data\.\)\: Unexpected token "\[", expected type at offset 106 on line 5$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: public/class-mwb-bookings-for-woocommerce-public.php
+
+		-
+			message: '#^PHPDoc tag @param has invalid value \(\[type\] \$item_id is the order placed\.\)\: Unexpected token "\[", expected type at offset 81 on line 4$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: public/class-mwb-bookings-for-woocommerce-public.php
+
+		-
+			message: '#^PHPDoc tag @param has invalid value \(\[type\] \$limit current limit\.\)\: Unexpected token "\[", expected type at offset 53 on line 4$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: public/class-mwb-bookings-for-woocommerce-public.php
+
+		-
+			message: '#^PHPDoc tag @param has invalid value \(\[type\] \$order is the order placed\.\)\: Unexpected token "\[", expected type at offset 60 on line 4$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: public/class-mwb-bookings-for-woocommerce-public.php
+
+		-
+			message: '#^PHPDoc tag @param has invalid value \(\[type\] \$product current product details\.\)\: Unexpected token "\[", expected type at offset 93 on line 5$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: public/class-mwb-bookings-for-woocommerce-public.php
+
+		-
+			message: '#^PHPDoc tag @param has invalid value \(\[type\] \$product is the current product\.\)\: Unexpected token "\[", expected type at offset 101 on line 5$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: public/class-mwb-bookings-for-woocommerce-public.php
+
+		-
+			message: '#^PHPDoc tag @param has invalid value \(\[type\] \$value is the current value\.\)\: Unexpected token "\[", expected type at offset 54 on line 4$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: public/class-mwb-bookings-for-woocommerce-public.php
+
+		-
+			message: '#^PHPDoc tag @param has invalid value \(\[type\] \$values is the order placed\.\)\: Unexpected token "\[", expected type at offset 129 on line 5$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: public/class-mwb-bookings-for-woocommerce-public.php
+
+		-
+			message: '#^Parameter \#1 \$id of function wps_booking_get_meta_data expects int, string given\.$#'
+			identifier: argument.type
+			count: 5
+			path: public/class-mwb-bookings-for-woocommerce-public.php
+
+		-
+			message: '#^Parameter \#1 \$text of function esc_attr expects string, int given\.$#'
+			identifier: argument.type
+			count: 5
+			path: public/class-mwb-bookings-for-woocommerce-public.php
+
+		-
+			message: '#^Parameter \#1 \$text of function esc_attr expects string, int\<min, \-1\>\|int\<1, max\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: public/class-mwb-bookings-for-woocommerce-public.php
+
+		-
+			message: '#^Parameter \#1 \$text of function esc_html expects string, null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: public/class-mwb-bookings-for-woocommerce-public.php
+
+		-
+			message: '#^Parameter \#3 \$v of function wps_booking_get_meta_data expects string, true given\.$#'
+			identifier: argument.type
+			count: 33
+			path: public/class-mwb-bookings-for-woocommerce-public.php
+
+		-
+			message: '#^Property WP_Term\:\:\$name \(string\) in isset\(\) is not nullable\.$#'
+			identifier: isset.property
+			count: 1
+			path: public/class-mwb-bookings-for-woocommerce-public.php
+
+		-
+			message: '#^Result of function do_action \(void\) is used\.$#'
+			identifier: function.void
+			count: 1
+			path: public/class-mwb-bookings-for-woocommerce-public.php
+
+		-
+			message: '#^Undefined variable\: \$max_limit_days$#'
+			identifier: variable.undefined
+			count: 1
+			path: public/class-mwb-bookings-for-woocommerce-public.php
+
+		-
+			message: '#^Variable \$max_limit_days in empty\(\) is never defined\.$#'
+			identifier: empty.variable
+			count: 1
+			path: public/class-mwb-bookings-for-woocommerce-public.php
+
+		-
+			message: '#^Variable \$post_id might not be defined\.$#'
+			identifier: variable.undefined
+			count: 17
+			path: public/class-mwb-bookings-for-woocommerce-public.php
+
+		-
+			message: '#^Binary operation "\-" between \(int\|false\) and string results in an error\.$#'
+			identifier: binaryOp.invalid
+			count: 4
+			path: public/partials/wps-mybookings-details-tab.php
+
+		-
+			message: '#^Binary operation "\-" between int\|false and string results in an error\.$#'
+			identifier: binaryOp.invalid
+			count: 2
+			path: public/partials/wps-mybookings-details-tab.php
+
+		-
+			message: '#^Call to an undefined method WC_Order_Item\:\:get_product\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: public/partials/wps-mybookings-details-tab.php
+
+		-
+			message: '#^Call to an undefined method WC_Order_Item\:\:get_product_id\(\)\.$#'
+			identifier: method.notFound
+			count: 13
+			path: public/partials/wps-mybookings-details-tab.php
+
+		-
+			message: '#^Function wwps_mbfw_get_gmt_offset_seconds\(\) should return string but returns int\.$#'
+			identifier: return.type
+			count: 1
+			path: public/partials/wps-mybookings-details-tab.php
+
+		-
+			message: '#^PHPDoc tag @return has invalid value \(string\.\)\: Unexpected token "\.", expected TOKEN_HORIZONTAL_WS at offset 101 on line 5$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: public/partials/wps-mybookings-details-tab.php
+
+		-
+			message: '#^PHPDoc tag @return has invalid value \(string\.\)\: Unexpected token "\.", expected TOKEN_HORIZONTAL_WS at offset 88 on line 5$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: public/partials/wps-mybookings-details-tab.php
+
+		-
+			message: '#^Parameter \#1 \$date of function wwps_mbfw_get_gmt_offset_seconds expects string\|null, \(int\|false\) given\.$#'
+			identifier: argument.type
+			count: 2
+			path: public/partials/wps-mybookings-details-tab.php
+
+		-
+			message: '#^Parameter \#1 \$date of function wwps_mbfw_get_gmt_offset_seconds expects string\|null, int\|false given\.$#'
+			identifier: argument.type
+			count: 1
+			path: public/partials/wps-mybookings-details-tab.php
+
+		-
+			message: '#^Parameter \#1 \$text of function esc_html expects string, int given\.$#'
+			identifier: argument.type
+			count: 8
+			path: public/partials/wps-mybookings-details-tab.php
+
+		-
+			message: '#^Parameter \#2 \$timestamp of function gmdate expects int, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: public/partials/wps-mybookings-details-tab.php
+
+		-
+			message: '#^Parameter \#3 \$single of function get_post_meta expects bool, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: public/partials/wps-mybookings-details-tab.php
+
+		-
+			message: '#^Parameter \#3 \$v of function wps_booking_get_meta_data expects string, true given\.$#'
+			identifier: argument.type
+			count: 5
+			path: public/partials/wps-mybookings-details-tab.php
+
+		-
+			message: '#^Variable \$date_time_from in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 1
+			path: public/partials/wps-mybookings-details-tab.php
+
+		-
+			message: '#^Parameter \#1 \$text of function esc_html expects string, int\|false given\.$#'
+			identifier: argument.type
+			count: 1
+			path: public/templates/mwb-bookings-for-woocommerce-public-add-to-cart-form.php
+
+		-
+			message: '#^Parameter \#3 \$v of function wps_booking_get_meta_data expects string, true given\.$#'
+			identifier: argument.type
+			count: 2
+			path: public/templates/mwb-bookings-for-woocommerce-public-add-to-cart-form.php
+
+		-
+			message: '#^Parameter \#3 \$v of function wps_booking_get_meta_data expects string, true given\.$#'
+			identifier: argument.type
+			count: 3
+			path: public/templates/mwb-bookings-for-woocommerce-public-show-people-option.php
+
+		-
+			message: '#^Variable \$product_id might not be defined\.$#'
+			identifier: variable.undefined
+			count: 3
+			path: public/templates/mwb-bookings-for-woocommerce-public-show-people-option.php

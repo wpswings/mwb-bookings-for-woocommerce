@@ -942,8 +942,12 @@ jQuery(document).ready(function($){
                       } else {
                         console.log("No dates selected.");
                       }
-                    jQuery('.wps_cal_timeslot button').on('click touchstart', function (e) {
+                    jQuery('.wps_cal_timeslot button').on('click', function (e) {
                         e.preventDefault();
+                        // Full or past slots are rendered disabled and must not be selectable.
+                        if (this.disabled) {
+                            return;
+                        }
 
                         jQuery(".wps_cal_timeslot button.wps_timeslot_button").removeClass("wps_timeslot_button");
 						jQuery(this).addClass('wps_timeslot_button');

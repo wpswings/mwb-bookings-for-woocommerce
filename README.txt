@@ -3,10 +3,10 @@ Contributors: wpswings
 Donate link: https://wpswings.com
 Tags: Bookings, Appointments, Appointment Booking, Booking System, Scheduling
 Requires at least: 6.2
-Tested up to: 7.1.4
+Tested up to: 7.1
 WC requires at least: 6.5
 WC tested up to: 11.2.2
-Stable tag: 3.13.1
+Stable tag: 3.13.2
 Requires PHP: 7.4
 License: GPLv3 or later 
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
@@ -345,12 +345,15 @@ Check out [**WooCommerce Bookings knowledge base**](https://support.wpswings.com
 
 == Changelog ==
 
+= 3.13.2 - Released on 18 Dec 2026 =
+* Fix: Vulnerability issues fixed
+
 = 3.13.1 - Released on 05 Nov 2026 =
 
 * Fix : Booking calendar mobile display issue fixed
 * New : Vat included for booking products
 * New : Automatic change status to completed after payment
-* New: Latest Compatibility with WP [7.1.4] and WC [11.2.2]
+* New: Latest Compatibility with WP [7.1] and WC [11.2.2]
 
 = 3.13.0 - Released on 05 Oct 2026 =
 
@@ -640,9 +643,5 @@ Check out [**WooCommerce Bookings knowledge base**](https://support.wpswings.com
 
 == Upgrade Notice ==
 
-= 3.13.1 - Released on 05 Nov 2026 =
-
-* Fix : Booking calendar mobile display issue fixed
-* New : Vat included for booking products
-* New : Automatic change status to completed after payment
-* New: Latest Compatibility with WP [7.1.4] and WC [11.2.2]
+= 3.13.2 - Released on 18 Dec 2026 =
+* Fix: Vulnerability issues fixed

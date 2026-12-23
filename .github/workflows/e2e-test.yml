@@ -106,9 +106,21 @@ jobs:
           rm -rf "$WP_ROOT/wp-content/plugins/$PLUGIN_SLUG"
           cp -r "$GITHUB_WORKSPACE/plugin-checkout" "$WP_ROOT/wp-content/plugins/$PLUGIN_SLUG"
 
+      # The first WP-CLI command after WooCommerce is activated can exit silently
+      # (status 0, no output) while WooCommerce runs its installer, which leaves this
+      # plugin inactive. Verify activation and retry instead of trusting the exit code.
       - name: Activate plugin
         run: |
-          wp plugin activate "$PLUGIN_SLUG" --path="$WP_ROOT"
+          for i in 1 2 3; do
+            wp plugin activate "$PLUGIN_SLUG" --path="$WP_ROOT" || true
+            if wp plugin list --status=active --field=name --path="$WP_ROOT" | grep -qx "$PLUGIN_SLUG"; then
+              echo "$PLUGIN_SLUG is active (attempt $i)"
+              exit 0
+            fi
+            echo "$PLUGIN_SLUG not active yet, retrying..."
+          done
+          echo "::error::$PLUGIN_SLUG failed to activate"
+          exit 1
 
       - name: Start PHP built-in server
         run: |

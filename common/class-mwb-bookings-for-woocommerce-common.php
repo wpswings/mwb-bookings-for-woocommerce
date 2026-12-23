@@ -658,6 +658,113 @@ class Mwb_Bookings_For_Woocommerce_Common {
 	}
 
 	/**
+	 * Validate the slot posted for an hourly single-calendar booking.
+	 *
+	 * The widget posts "d-m-Y H:i - H:i" (or "d-m-Y g:i A - g:i A" for the 12-hour
+	 * format). The value is parsed strictly, matched against the slots configured
+	 * for the product (day-wise slots from the pro plugin first, as the widget does),
+	 * and the slot string is rebuilt from the configured times.
+	 *
+	 * @param int    $product_id Booking product id.
+	 * @param string $posted     Posted slot value.
+	 * @return array|false Parsed slot, or false when it is not a valid slot.
+	 */
+	public static function wps_mbfw_get_valid_hourly_slot( $product_id, $posted ) {
+		$time = '(\d{1,2}:\d{2}(?:\s?[AaPp][Mm])?)';
+		if ( ! preg_match( '/^(\d{2})-(\d{2})-(\d{4})\s+' . $time . '\s+-\s+' . $time . '$/', trim( (string) $posted ), $m ) ) {
+			return false;
+		}
+		if ( ! checkdate( (int) $m[2], (int) $m[1], (int) $m[3] ) ) {
+			return false;
+		}
+		$start_24 = self::wps_mbfw_time_to_24( $m[4] );
+		$end_24   = self::wps_mbfw_time_to_24( $m[5] );
+		if ( false === $start_24 || false === $end_24 ) {
+			return false;
+		}
+
+		$slot_date = $m[1] . '-' . $m[2] . '-' . $m[3];
+		$slots     = array();
+		$product   = wc_get_product( $product_id );
+		if ( $product ) {
+			foreach ( $product->get_meta_data() as $meta ) {
+				if ( 0 !== strpos( $meta->key, 'wps_bfwp_daywise_slot_field_' ) || empty( $meta->value ) ) {
+					continue;
+				}
+				$meta_date = strtotime( str_replace( 'wps_bfwp_daywise_slot_field_', '', $meta->key ) );
+				if ( $meta_date && gmdate( 'd-m-Y', $meta_date ) === $slot_date ) {
+					$daywise = json_decode( $meta->value, true );
+					if ( ! empty( $daywise ) && is_array( $daywise ) ) {
+						$slots = $daywise;
+					}
+					break;
+				}
+			}
+		}
+		if ( empty( $slots ) ) {
+			$slots = wps_booking_get_meta_data( $product_id, 'wps_mbfw_time_slots', true );
+		}
+		if ( empty( $slots ) || ! is_array( $slots ) ) {
+			return false;
+		}
+
+		$twelve_hour = ( 'twelve_hour' === wps_booking_get_meta_data( $product_id, 'mwb_mbfw_booking_time_fromat', true ) );
+		foreach ( $slots as $slot ) {
+			if ( ! is_array( $slot ) || ! isset( $slot['_from'], $slot['_to'] ) ) {
+				continue;
+			}
+			$from_24 = self::wps_mbfw_time_to_24( $slot['_from'] );
+			$to_24   = self::wps_mbfw_time_to_24( $slot['_to'] );
+			if ( false === $from_24 || false === $to_24 || $from_24 !== $start_24 || $to_24 !== $end_24 ) {
+				continue;
+			}
+			// Same display strings the widget builds, so the stored slot keeps matching booked slots.
+			if ( $twelve_hour ) {
+				$start = gmdate( 'g:i A', strtotime( '2000-01-01 ' . $from_24 ) );
+				$end   = gmdate( 'g:i A', strtotime( '2000-01-01 ' . $to_24 ) );
+			} else {
+				$start = trim( $slot['_from'] );
+				$end   = trim( $slot['_to'] );
+			}
+			return array(
+				'date'     => $m[3] . '-' . $m[2] . '-' . $m[1],
+				'start'    => $start,
+				'end'      => $end,
+				'start_24' => $start_24,
+				'end_24'   => $end_24,
+				'slot'     => $slot_date . ' ' . $start . ' - ' . $end,
+			);
+		}
+		return false;
+	}
+
+	/**
+	 * Convert "H:i" or "g:i A" to "H:i".
+	 *
+	 * @param string $time Time string.
+	 * @return string|false
+	 */
+	public static function wps_mbfw_time_to_24( $time ) {
+		if ( ! preg_match( '/^(\d{1,2}):(\d{2})(?:\s?([AaPp])[Mm])?$/', trim( (string) $time ), $t ) ) {
+			return false;
+		}
+		$hour   = (int) $t[1];
+		$minute = (int) $t[2];
+		if ( $minute > 59 ) {
+			return false;
+		}
+		if ( ! empty( $t[3] ) ) {
+			if ( $hour < 1 || $hour > 12 ) {
+				return false;
+			}
+			$hour = $hour % 12 + ( 'p' === strtolower( $t[3] ) ? 12 : 0 );
+		} elseif ( $hour > 24 ) {
+			return false;
+		}
+		return sprintf( '%02d:%02d', $hour, $minute );
+	}
+
+	/**
 	 * Retrieve total cost at single booking.
 	 *
 	 * @return void
@@ -704,12 +811,18 @@ class Mwb_Bookings_For_Woocommerce_Common {
 				$unit              = count( $booking_dates );
 				$wps_general_price = apply_filters( 'wps_mbfw_set_unit_cost_price_day_single', $product_price, $product_id, $booking_dates, $unit );
 			} else {
+				// Price only one of the product's configured slots, built from the parsed parts
+				// rather than from the raw POST value.
 				if ( ! empty( $booking_dates ) ) {
-					$booking_dates = explode( ' ', $booking_dates );
-					if ( isset( $booking_dates[1] ) ) {
-						$date_time_from = $booking_dates[0] . ' ' . $booking_dates[1];
-						$date_time_to   = $booking_dates[0] . ' ' . $booking_dates[3];
+					$slot = self::wps_mbfw_get_valid_hourly_slot( $product_id, $booking_dates );
+					if ( false === $slot ) {
+						echo 'fail';
+						wp_die();
 					}
+					$slot_date      = gmdate( 'd-m-Y', strtotime( $slot['date'] ) );
+					$booking_dates  = explode( ' ', $slot['slot'] );
+					$date_time_from = $slot_date . ' ' . $slot['start_24'];
+					$date_time_to   = $slot_date . ' ' . $slot['end_24'];
 				}
 				$from_timestamp = strtotime( $date_time_from );
 				$to_timestamp   = strtotime( $date_time_to );
@@ -2109,4 +2222,30 @@ class Mwb_Bookings_For_Woocommerce_Common {
 		$order->update_status( 'completed', __( 'Booking order completed automatically after processing.', 'mwb-bookings-for-woocommerce' ) );
 	}
 
+	/**
+	 * Print booking order item meta as plain text.
+	 *
+	 * WooCommerce only runs these values through wp_kses_post(), which lets markup
+	 * from the visitor-supplied booking dates through to the order screen and emails.
+	 *
+	 * @param string $display_value Value to display.
+	 * @param object $meta          Meta object.
+	 * @param object $item          Order item.
+	 * @return string
+	 */
+	public function mbfw_escape_booking_order_item_meta_value( $display_value, $meta, $item ) {
+		$keys = array(
+			'_wps_single_cal_booking_dates',
+			'_wps_booking_slot',
+			'_wps_single_cal_date_time_from',
+			'_wps_single_cal_date_time_to',
+			'_mwb_bfwp_date_time_from',
+			'_mwb_bfwp_date_time_to',
+			'_mwb_mbfw_people_number',
+		);
+		if ( isset( $meta->key ) && in_array( $meta->key, $keys, true ) && is_scalar( $meta->value ) ) {
+			return esc_html( $meta->value );
+		}
+		return $display_value;
+	}
 }
